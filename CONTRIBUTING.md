@@ -187,6 +187,54 @@ The test name should match the class being tested.
 > Example:<br>
 > A unit test for class `MyFoo` should be named `MyFooTests` and go in `/source/tests/unit/my_foo.cpp`
 
+### Sideband length boundary regression tests
+
+Build `UnitTestsRunner` and run only the sideband length tests:
+
+```powershell
+cmake --build build --config Debug --target UnitTestsRunner
+.\build\Debug\UnitTestsRunner.exe --gtest_filter="*SidebandGrpc*"
+```
+
+For a single-configuration build, run `UnitTestsRunner` from the build directory.
+These tests call the real `ReadSidebandMessage` and `WriteSidebandMessage` helpers and sideband C API with a
+bounded fake of the non-direct (SOCKETS) transport. Valid cases cover an empty
+protobuf, the smallest nonempty protobuf encoding (two bytes), and payloads one
+byte below and exactly at the 1 MiB capacity. Invalid cases cover negative
+lengths, capacity plus one, capacity plus 64 KiB, and signed 32-/64-bit and
+unsigned 32-bit limits and adjacent values. They require a `false` return,
+no payload read, and unchanged message and buffer contents.
+
+Write-side tests in `SidebandGrpcWriteTests` verify that `WriteSidebandMessage` serializes messages
+within capacity and fails safely without overwriting buffer boundaries when a message exceeds
+the serialize buffer capacity.
+
+The fake throws a diagnostic exception if an unsafe length reaches the payload
+read or write, before copying bytes or parsing protobuf. This prevents the regression
+tests themselves from overflowing memory, blocking on sockets, or allocating
+buffers sized by hostile prefixes. The invalid-length cases are intentionally
+expected to fail until the production helper rejects these lengths. These are
+helper-level tests, not end-to-end socket or shared-memory tests.
+
+`DataMonikerSidebandLengthTests` in `IntegrationTestsRunner` covers the same read path end to
+end over the real SOCKETS transport (`BeginSidebandStream` + `RunSidebandSocketsAccept` + a raw
+TCP client). A rejected message must close the connection without a reply and within the I/O
+timeout. Before length validation exists, the invalid-length cases fail, hit a production
+`assert`, hang until the 10 second I/O timeout, or abort under AddressSanitizer, so run each
+test in its own process when demonstrating the pre-fix behavior:
+
+```bash
+./IntegrationTestsRunner --gtest_filter='DataMonikerSidebandLengthTests.*'
+```
+
+On Windows, build the AddressSanitizer runner as `RelWithDebInfo` with
+`CMAKE_CXX_FLAGS_RELWITHDEBINFO=/Od /Ob0` (no `NDEBUG`) and `/fsanitize=address /Z7` in
+`CMAKE_CXX_FLAGS`. The Debug configuration uses the debug CRT, whose guard bytes hide heap
+overflows from ASan. Set `ASAN_OPTIONS=new_delete_type_mismatch=0` while building, because the
+instrumented `protoc` trips that check. MSVC ASan cannot see a 1-byte overflow of the 1 MiB
+buffer (the STL pads large allocations), so `LengthWellAboveCapacity_IsRejected` is the case that
+produces an ASan report there; `LengthOneAboveCapacity_IsRejected` fails on the wire assertion.
+
 ### Integration
 Integration tests should be used when testing multiple components together, such as the client & server. Any dependencies
 not being tested should be mocked or faked. These tests get run automatically for Windows and Linux when a pull request
