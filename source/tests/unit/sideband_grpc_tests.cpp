@@ -36,6 +36,9 @@ class BoundedSocketSidebandData : public SidebandData {
     return id;
   }
 
+  // The extra allocation is a canary, not usable transport capacity.
+  int64_t BufferSize() const override { return capacity; }
+
   bool Write(const uint8_t*, int64_t) override { return true; }
   bool Read(uint8_t*, int64_t, int64_t*) override { return true; }
 
@@ -47,7 +50,7 @@ class BoundedSocketSidebandData : public SidebandData {
       ++unsafe_write_calls;
       throw std::out_of_range("WriteSidebandMessage forwarded an unsafe length: " + std::to_string(byte_count));
     }
-    return true;
+    return write_succeeds;
   }
 
   int64_t ReadLengthPrefix() override
@@ -59,6 +62,9 @@ class BoundedSocketSidebandData : public SidebandData {
   bool ReadFromLengthPrefixed(uint8_t* bytes, int64_t length, int64_t* bytes_read) override
   {
     ++payload_reads;
+    if (!read_succeeds) {
+      return false;
+    }
     // Stop at the unsafe transport call, before recv or protobuf can corrupt memory.
     if (length < 0 || length > SERIALIZE_BUFFER_SIZE) {
       ++unsafe_payload_reads;
@@ -68,7 +74,7 @@ class BoundedSocketSidebandData : public SidebandData {
       throw std::logic_error("ReadSidebandMessage changed the advertised payload length");
     }
     std::copy(payload_.begin(), payload_.end(), bytes);
-    *bytes_read = length;
+    *bytes_read = short_read ? length - 1 : length;
     return true;
   }
 
@@ -84,10 +90,55 @@ class BoundedSocketSidebandData : public SidebandData {
   int write_calls = 0;
   int unsafe_write_calls = 0;
   int64_t last_written_bytes = 0;
+  int64_t capacity = SERIALIZE_BUFFER_SIZE;
+  bool read_succeeds = true;
+  bool short_read = false;
+  bool write_succeeds = true;
 
  private:
   int64_t length_;
   std::string payload_;
+};
+
+class DirectSidebandData : public BoundedSocketSidebandData {
+ public:
+  explicit DirectSidebandData(int64_t length) : BoundedSocketSidebandData(length) {}
+
+  bool SupportsDirectReadWrite() override { return true; }
+  const uint8_t* BeginDirectReadLengthPrefixed(int64_t* size) override
+  {
+    *size = ReadLengthPrefix();
+    return SerializeBuffer();
+  }
+  bool FinishDirectRead() override
+  {
+    ++finish_reads;
+    return finish_succeeds;
+  }
+  uint8_t* BeginDirectWrite() override
+  {
+    ++begin_writes;
+    return SerializeBuffer();
+  }
+  bool FinishDirectWrite(int64_t) override { return finish_succeeds; }
+
+  int finish_reads = 0;
+  int begin_writes = 0;
+  bool finish_succeeds = true;
+};
+
+class SocketTransportProbe : public SocketSidebandData {
+ public:
+  SocketTransportProbe() : SocketSidebandData("unused", SERIALIZE_BUFFER_SIZE, false) {}
+
+  bool Read(uint8_t*, int64_t size, int64_t* bytes_read) override
+  {
+    ++payload_reads;
+    *bytes_read = size;
+    return true;
+  }
+
+  int payload_reads = 0;
 };
 
 struct InvalidLengthCase {
@@ -212,6 +263,7 @@ TEST_F(SidebandGrpcWriteTests, WriteSidebandMessage_MessageExceedingCapacity_Fai
   // Post-fix: must return <= 0 (or error), never call transport with oversized length, and never write into canaries.
   EXPECT_FALSE(threw) << "WriteSidebandMessage forwarded an oversized payload to transport without bounds checking";
   EXPECT_LE(result, 0) << "WriteSidebandMessage reported success for a message exceeding capacity";
+  EXPECT_EQ(0, sideband.write_calls);
   EXPECT_EQ(0, sideband.unsafe_write_calls);
 
   const auto* buffer = sideband.SerializeBuffer();
@@ -220,6 +272,194 @@ TEST_F(SidebandGrpcWriteTests, WriteSidebandMessage_MessageExceedingCapacity_Fai
                           [](uint8_t byte) { return byte == BUFFER_SENTINEL; }))
       << "Canary bytes past SERIALIZE_BUFFER_SIZE were overwritten during serialization";
 }
+
+TEST_F(SidebandGrpcWriteTests, WriteSidebandMessage_ExactCapacity_SucceedsWithoutTouchingCanary)
+{
+  BoundedSocketSidebandData sideband(0);
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+  message.set_sideband_identifier(std::string(static_cast<size_t>(SERIALIZE_BUFFER_SIZE - 4), 'a'));
+  ASSERT_EQ(SERIALIZE_BUFFER_SIZE, message.ByteSizeLong());
+
+  EXPECT_EQ(SERIALIZE_BUFFER_SIZE, WriteSidebandMessage(sideband.token(), message));
+  EXPECT_EQ(1, sideband.write_calls);
+  EXPECT_EQ(message.SerializeAsString(),
+            std::string(reinterpret_cast<const char*>(sideband.SerializeBuffer()), SERIALIZE_BUFFER_SIZE));
+  const auto* canary = sideband.SerializeBuffer() + SERIALIZE_BUFFER_SIZE;
+  EXPECT_TRUE(std::all_of(canary, canary + BoundedSocketSidebandData::CANARY_SIZE,
+                          [](uint8_t byte) { return byte == BUFFER_SENTINEL; }));
+}
+
+TEST_F(SidebandGrpcWriteTests, WriteSidebandMessage_OneByteAboveCapacity_DoesNotSerializeOrWrite)
+{
+  BoundedSocketSidebandData sideband(0);
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+  message.set_sideband_identifier(std::string(static_cast<size_t>(SERIALIZE_BUFFER_SIZE - 3), 'a'));
+  ASSERT_EQ(SERIALIZE_BUFFER_SIZE + 1, message.ByteSizeLong());
+
+  EXPECT_EQ(0, WriteSidebandMessage(sideband.token(), message));
+  EXPECT_EQ(0, sideband.write_calls);
+  const auto* buffer = sideband.SerializeBuffer();
+  EXPECT_TRUE(std::all_of(buffer, buffer + SERIALIZE_BUFFER_SIZE + BoundedSocketSidebandData::CANARY_SIZE,
+                          [](uint8_t byte) { return byte == BUFFER_SENTINEL; }));
+}
+
+TEST_F(SidebandGrpcWriteTests, WriteSidebandMessage_TransportFailure_ReturnsZero)
+{
+  BoundedSocketSidebandData sideband(0);
+  sideband.write_succeeds = false;
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+  message.set_sideband_identifier("valid");
+
+  EXPECT_EQ(0, WriteSidebandMessage(sideband.token(), message));
+  EXPECT_EQ(1, sideband.write_calls);
+}
+
+TEST(SidebandGrpcReadTests, ReadSidebandMessage_FailedPayloadRead_DoesNotParse)
+{
+  BoundedSocketSidebandData sideband(2);
+  sideband.read_succeeds = false;
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+  message.set_sideband_identifier("unchanged");
+  const auto original_message = message.SerializeAsString();
+
+  EXPECT_FALSE(ReadSidebandMessage(sideband.token(), &message));
+  EXPECT_EQ(original_message, message.SerializeAsString());
+}
+
+TEST(SidebandGrpcReadTests, ReadSidebandMessage_ShortPayloadRead_DoesNotParse)
+{
+  BoundedSocketSidebandData sideband(2, std::string("\x08\x04", 2));
+  sideband.short_read = true;
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+  message.set_sideband_identifier("unchanged");
+  const auto original_message = message.SerializeAsString();
+
+  EXPECT_FALSE(ReadSidebandMessage(sideband.token(), &message));
+  EXPECT_EQ(original_message, message.SerializeAsString());
+}
+
+TEST(SidebandGrpcReadTests, ReadSidebandMessage_LengthAboveIntMaxWithinCapacity_DoesNotReadPayload)
+{
+  const auto length = std::numeric_limits<int32_t>::max() + 1LL;
+  BoundedSocketSidebandData sideband(length);
+  sideband.capacity = length;
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+
+  EXPECT_FALSE(ReadSidebandMessage(sideband.token(), &message));
+  EXPECT_EQ(0, sideband.payload_reads);
+}
+
+class SidebandGrpcDirectInvalidLengthTests : public SidebandGrpcInvalidLengthTests {};
+
+TEST_P(SidebandGrpcDirectInvalidLengthTests, ReadSidebandMessage_InvalidLength_ReleasesWithoutParsing)
+{
+  DirectSidebandData sideband(GetParam().length);
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+  message.set_sideband_identifier("unchanged");
+  const auto original_message = message.SerializeAsString();
+
+  EXPECT_FALSE(ReadSidebandMessage(sideband.token(), &message));
+  EXPECT_EQ(1, sideband.finish_reads);
+  EXPECT_EQ(original_message, message.SerializeAsString());
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    DirectCapacityBoundaries,
+    SidebandGrpcDirectInvalidLengthTests,
+    ::testing::Values(
+        InvalidLengthCase{-1, "NegativeOne"},
+        InvalidLengthCase{SERIALIZE_BUFFER_SIZE + 1, "CapacityPlusOne"},
+        InvalidLengthCase{std::numeric_limits<int64_t>::max(), "Int64Max"}),
+    [](const ::testing::TestParamInfo<InvalidLengthCase>& info) { return info.param.name; });
+
+TEST(SidebandGrpcDirectTests, WriteSidebandMessage_OversizedMessage_DoesNotAcquireBuffer)
+{
+  DirectSidebandData sideband(0);
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+  message.set_sideband_identifier(std::string(static_cast<size_t>(SERIALIZE_BUFFER_SIZE), 'a'));
+
+  EXPECT_EQ(0, WriteSidebandMessage(sideband.token(), message));
+  EXPECT_EQ(0, sideband.begin_writes);
+}
+
+TEST(SidebandGrpcDirectTests, ReadSidebandMessage_ValidMessage_ParsesAndReleasesBuffer)
+{
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse expected;
+  expected.set_sideband_identifier("valid");
+  const auto payload = expected.SerializeAsString();
+  DirectSidebandData sideband(static_cast<int64_t>(payload.size()));
+  std::copy(payload.begin(), payload.end(), sideband.SerializeBuffer());
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+
+  EXPECT_TRUE(ReadSidebandMessage(sideband.token(), &message));
+  EXPECT_EQ(payload, message.SerializeAsString());
+  EXPECT_EQ(1, sideband.finish_reads);
+}
+
+TEST(SidebandGrpcDirectTests, WriteSidebandMessage_FinishFailure_ReturnsZero)
+{
+  DirectSidebandData sideband(0);
+  sideband.finish_succeeds = false;
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+  message.set_sideband_identifier("valid");
+
+  EXPECT_EQ(0, WriteSidebandMessage(sideband.token(), message));
+  EXPECT_EQ(1, sideband.begin_writes);
+}
+
+TEST(SidebandGrpcDirectTests, WriteSidebandMessage_ValidMessage_SerializesIntoDirectBuffer)
+{
+  DirectSidebandData sideband(0);
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+  message.set_sideband_identifier("valid");
+  const auto payload = message.SerializeAsString();
+
+  EXPECT_EQ(static_cast<int64_t>(payload.size()), WriteSidebandMessage(sideband.token(), message));
+  EXPECT_EQ(payload, std::string(reinterpret_cast<const char*>(sideband.SerializeBuffer()), payload.size()));
+}
+
+TEST(SidebandGrpcDirectTests, ReadSidebandMessage_FinishFailure_ReturnsFalse)
+{
+  DirectSidebandData sideband(0);
+  sideband.finish_succeeds = false;
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+
+  EXPECT_FALSE(ReadSidebandMessage(sideband.token(), &message));
+  EXPECT_EQ(1, sideband.finish_reads);
+}
+
+TEST_F(SidebandGrpcWriteTests, WriteSidebandMessage_EmptyMessage_WritesZeroLengthFrame)
+{
+  BoundedSocketSidebandData sideband(0);
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+
+  EXPECT_EQ(0, WriteSidebandMessage(sideband.token(), message));
+  EXPECT_EQ(1, sideband.write_calls);
+  EXPECT_EQ(0, sideband.last_written_bytes);
+}
+
+class SidebandSocketInvalidLengthTests : public SidebandGrpcInvalidLengthTests {};
+
+TEST_P(SidebandSocketInvalidLengthTests, ReadFromLengthPrefixed_InvalidLength_DoesNotReadSocket)
+{
+  SocketTransportProbe sideband;
+  uint8_t byte = BUFFER_SENTINEL;
+  int64_t bytes_read = -1;
+
+  EXPECT_FALSE(sideband.ReadFromLengthPrefixed(&byte, GetParam().length, &bytes_read));
+  EXPECT_EQ(0, sideband.payload_reads);
+  EXPECT_EQ(0, bytes_read);
+  EXPECT_EQ(BUFFER_SENTINEL, byte);
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    TransportCapacityBoundaries,
+    SidebandSocketInvalidLengthTests,
+    ::testing::Values(
+        InvalidLengthCase{-1, "NegativeOne"},
+        InvalidLengthCase{SERIALIZE_BUFFER_SIZE + 1, "CapacityPlusOne"},
+        InvalidLengthCase{std::numeric_limits<int64_t>::max(), "Int64Max"}),
+    [](const ::testing::TestParamInfo<InvalidLengthCase>& info) { return info.param.name; });
 
 }  // namespace
 }  // namespace unit
