@@ -1188,7 +1188,6 @@ functions = {
                 'cppName': 'numberOfSamples',
                 'direction': 'in',
                 'grpc_type': 'int64',
-                'is_size_param': True,
                 'name': 'numberOfSamples',
                 'type': 'ViInt64'
             },
@@ -1205,8 +1204,8 @@ functions = {
                 'grpc_type': 'repeated nidevice_grpc.NIComplexNumberF32',
                 'name': 'data',
                 'size': {
-                    'mechanism': 'passed-in',
-                    'value': 'numberOfSamples'
+                    'mechanism': 'custom-code',
+                    'value': 'numberOfSamples * numberOfRecords'
                 },
                 'type': 'struct NIComplexNumberF32[]'
             },
@@ -1260,7 +1259,6 @@ functions = {
                 'cppName': 'numberOfSamples',
                 'direction': 'in',
                 'grpc_type': 'int64',
-                'is_size_param': True,
                 'name': 'numberOfSamples',
                 'type': 'ViInt64'
             },
@@ -1277,8 +1275,8 @@ functions = {
                 'grpc_type': 'repeated nidevice_grpc.NIComplexNumber',
                 'name': 'data',
                 'size': {
-                    'mechanism': 'passed-in',
-                    'value': 'numberOfSamples'
+                    'mechanism': 'custom-code',
+                    'value': 'numberOfSamples * numberOfRecords'
                 },
                 'type': 'struct NIComplexNumber[]'
             },
@@ -1332,7 +1330,6 @@ functions = {
                 'cppName': 'numberOfSamples',
                 'direction': 'in',
                 'grpc_type': 'int64',
-                'is_size_param': True,
                 'name': 'numberOfSamples',
                 'type': 'ViInt64'
             },
@@ -1349,8 +1346,8 @@ functions = {
                 'grpc_type': 'repeated nidevice_grpc.NIComplexI16',
                 'name': 'data',
                 'size': {
-                    'mechanism': 'passed-in',
-                    'value': 'numberOfSamples'
+                    'mechanism': 'custom-code',
+                    'value': 'numberOfSamples * numberOfRecords'
                 },
                 'type': 'struct NIComplexI16[]'
             },

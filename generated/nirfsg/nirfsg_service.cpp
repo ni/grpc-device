@@ -2169,19 +2169,17 @@ namespace nirfsg_grpc {
     try {
       auto vi_grpc_session = request->vi();
       ViSession vi = session_repository_->access_session(vi_grpc_session.name());
-
+      ViInt32 number_of_sparameters {};
+      ViInt32 number_of_ports {};
       while (true) {
-        auto status = library_->GetDeembeddingSparameters(vi, nullptr, 0, nullptr, nullptr);
+        auto status = library_->GetDeembeddingSparameters(vi, nullptr, 0, &number_of_sparameters, &number_of_ports);
         if (!status_ok(status)) {
           return ConvertApiErrorStatusForViSession(context, status, vi);
         }
-        ViInt32 sparameters_array_size = status;
-
-        std::vector<NIComplexNumber> sparameters(sparameters_array_size, NIComplexNumber());
-        ViInt32 number_of_sparameters {};
-        ViInt32 number_of_ports {};
+        std::vector<NIComplexNumber> sparameters(number_of_sparameters, NIComplexNumber());
+        auto sparameters_array_size = number_of_sparameters;
         status = library_->GetDeembeddingSparameters(vi, sparameters.data(), sparameters_array_size, &number_of_sparameters, &number_of_ports);
-        if (status == kErrorReadBufferTooSmall || status == kWarningCAPIStringTruncatedToFitBuffer || status > static_cast<decltype(status)>(sparameters_array_size)) {
+        if (status == kErrorReadBufferTooSmall || status == kWarningCAPIStringTruncatedToFitBuffer) {
           // buffer is now too small, try again
           continue;
         }
@@ -2190,6 +2188,13 @@ namespace nirfsg_grpc {
         }
         response->set_status(status);
         convert_to_grpc(sparameters, response->mutable_sparameters());
+        {
+          auto shrunk_size = number_of_sparameters;
+          auto current_size = response->mutable_sparameters()->size();
+          if (shrunk_size != current_size) {
+            response->mutable_sparameters()->DeleteSubrange(shrunk_size, current_size - shrunk_size);
+          }
+        }
         response->set_number_of_sparameters(number_of_sparameters);
         response->set_number_of_ports(number_of_ports);
         return ::grpc::Status::OK;
@@ -2531,18 +2536,16 @@ namespace nirfsg_grpc {
       ViSession vi = session_repository_->access_session(vi_grpc_session.name());
       auto identifier_mbcs = convert_from_grpc<std::string>(request->identifier());
       auto identifier = identifier_mbcs.c_str();
-
+      ViInt32 actual_data_size {};
       while (true) {
-        auto status = library_->GetUserData(vi, identifier, 0, nullptr, nullptr);
+        auto status = library_->GetUserData(vi, identifier, 0, nullptr, &actual_data_size);
         if (!status_ok(status)) {
           return ConvertApiErrorStatusForViSession(context, status, vi);
         }
-        ViInt32 buffer_size = status;
-
-        std::string data(buffer_size, '\0');
-        ViInt32 actual_data_size {};
+        std::string data(actual_data_size, '\0');
+        auto buffer_size = actual_data_size;
         status = library_->GetUserData(vi, identifier, buffer_size, (ViInt8*)data.data(), &actual_data_size);
-        if (status == kErrorReadBufferTooSmall || status == kWarningCAPIStringTruncatedToFitBuffer || status > static_cast<decltype(status)>(buffer_size)) {
+        if (status == kErrorReadBufferTooSmall || status == kWarningCAPIStringTruncatedToFitBuffer) {
           // buffer is now too small, try again
           continue;
         }
@@ -2551,6 +2554,7 @@ namespace nirfsg_grpc {
         }
         response->set_status(status);
         response->set_data(data);
+        response->mutable_data()->resize(actual_data_size);
         response->set_actual_data_size(actual_data_size);
         return ::grpc::Status::OK;
       }

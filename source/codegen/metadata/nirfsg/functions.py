@@ -1807,8 +1807,9 @@ functions = {
                 'grpc_type': 'repeated nidevice_grpc.NIComplexNumber',
                 'name': 'sparameters',
                 'size': {
-                    'mechanism': 'ivi-dance',
-                    'value': 'sparametersArraySize'
+                    'mechanism': 'ivi-dance-with-a-twist',
+                    'value': 'sparametersArraySize',
+                    'value_twist': 'numberOfSparameters'
                 },
                 'type': 'struct NIComplexNumber[]'
             },
@@ -2174,8 +2175,9 @@ functions = {
                 'grpc_type': 'bytes',
                 'name': 'data',
                 'size': {
-                    'mechanism': 'ivi-dance',
-                    'value': 'bufferSize'
+                    'mechanism': 'ivi-dance-with-a-twist',
+                    'value': 'bufferSize',
+                    'value_twist': 'actualDataSize'
                 },
                 'type': 'ViInt8[]'
             },

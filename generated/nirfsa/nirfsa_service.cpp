@@ -1403,7 +1403,7 @@ namespace nirfsa_grpc {
       ViInt64 number_of_records = request->number_of_records();
       ViInt64 number_of_samples = request->number_of_samples();
       ViReal64 timeout = request->timeout();
-      std::vector<NIComplexNumberF32> data(number_of_samples, NIComplexNumberF32());
+      std::vector<NIComplexNumberF32> data(number_of_samples * number_of_records, NIComplexNumberF32());
       std::vector<niRFSA_wfmInfo> wfm_info(number_of_records, niRFSA_wfmInfo());
       auto status = library_->FetchIQMultiRecordComplexF32(vi, channel_list, starting_record, number_of_records, number_of_samples, timeout, data.data(), wfm_info.data());
       if (!status_ok(status)) {
@@ -1435,7 +1435,7 @@ namespace nirfsa_grpc {
       ViInt64 number_of_records = request->number_of_records();
       ViInt64 number_of_samples = request->number_of_samples();
       ViReal64 timeout = request->timeout();
-      std::vector<NIComplexNumber> data(number_of_samples, NIComplexNumber());
+      std::vector<NIComplexNumber> data(number_of_samples * number_of_records, NIComplexNumber());
       std::vector<niRFSA_wfmInfo> wfm_info(number_of_records, niRFSA_wfmInfo());
       auto status = library_->FetchIQMultiRecordComplexF64(vi, channel_list, starting_record, number_of_records, number_of_samples, timeout, data.data(), wfm_info.data());
       if (!status_ok(status)) {
@@ -1467,7 +1467,7 @@ namespace nirfsa_grpc {
       ViInt64 number_of_records = request->number_of_records();
       ViInt64 number_of_samples = request->number_of_samples();
       ViReal64 timeout = request->timeout();
-      std::vector<NIComplexI16> data(number_of_samples, NIComplexI16());
+      std::vector<NIComplexI16> data(number_of_samples * number_of_records, NIComplexI16());
       std::vector<niRFSA_wfmInfo> wfm_info(number_of_records, niRFSA_wfmInfo());
       auto status = library_->FetchIQMultiRecordComplexI16(vi, channel_list, starting_record, number_of_records, number_of_samples, timeout, data.data(), wfm_info.data());
       if (!status_ok(status)) {
