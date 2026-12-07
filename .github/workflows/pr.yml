@@ -16,7 +16,7 @@ jobs:
     name: Run CI
     uses: $/.github/workflows/ci.yml
     permissions:
-      contents: read
+      contents: write
       checks: write
       pull-requests: write
       security-events: write
