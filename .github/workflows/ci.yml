@@ -11,9 +11,16 @@ permissions:
   contents: read
 
 jobs:
+  check_workflows:
+    uses: ./.github/workflows/check_workflows.yml
+    permissions:
+      security-events: write
+
   validate_imported_protos:
+    needs: check_workflows
     uses: ./.github/workflows/validate_imported_protos.yml
   validate_python:
+    needs: check_workflows
     uses: ./.github/workflows/validate_python.yml
   build_desktop:
     needs:
