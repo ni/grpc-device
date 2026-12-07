@@ -14,7 +14,7 @@ permissions: {}
 jobs:
   run_ci:
     name: Run CI
-    uses: $/.github/workflows/CI.yml
+    uses: $/.github/workflows/ci.yml
     permissions:
       contents: read
       checks: write
