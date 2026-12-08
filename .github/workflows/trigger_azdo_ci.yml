@@ -1,6 +1,7 @@
 name: Trigger AzDO CIs
 
 on:
+  # zizmor: ignore[dangerous-triggers] -- gated by workflow_run success and same-repository head
   workflow_run:
     workflows: [CI]
     types:
@@ -19,16 +20,17 @@ jobs:
     runs-on: windows-latest
     steps:
     - name: Checkout CMakeLists.txt
-      if: ${{ github.repository == 'ni/grpc-device' }}
+      if: ${{ github.repository == 'ni/grpc-device' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository }}
       uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       with:
         ref: ${{ github.event.workflow_run.head_sha }}
         sparse-checkout: CMakeLists.txt
         sparse-checkout-cone-mode: false
+        persist-credentials: false
 
     - name: Get version from CMakeLists.txt
       id: version
-      if: ${{ github.repository == 'ni/grpc-device' }}
+      if: ${{ github.repository == 'ni/grpc-device' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository }}
       shell: pwsh
       run: |
         $cmake = Get-Content -Raw CMakeLists.txt
@@ -42,7 +44,7 @@ jobs:
         Write-Host "Version: $($Matches[1]).$($Matches[2]).$($Matches[3])"
 
     - name: Trigger Main CI 
-      if: ${{ github.repository == 'ni/grpc-device' && github.event.workflow_run.head_branch == 'main' }}
+      if: ${{ github.repository == 'ni/grpc-device' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' }}
       shell: pwsh
       env:
         AZDO_TOKEN: ${{ secrets.AZDO_PIPELINE_TRIGGERS }}
@@ -65,7 +67,7 @@ jobs:
         Invoke-RestMethod -Method Post -Uri 'https://dev.azure.com/ni/DevCentral/_apis/build/builds?api-version=7.1' -Headers $headers -Body $body
                                   
     - name: Trigger Release CI 
-      if: ${{ github.repository == 'ni/grpc-device' && startsWith(github.event.workflow_run.head_branch, 'releases') }}
+      if: ${{ github.repository == 'ni/grpc-device' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && startsWith(github.event.workflow_run.head_branch, 'releases') }}
       shell: pwsh
       env:
         AZDO_TOKEN: ${{ secrets.AZDO_PIPELINE_TRIGGERS }}
