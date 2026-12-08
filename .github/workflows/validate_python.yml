@@ -33,6 +33,8 @@ jobs:
       run: |
         ni-python-styleguide lint source/codegen/*.py examples
 
+    - name: Set up Python
+      uses: ni/python-actions/setup-python@edaf1454897cb4cd5f6fc0757cb62dee455e57fd # v0.10.1
     - name: Install poetry for validate_examples.py
       uses: ni/python-actions/setup-poetry@edaf1454897cb4cd5f6fc0757cb62dee455e57fd # v0.10.1
       with:
