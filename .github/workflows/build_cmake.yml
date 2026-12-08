@@ -80,6 +80,10 @@ jobs:
       with:
           cmake-version: '3.18.x'
 
+    - name: Get number of CPU cores
+      uses: SimenB/github-actions-cpu-cores@97ba232459a8e02ff6121db9362b09661c875ab8 # v2
+      id: cpu-cores
+
     - name: Configure
       env:
           CC: ${{ matrix.config.cc }}
@@ -95,11 +99,15 @@ jobs:
     # deleted and then rebuilt from scratch, which can help resolve
     # inconsistencies and errors.
     - name: Build
+      env:
+        CPU_CORES: ${{ steps.cpu-cores.outputs.count }}
+      shell: bash
       run: >
         cmake
         --build build
         --clean-first
         --config ${{ matrix.config.build_type }}
+        -j "$CPU_CORES"
 
     # The generated source in git must match the output of workflow builds.
     # If this step fails, something is changing during build. Either:
@@ -110,8 +118,12 @@ jobs:
 
     - name: Run Tests
       working-directory: build
+      env:
+        CPU_CORES: ${{ steps.cpu-cores.outputs.count }}
+      shell: bash
       run: >
         ctest
+        -j "$CPU_CORES"
         -C ${{ matrix.config.build_type }}
         -E System
         --output-on-failure
