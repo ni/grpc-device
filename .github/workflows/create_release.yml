@@ -84,26 +84,30 @@ jobs:
         version: ${{ steps.previoustag.outputs.tag}}
 
     - name: "Create Draft Release"
-      uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd #v1
-      with:
-        artifacts: "downloads/artifacts/*"
-        commit: ${{ github.sha }}
-        draft: true
-        generateReleaseNotes: true
-        body: |
-          Updates since release ${{ steps.previoustag.outputs.tag }}:
-          * List any bug fixes or general updates for this release vs. the previous one.
-
-          Breaking Changes:
-          * List out any breaking changes introduced since the last release.
-
-          This release contains the ni-grpc-device-server application for Windows, Linux Desktop, and Linux RT.
-
-          It also contains client bundles that contain the proto files needed to build a gRPC client as well as several example clients.
-
-          Documentation on using this release can be found in our [README](https://github.com/ni/grpc-device#downloading-a-release) and [wiki](https://github.com/ni/grpc-device/wiki).
-
-          ⚠ Use the below generated release notes to populate the "Updates" and "Breaking Changes" sections above. Any PRs with a breaking change should be tagged with the 'breaking-change' label. ⚠
-        name: "NI gRPC Device Server ${{ steps.semvers.outputs.patch }}"
-        tag: ${{ steps.semvers.outputs.v_patch }}
-        token: ${{ secrets.GITHUB_TOKEN }}
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        PREVIOUS_TAG: ${{ steps.previoustag.outputs.tag }}
+        RELEASE_NAME: NI gRPC Device Server ${{ steps.semvers.outputs.patch }}
+        RELEASE_TAG: ${{ steps.semvers.outputs.v_patch }}
+      run: |
+        printf '%s\n' \
+          "Updates since release ${PREVIOUS_TAG}:" \
+          "* List any bug fixes or general updates for this release vs. the previous one." \
+          "" \
+          "Breaking Changes:" \
+          "* List out any breaking changes introduced since the last release." \
+          "" \
+          "This release contains the ni-grpc-device-server application for Windows, Linux Desktop, and Linux RT." \
+          "" \
+          "It also contains client bundles that contain the proto files needed to build a gRPC client as well as several example clients." \
+          "" \
+          "Documentation on using this release can be found in our [README](https://github.com/ni/grpc-device#downloading-a-release) and [wiki](https://github.com/ni/grpc-device/wiki)." \
+          "" \
+          "⚠ Use the below generated release notes to populate the \"Updates\" and \"Breaking Changes\" sections above. Any PRs with a breaking change should be tagged with the 'breaking-change' label. ⚠" \
+          > release-notes.md
+        gh release create "$RELEASE_TAG" downloads/artifacts/* \
+          --draft \
+          --generate-notes \
+          --target "$GITHUB_SHA" \
+          --title "$RELEASE_NAME" \
+          --notes-file release-notes.md
