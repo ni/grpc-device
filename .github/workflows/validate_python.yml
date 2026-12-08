@@ -36,8 +36,8 @@ jobs:
     - name: Install poetry for validate_examples.py
       uses: ni/python-actions/setup-poetry@edaf1454897cb4cd5f6fc0757cb62dee455e57fd # v0.10.1
       with:
-      	use-cache: false
-
+        use-cache: false
+        
     - name: Validate examples (except aio)
       run: |
         python source/codegen/validate_examples.py --exclude="-aio\.py$"
