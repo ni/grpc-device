@@ -13,16 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout Repo
-      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      with:
-        persist-credentials: false
+      uses: actions/checkout@v4
 
     - name: Initialize ni-apis submodule
       run: |
         git submodule update --init third_party/ni-apis
 
     - name: Setup python3
-      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      uses: actions/setup-python@v5
       with:
         python-version: '3.11.x'
 
@@ -33,13 +31,11 @@ jobs:
       run: |
         ni-python-styleguide lint source/codegen/*.py examples
 
-    - name: Set up Python
-      uses: ni/python-actions/setup-python@edaf1454897cb4cd5f6fc0757cb62dee455e57fd # v0.10.1
     - name: Install poetry for validate_examples.py
-      uses: ni/python-actions/setup-poetry@edaf1454897cb4cd5f6fc0757cb62dee455e57fd # v0.10.1
+      uses: abatilo/actions-poetry@0dd19c9498c3dc8728967849d0d2eae428a8a3d8 # v4
       with:
-        use-cache: false
-        
+        poetry-version: 1.8.2
+
     - name: Validate examples (except aio)
       run: |
         python source/codegen/validate_examples.py --exclude="-aio\.py$"
