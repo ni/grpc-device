@@ -2068,6 +2068,10 @@ enums = {
                 'value': 1200
             },
             {
+                'name': 'READY_FOR_ADVANCE_EVENT',
+                'value': 1202
+            },
+            {
                 'name': 'READY_FOR_REF_EVENT',
                 'value': 1201
             },
@@ -2090,10 +2094,6 @@ enums = {
             {
                 'name': 'ARM_REF_TRIGGER',
                 'value': 1103
-            },
-            {
-                'name': 'READY_FOR_ADVANCE_EVENT',
-                'value': 1202
             }
         ]
     },

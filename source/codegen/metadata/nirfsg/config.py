@@ -3,7 +3,7 @@
 config = {
     'additional_headers': {
     },
-    'api_version': '27.0.0d9999',
+    'api_version': '27.0.0',
     'c_function_prefix': 'niRFSG_',
     'c_header': 'niRFSG.h',
     'close_function': 'Close',

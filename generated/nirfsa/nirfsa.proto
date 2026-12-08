@@ -1,6 +1,6 @@
 
 //---------------------------------------------------------------------
-// This file is generated from NI-RFSA API metadata version 27.0.0d9999
+// This file is generated from NI-RFSA API metadata version 27.0.0
 //---------------------------------------------------------------------
 // Proto file for the NI-RFSA Metadata
 //---------------------------------------------------------------------
@@ -736,13 +736,13 @@ enum Signal {
   SIGNAL_REF_TRIGGER = 702;
   SIGNAL_ADVANCE_TRIGGER = 1102;
   SIGNAL_READY_FOR_START_EVENT = 1200;
+  SIGNAL_READY_FOR_ADVANCE_EVENT = 1202;
   SIGNAL_READY_FOR_REF_EVENT = 1201;
   SIGNAL_END_OF_RECORD_EVENT = 1203;
   SIGNAL_DONE_EVENT = 1204;
   SIGNAL_REF_CLOCK = 1205;
   SIGNAL_USER = 1206;
   SIGNAL_ARM_REF_TRIGGER = 1103;
-  SIGNAL_READY_FOR_ADVANCE_EVENT = 1202;
 }
 
 enum SparameterOrientation {
