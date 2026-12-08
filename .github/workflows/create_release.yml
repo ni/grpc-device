@@ -15,56 +15,57 @@ jobs:
       contents: write
     steps:
     - name: Checkout Repo
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       with:
         fetch-depth: 0
+        persist-credentials: false
 
-    - uses: actions/download-artifact@v4
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
       with:
         name: ni-grpc-device-client
         path: downloads/ni-grpc-device-client
 
-    - uses: vimtor/action-zip@v1
+    - uses: vimtor/action-zip@5f1c4aa587ea41db1110df6a99981dbe19cee310 # v1
       with:
         files: downloads/ni-grpc-device-client
         dest: downloads/artifacts/ni-grpc-device-client.zip
 
-    - uses: actions/download-artifact@v4
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
       with:
         name: ni-grpc-device-client-Linux
         path: downloads/artifacts
 
-    - uses: actions/download-artifact@v4
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
       with:
         name: ni-grpc-device-server-linux-glibc2_38-x64
         path: downloads/artifacts
 
-    - uses: actions/download-artifact@v4
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
       with:
         name: ni-grpc-device-server-linux-glibc2_38-x64-debug-symbols
         path: downloads/artifacts
 
-    - uses: actions/download-artifact@v4
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
       with:
         name: ni-grpc-device-server-ni-linux-rt-x64
         path: downloads/artifacts
 
-    - uses: actions/download-artifact@v4
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
       with:
         name: ni-grpc-device-server-windows-x64
         path: downloads/ni-grpc-device-server-windows-x64
 
-    - uses: vimtor/action-zip@v1
+    - uses: vimtor/action-zip@5f1c4aa587ea41db1110df6a99981dbe19cee310 # v1
       with:
         files: downloads/ni-grpc-device-server-windows-x64
         dest: downloads/artifacts/ni-grpc-device-server-windows-x64.zip
 
-    - uses: actions/download-artifact@v4
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
       with:
         name: ni-grpc-device-server-windows-x64-debug-symbols
         path: downloads/ni-grpc-device-server-windows-x64-debug-symbols
 
-    - uses: vimtor/action-zip@v1
+    - uses: vimtor/action-zip@5f1c4aa587ea41db1110df6a99981dbe19cee310 # v1
       with:
         files: downloads/ni-grpc-device-server-windows-x64-debug-symbols
         dest: downloads/artifacts/ni-grpc-device-server-windows-x64-debug-symbols.zip
@@ -78,7 +79,7 @@ jobs:
 
     - name: "Get next version"
       id: semvers
-      uses: "WyriHaximus/github-action-next-semvers@v1"
+      uses: "WyriHaximus/github-action-next-semvers@d079934efaf011a4cf8912d4637097fe35d32b93" # v1
       with:
         version: ${{ steps.previoustag.outputs.tag}}
 
