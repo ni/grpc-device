@@ -11,25 +11,32 @@ permissions:
   contents: read
 
 jobs:
+  check_workflows:
+    uses: $/.github/workflows/check_workflows.yml
+    permissions:
+      security-events: write
+
   validate_imported_protos:
-    uses: ./.github/workflows/validate_imported_protos.yml
+    needs: check_workflows
+    uses: $/.github/workflows/validate_imported_protos.yml
   validate_python:
-    uses: ./.github/workflows/validate_python.yml
+    needs: check_workflows
+    uses: $/.github/workflows/validate_python.yml
   build_desktop:
     needs:
       - validate_imported_protos
       - validate_python
-    uses: ./.github/workflows/build_cmake.yml
+    uses: $/.github/workflows/build_cmake.yml
   build_nilrt:
     needs:
       - validate_imported_protos
       - validate_python
-    uses: ./.github/workflows/build_nilrt.yml
+    uses: $/.github/workflows/build_nilrt.yml
   run_win_system_tests:
     needs: build_desktop
-    uses: ./.github/workflows/run_win_system_tests.yml
+    uses: $/.github/workflows/run_win_system_tests.yml
   create_client_artifacts:
-    uses: ./.github/workflows/create_client_artifacts.yml
+    uses: $/.github/workflows/create_client_artifacts.yml
   create_release:
     if: ${{ startsWith(github.ref, 'refs/heads/releases') && github.event_name == 'push' }}
     needs:
@@ -39,4 +46,24 @@ jobs:
     # Only this job needs write access (to create the draft GitHub release).
     permissions:
       contents: write
-    uses: ./.github/workflows/create_release.yml
+    uses: $/.github/workflows/create_release.yml
+  trigger_azdo_ci:
+    needs:
+      - check_workflows
+      - validate_imported_protos
+      - validate_python
+      - build_desktop
+      - build_nilrt
+      - run_win_system_tests
+      - create_client_artifacts
+      - create_release
+    if: >-
+      ${{
+        github.repository == 'ni/grpc-device' &&
+        (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/releases/')) &&
+        !cancelled() &&
+        !failure()
+      }}
+    uses: $/.github/workflows/trigger_azdo_ci.yml
+    secrets:
+      AZDO_PIPELINE_TRIGGERS: ${{ secrets.AZDO_PIPELINE_TRIGGERS }}

@@ -1,13 +1,10 @@
 name: Trigger AzDO CIs
 
 on:
-  workflow_run:
-    workflows: [CI]
-    types:
-      - completed
-    branches:
-      - main
-      - 'releases/**'
+  workflow_call:
+    secrets:
+      AZDO_PIPELINE_TRIGGERS:
+        required: true
   workflow_dispatch:
 
 permissions:
@@ -19,16 +16,16 @@ jobs:
     runs-on: windows-latest
     steps:
     - name: Checkout CMakeLists.txt
-      if: ${{ github.repository == 'ni/grpc-device' }}
-      uses: actions/checkout@v4
+      if: ${{ github.repository == 'ni/grpc-device' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/releases/')) }}
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       with:
-        ref: ${{ github.event.workflow_run.head_sha }}
         sparse-checkout: CMakeLists.txt
         sparse-checkout-cone-mode: false
+        persist-credentials: false
 
     - name: Get version from CMakeLists.txt
       id: version
-      if: ${{ github.repository == 'ni/grpc-device' }}
+      if: ${{ github.repository == 'ni/grpc-device' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/releases/')) }}
       shell: pwsh
       run: |
         $cmake = Get-Content -Raw CMakeLists.txt
@@ -42,7 +39,7 @@ jobs:
         Write-Host "Version: $($Matches[1]).$($Matches[2]).$($Matches[3])"
 
     - name: Trigger Main CI 
-      if: ${{ github.repository == 'ni/grpc-device' && github.event.workflow_run.head_branch == 'main' }}
+      if: ${{ github.repository == 'ni/grpc-device' && github.ref == 'refs/heads/main' }}
       shell: pwsh
       env:
         AZDO_TOKEN: ${{ secrets.AZDO_PIPELINE_TRIGGERS }}
@@ -65,7 +62,7 @@ jobs:
         Invoke-RestMethod -Method Post -Uri 'https://dev.azure.com/ni/DevCentral/_apis/build/builds?api-version=7.1' -Headers $headers -Body $body
                                   
     - name: Trigger Release CI 
-      if: ${{ github.repository == 'ni/grpc-device' && startsWith(github.event.workflow_run.head_branch, 'releases') }}
+      if: ${{ github.repository == 'ni/grpc-device' && startsWith(github.ref, 'refs/heads/releases/') }}
       shell: pwsh
       env:
         AZDO_TOKEN: ${{ secrets.AZDO_PIPELINE_TRIGGERS }}
