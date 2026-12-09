@@ -62,14 +62,7 @@ jobs:
         github.repository == 'ni/grpc-device' &&
         (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/releases/')) &&
         !cancelled() &&
-        needs.check_workflows.result == 'success' &&
-        needs.validate_imported_protos.result == 'success' &&
-        needs.validate_python.result == 'success' &&
-        needs.build_desktop.result == 'success' &&
-        needs.build_nilrt.result == 'success' &&
-        needs.run_win_system_tests.result == 'success' &&
-        needs.create_client_artifacts.result == 'success' &&
-        (needs.create_release.result == 'success' || needs.create_release.result == 'skipped')
+        !failure()
       }}
     uses: $/.github/workflows/trigger_azdo_ci.yml
     secrets:
