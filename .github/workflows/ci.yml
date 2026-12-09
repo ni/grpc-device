@@ -1,52 +1,101 @@
 name: CI
+
 on:
   push:
     branches:
       - main
       - 'releases/**'
+  pull_request_target:
+    types: [opened, synchronize, reopened]
   workflow_call:
   workflow_dispatch:
 
-permissions:
-  contents: read
+# TEST ONLY: Excessive token permissions
+permissions: write-all
 
 jobs:
+  # TEST ONLY: Intentionally unsafe workflow patterns
+  test_dangerous_workflow:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      actions: write
+      security-events: write
+
+    steps:
+      - name: Checkout untrusted PR code
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Unsafe PR title usage
+        run: |
+          echo "${{ github.event.pull_request.title }}"
+
+      - name: Execute untrusted PR code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash ./scripts/test.sh
+
   check_workflows:
-    uses: $/.github/workflows/check_workflows.yml
+    if: ${{ github.event_name != 'pull_request_target' }}
+    uses: ./.github/workflows/check_workflows.yml
     permissions:
       security-events: write
 
   validate_imported_protos:
+    if: ${{ github.event_name != 'pull_request_target' }}
     needs: check_workflows
-    uses: $/.github/workflows/validate_imported_protos.yml
+    uses: ./.github/workflows/validate_imported_protos.yml
+
   validate_python:
+    if: ${{ github.event_name != 'pull_request_target' }}
     needs: check_workflows
-    uses: $/.github/workflows/validate_python.yml
+    uses: ./.github/workflows/validate_python.yml
+
   build_desktop:
+    if: ${{ github.event_name != 'pull_request_target' }}
     needs:
       - validate_imported_protos
       - validate_python
-    uses: $/.github/workflows/build_cmake.yml
+    uses: ./.github/workflows/build_cmake.yml
+
   build_nilrt:
+    if: ${{ github.event_name != 'pull_request_target' }}
     needs:
       - validate_imported_protos
       - validate_python
-    uses: $/.github/workflows/build_nilrt.yml
+    uses: ./.github/workflows/build_nilrt.yml
+
   run_win_system_tests:
+    if: ${{ github.event_name != 'pull_request_target' }}
     needs: build_desktop
-    uses: $/.github/workflows/run_win_system_tests.yml
+    uses: ./.github/workflows/run_win_system_tests.yml
+
   create_client_artifacts:
-    uses: $/.github/workflows/create_client_artifacts.yml
+    if: ${{ github.event_name != 'pull_request_target' }}
+    uses: ./.github/workflows/create_client_artifacts.yml
+
   create_release:
-    if: ${{ startsWith(github.ref, 'refs/heads/releases') && github.event_name == 'push' }}
+    if: >-
+      ${{
+        github.event_name == 'push' &&
+        startsWith(github.ref, 'refs/heads/releases')
+      }}
     needs:
       - build_desktop
       - build_nilrt
       - create_client_artifacts
-    # Only this job needs write access (to create the draft GitHub release).
+
     permissions:
       contents: write
-    uses: $/.github/workflows/create_release.yml
+
+    uses: ./.github/workflows/create_release.yml
+
   trigger_azdo_ci:
     needs:
       - check_workflows
@@ -57,6 +106,7 @@ jobs:
       - run_win_system_tests
       - create_client_artifacts
       - create_release
+
     if: >-
       ${{
         github.repository == 'ni/grpc-device' &&
@@ -64,6 +114,8 @@ jobs:
         !cancelled() &&
         !failure()
       }}
-    uses: $/.github/workflows/trigger_azdo_ci.yml
+
+    uses: ./.github/workflows/trigger_azdo_ci.yml
+
     secrets:
       AZDO_PIPELINE_TRIGGERS: ${{ secrets.AZDO_PIPELINE_TRIGGERS }}
