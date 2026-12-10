@@ -2136,14 +2136,14 @@ mod_acc_cfg_averaging(const StubPtr& stub, const nidevice_grpc::Session& instrum
 }
 
 ModAccCfgSlotTypeResponse
-mod_acc_cfg_slot_type(const StubPtr& stub, const nidevice_grpc::Session& instrument, const std::string& selector_string, const simple_variant<ModAccMeasurementSlotType, pb::int32>& slot_type)
+mod_acc_cfg_slot_type(const StubPtr& stub, const nidevice_grpc::Session& instrument, const std::string& selector_string, const simple_variant<ModAccSlotType, pb::int32>& slot_type)
 {
   ::grpc::ClientContext context;
 
   auto request = ModAccCfgSlotTypeRequest{};
   request.mutable_instrument()->CopyFrom(instrument);
   request.set_selector_string(selector_string);
-  const auto slot_type_ptr = slot_type.get_if<ModAccMeasurementSlotType>();
+  const auto slot_type_ptr = slot_type.get_if<ModAccSlotType>();
   const auto slot_type_raw_ptr = slot_type.get_if<pb::int32>();
   if (slot_type_ptr) {
     request.set_slot_type(*slot_type_ptr);

@@ -391,7 +391,7 @@ TEST_F(NiRFmxTDSCDMADriverApiTests, ModAccPilotFromExample_FetchData_DataLooksRe
   EXPECT_SUCCESS(session, client::cfg_pilot(stub(), session, "", 0));
   EXPECT_SUCCESS(session, client::select_measurements(stub(), session, "", MEASUREMENT_TYPES_MODACC , true));
   EXPECT_SUCCESS(session, client::mod_acc_cfg_averaging(stub(), session, "", MODACC_AVERAGING_ENABLED_FALSE, 10));
-  EXPECT_SUCCESS(session, client::mod_acc_cfg_slot_type(stub(), session, "", MODACC_MEASUREMENT_SLOT_TYPE_PILOT));
+  EXPECT_SUCCESS(session, client::mod_acc_cfg_slot_type(stub(), session, "", MODACC_SLOT_TYPE_PILOT));
   EXPECT_SUCCESS(session, client::initiate(stub(), session, "", ""));
 
   const auto mod_acc_fetch_pilot_evm_response = client::mod_acc_fetch_pilot_evm(stub(), session, "", 10.00);

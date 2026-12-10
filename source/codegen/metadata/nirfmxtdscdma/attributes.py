@@ -450,7 +450,7 @@ attributes = {
     },
     7368709: {
         'access': 'read-write',
-        'enum': 'PvtRRCFilterEnabled',
+        'enum': 'PvtRrcFilterEnabled',
         'name': 'PVT_RRC_FILTER_ENABLED',
         'type': 'int32'
     },
