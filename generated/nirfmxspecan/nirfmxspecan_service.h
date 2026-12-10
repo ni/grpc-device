@@ -324,6 +324,7 @@ public:
   ::grpc::Status Initialize(::grpc::ServerContext* context, const InitializeRequest* request, InitializeResponse* response) override;
   ::grpc::Status InitializeFromNIRFSASession(::grpc::ServerContext* context, const InitializeFromNIRFSASessionRequest* request, InitializeFromNIRFSASessionResponse* response) override;
   ::grpc::Status Initiate(::grpc::ServerContext* context, const InitiateRequest* request, InitiateResponse* response) override;
+  ::grpc::Status LockMeasurementResults(::grpc::ServerContext* context, const LockMeasurementResultsRequest* request, LockMeasurementResultsResponse* response) override;
   ::grpc::Status MarkerCfgBandSpan(::grpc::ServerContext* context, const MarkerCfgBandSpanRequest* request, MarkerCfgBandSpanResponse* response) override;
   ::grpc::Status MarkerCfgFunctionType(::grpc::ServerContext* context, const MarkerCfgFunctionTypeRequest* request, MarkerCfgFunctionTypeResponse* response) override;
   ::grpc::Status MarkerCfgNumberOfMarkers(::grpc::ServerContext* context, const MarkerCfgNumberOfMarkersRequest* request, MarkerCfgNumberOfMarkersResponse* response) override;
@@ -533,6 +534,7 @@ public:
   ::grpc::Status TXPFetchMeasurement(::grpc::ServerContext* context, const TXPFetchMeasurementRequest* request, TXPFetchMeasurementResponse* response) override;
   ::grpc::Status TXPFetchPowerTrace(::grpc::ServerContext* context, const TXPFetchPowerTraceRequest* request, TXPFetchPowerTraceResponse* response) override;
   ::grpc::Status TXPRead(::grpc::ServerContext* context, const TXPReadRequest* request, TXPReadResponse* response) override;
+  ::grpc::Status UnlockMeasurementResults(::grpc::ServerContext* context, const UnlockMeasurementResultsRequest* request, UnlockMeasurementResultsResponse* response) override;
   ::grpc::Status WaitForAcquisitionComplete(::grpc::ServerContext* context, const WaitForAcquisitionCompleteRequest* request, WaitForAcquisitionCompleteResponse* response) override;
   ::grpc::Status WaitForMeasurementComplete(::grpc::ServerContext* context, const WaitForMeasurementCompleteRequest* request, WaitForMeasurementCompleteResponse* response) override;
 private:

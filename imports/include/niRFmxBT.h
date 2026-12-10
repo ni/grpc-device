@@ -2,7 +2,7 @@
 /****************************************************************************************************
 *          National Instruments RFmx BT
 *----------------------------------------------------------------------------------------------------
-*   Copyright(c) National Instruments 2024.  All Rights Reserved.
+*   Copyright(c) National Instruments 2027.  All Rights Reserved.
 *----------------------------------------------------------------------------------------------------
 *
 * Title:    niRFmxBT.h
@@ -64,6 +64,7 @@
 #define RFMXBT_ATTR_DETECTED_PAYLOAD_LENGTH                                                        0x00b0002b
 #define RFMXBT_ATTR_DETECTED_PACKET_FORMAT                                                         0x00b00043
 #define RFMXBT_ATTR_MODACC_MEASUREMENT_ENABLED                                                     0x00b04000
+#define RFMXBT_ATTR_MODACC_EVM_REFERENCE_SYMBOLS_MODE                                              0x00b04044
 #define RFMXBT_ATTR_MODACC_BURST_SYNCHRONIZATION_TYPE                                              0x00b0402b
 #define RFMXBT_ATTR_MODACC_IQ_ORIGIN_OFFSET_CORRECTION_ENABLED                                     0x00b04003
 #define RFMXBT_ATTR_MODACC_IQ_MISMATCH_CORRECTION_ENABLED                                          0x00b0403d
@@ -314,6 +315,10 @@
 #define RFMXBT_VAL_FREQUENCY_BAND_5_GHZ_3                                                         2
 #define RFMXBT_VAL_FREQUENCY_BAND_5_GHZ_4                                                         3
 #define RFMXBT_VAL_FREQUENCY_BAND_5_GHZ_3_4                                                       4
+
+// Values for RFMXBT_ATTR_MODACC_EVM_REFERENCE_SYMBOLS_MODE
+#define RFMXBT_VAL_MODACC_EVM_REFERENCE_SYMBOLS_MODE_ACQUIRED_WAVEFORM                            0
+#define RFMXBT_VAL_MODACC_EVM_REFERENCE_SYMBOLS_MODE_REFERENCE_WAVEFORM                           1
 
 // Values for RFMXBT_ATTR_MODACC_BURST_SYNCHRONIZATION_TYPE
 #define RFMXBT_VAL_MODACC_BURST_SYNCHRONIZATION_TYPE_NONE                                         0
@@ -834,6 +839,25 @@ int32 __stdcall RFmxBT_GetAttributeString(
    int32 attributeID,
    int32 arraySize,
    char attrVal[]
+);
+
+int32 __stdcall RFmxBT_ModAccCfgReferenceWaveform(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 x0,
+   float64 dx,
+   NIComplexSingle referenceWaveform[],
+   int32 arraySize
+);
+
+int32 __stdcall RFmxBT_ModAccCfgReferenceWaveformSplit(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 x0,
+   float64 dx,
+   float32 referenceWaveformI[],
+   float32 referenceWaveformQ[],
+   int32 arraySize
 );
 
 int32 __stdcall RFmxBT_AnalyzeIQ1Waveform(
@@ -2099,6 +2123,18 @@ int32 __stdcall RFmxBT_ModAccGetMeasurementEnabled(
 );
 
 int32 __stdcall RFmxBT_ModAccSetMeasurementEnabled(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxBT_ModAccGetEvmReferenceSymbolsMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxBT_ModAccSetEvmReferenceSymbolsMode(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 attrVal

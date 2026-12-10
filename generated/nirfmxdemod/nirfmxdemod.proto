@@ -1,6 +1,6 @@
 
 //---------------------------------------------------------------------
-// This file is generated from NI-rfmxdemod API metadata version 26.5.0
+// This file is generated from NI-rfmxdemod API metadata version 27.0.0
 //---------------------------------------------------------------------
 // Proto file for the NI-rfmxdemod Metadata
 //---------------------------------------------------------------------
@@ -307,6 +307,7 @@ enum NiRFmxDemodAttribute {
   NIRFMXDEMOD_ATTRIBUTE_DDEMOD_SEARCH_LENGTH = 2101320;
   NIRFMXDEMOD_ATTRIBUTE_DDEMOD_APSK_R2_TO_R1_RATIO = 2101321;
   NIRFMXDEMOD_ATTRIBUTE_DDEMOD_APSK_R3_TO_R1_RATIO = 2101322;
+  NIRFMXDEMOD_ATTRIBUTE_DDEMOD_SOQPSK_TIME_SCALING_FACTOR_B = 2101323;
   NIRFMXDEMOD_ATTRIBUTE_CENTER_FREQUENCY = 2105345;
   NIRFMXDEMOD_ATTRIBUTE_EXTERNAL_ATTENUATION = 2105346;
   NIRFMXDEMOD_ATTRIBUTE_REFERENCE_LEVEL = 2105347;

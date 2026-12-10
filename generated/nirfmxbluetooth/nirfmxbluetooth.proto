@@ -1,6 +1,6 @@
 
 //---------------------------------------------------------------------
-// This file is generated from NI-RFMXBLUETOOTH API metadata version 26.8.0
+// This file is generated from NI-RFMXBLUETOOTH API metadata version 27.0.0
 //---------------------------------------------------------------------
 // Proto file for the NI-RFMXBLUETOOTH Metadata
 //---------------------------------------------------------------------
@@ -95,6 +95,9 @@ service NiRFmxBluetooth {
   rpc Initiate(InitiateRequest) returns (InitiateResponse);
   rpc ModAccCfgAveraging(ModAccCfgAveragingRequest) returns (ModAccCfgAveragingResponse);
   rpc ModAccCfgBurstSynchronizationType(ModAccCfgBurstSynchronizationTypeRequest) returns (ModAccCfgBurstSynchronizationTypeResponse);
+  rpc ModAccCfgReferenceWaveform(ModAccCfgReferenceWaveformRequest) returns (ModAccCfgReferenceWaveformResponse);
+  rpc ModAccCfgReferenceWaveformInterleavedIQ(ModAccCfgReferenceWaveformInterleavedIQRequest) returns (ModAccCfgReferenceWaveformInterleavedIQResponse);
+  rpc ModAccCfgReferenceWaveformSplit(ModAccCfgReferenceWaveformSplitRequest) returns (ModAccCfgReferenceWaveformSplitResponse);
   rpc ModAccFetchCSDetrendedPhaseTrace(ModAccFetchCSDetrendedPhaseTraceRequest) returns (ModAccFetchCSDetrendedPhaseTraceResponse);
   rpc ModAccFetchCSToneTrace(ModAccFetchCSToneTraceRequest) returns (ModAccFetchCSToneTraceResponse);
   rpc ModAccFetchConstellationTrace(ModAccFetchConstellationTraceRequest) returns (ModAccFetchConstellationTraceResponse);
@@ -302,6 +305,7 @@ enum NiRFmxBluetoothAttribute {
   NIRFMXBLUETOOTH_ATTRIBUTE_MODACC_RESULTS_IQ_GAIN_IMBALANCE_MEAN = 11550782;
   NIRFMXBLUETOOTH_ATTRIBUTE_MODACC_RESULTS_QUADRATURE_ERROR_MEAN = 11550783;
   NIRFMXBLUETOOTH_ATTRIBUTE_MODACC_FREQUENCY_TRACKING_ENABLED = 11550784;
+  NIRFMXBLUETOOTH_ATTRIBUTE_MODACC_EVM_REFERENCE_SYMBOLS_MODE = 11550788;
   NIRFMXBLUETOOTH_ATTRIBUTE_ACP_MEASUREMENT_ENABLED = 11554816;
   NIRFMXBLUETOOTH_ATTRIBUTE_ACP_OFFSET_CHANNEL_MODE = 11554818;
   NIRFMXBLUETOOTH_ATTRIBUTE_ACP_NUMBER_OF_OFFSETS = 11554819;
@@ -576,6 +580,8 @@ enum NiRFmxBluetoothInt32AttributeValues {
   NIRFMXBLUETOOTH_INT32_MODACC_BURST_SYNCHRONIZATION_TYPE_NONE = 0;
   NIRFMXBLUETOOTH_INT32_MODACC_BURST_SYNCHRONIZATION_TYPE_PREAMBLE = 1;
   NIRFMXBLUETOOTH_INT32_MODACC_BURST_SYNCHRONIZATION_TYPE_SYNC_WORD = 2;
+  NIRFMXBLUETOOTH_INT32_MODACC_EVM_REFERENCE_SYMBOLS_MODE_ACQUIRED_WAVEFORM = 0;
+  NIRFMXBLUETOOTH_INT32_MODACC_EVM_REFERENCE_SYMBOLS_MODE_REFERENCE_WAVEFORM = 1;
   NIRFMXBLUETOOTH_INT32_MODACC_FREQUENCY_TRACKING_ENABLED_FALSE = 0;
   NIRFMXBLUETOOTH_INT32_MODACC_FREQUENCY_TRACKING_ENABLED_TRUE = 1;
   NIRFMXBLUETOOTH_INT32_MODACC_IQ_MISMATCH_CORRECTION_ENABLED_FALSE = 0;
@@ -1597,6 +1603,43 @@ message ModAccCfgBurstSynchronizationTypeRequest {
 }
 
 message ModAccCfgBurstSynchronizationTypeResponse {
+  int32 status = 1;
+}
+
+message ModAccCfgReferenceWaveformRequest {
+  nidevice_grpc.Session instrument = 1;
+  string selector_string = 2;
+  double x0 = 3;
+  double dx = 4;
+  repeated nidevice_grpc.NIComplexNumberF32 reference_waveform = 5;
+}
+
+message ModAccCfgReferenceWaveformResponse {
+  int32 status = 1;
+}
+
+message ModAccCfgReferenceWaveformInterleavedIQRequest {
+  nidevice_grpc.Session instrument = 1;
+  string selector_string = 2;
+  double x0 = 3;
+  double dx = 4;
+  repeated float reference_waveform = 5;
+}
+
+message ModAccCfgReferenceWaveformInterleavedIQResponse {
+  int32 status = 1;
+}
+
+message ModAccCfgReferenceWaveformSplitRequest {
+  nidevice_grpc.Session instrument = 1;
+  string selector_string = 2;
+  double x0 = 3;
+  double dx = 4;
+  repeated float reference_waveform_i = 5;
+  repeated float reference_waveform_q = 6;
+}
+
+message ModAccCfgReferenceWaveformSplitResponse {
   int32 status = 1;
 }
 

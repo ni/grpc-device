@@ -4513,6 +4513,7 @@ functions = {
             },
             {
                 'direction': 'out',
+                'enum': 'ModAccPeakActiveCdeBranch',
                 'name': 'peakActiveCDEBranch',
                 'size': {
                     'mechanism': 'ivi-dance-with-a-twist',
@@ -4611,6 +4612,7 @@ functions = {
             },
             {
                 'direction': 'out',
+                'enum': 'ModAccPeakCdeBranch',
                 'name': 'peakCDEBranch',
                 'size': {
                     'mechanism': 'ivi-dance-with-a-twist',
@@ -4775,6 +4777,7 @@ functions = {
             },
             {
                 'direction': 'out',
+                'enum': 'ModAccPeakRcdeBranch',
                 'name': 'peakRCDEBranch',
                 'size': {
                     'mechanism': 'ivi-dance-with-a-twist',
