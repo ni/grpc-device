@@ -3412,7 +3412,7 @@ functions = {
             },
             {
                 'direction': 'in',
-                'enum': 'ModAccMeasurementSlotType',
+                'enum': 'ModAccSlotType',
                 'name': 'slotType',
                 'type': 'int32'
             }
