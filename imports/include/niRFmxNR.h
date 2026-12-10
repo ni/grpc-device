@@ -2,7 +2,7 @@
 /****************************************************************************************************
 *          National Instruments RFmx NR
 *----------------------------------------------------------------------------------------------------
-*   Copyright(c) National Instruments 2021.  All Rights Reserved.
+*   Copyright(c) National Instruments 2027.  All Rights Reserved.
 *----------------------------------------------------------------------------------------------------
 *
 * Title:    niRFmxNR.h
@@ -117,6 +117,9 @@
 #define RFMXNR_ATTR_PUSCH_PTRS_RE_OFFSET                                                   0x0090005e
 #define RFMXNR_ATTR_PUSCH_SLOT_ALLOCATION                                                  0x0090004c
 #define RFMXNR_ATTR_PUSCH_SYMBOL_ALLOCATION                                                0x0090004d
+#define RFMXNR_ATTR_PUSCH_MUTING_ENABLED                                                   0x00900052
+#define RFMXNR_ATTR_PUSCH_MUTING_SYMBOL_POSITION                                           0x00900053
+#define RFMXNR_ATTR_PUSCH_MUTING_COMB_OFFSET                                               0x00900054
 #define RFMXNR_ATTR_NUMBER_OF_PDSCH_CONFIGURATIONS                                         0x00900090
 #define RFMXNR_ATTR_PDSCH_NUMBER_OF_RESOURCE_BLOCK_CLUSTERS                                0x00900067
 #define RFMXNR_ATTR_PDSCH_RESOURCE_BLOCK_OFFSET                                            0x00900068
@@ -231,6 +234,7 @@
 #define RFMXNR_ATTR_MODACC_RESULTS_COMPOSITE_PEAK_EVM_SLOT_INDEX                           0x0090401c
 #define RFMXNR_ATTR_MODACC_RESULTS_COMPOSITE_PEAK_EVM_SYMBOL_INDEX                         0x0090401d
 #define RFMXNR_ATTR_MODACC_RESULTS_COMPOSITE_PEAK_EVM_SUBCARRIER_INDEX                     0x0090401e
+#define RFMXNR_ATTR_MODACC_RESULTS_NOISE_COMPENSATION_EVM_IMPROVEMENT                      0x009040b3
 #define RFMXNR_ATTR_MODACC_RESULTS_COMPOSITE_RMS_MAGNITUDE_ERROR_MEAN                      0x00904018
 #define RFMXNR_ATTR_MODACC_RESULTS_COMPOSITE_PEAK_MAGNITUDE_ERROR_MAXIMUM                  0x00904019
 #define RFMXNR_ATTR_MODACC_RESULTS_COMPOSITE_RMS_PHASE_ERROR_MEAN                          0x0090401a
@@ -692,6 +696,10 @@
 // Values for RFMXNR_ATTR_PUSCH_PTRS_POWER_MODE
 #define RFMXNR_VAL_PUSCH_PTRS_POWER_MODE_STANDARD                                                 0
 #define RFMXNR_VAL_PUSCH_PTRS_POWER_MODE_USER_DEFINED                                             1
+
+// Values for RFMXNR_ATTR_PUSCH_MUTING_ENABLED
+#define RFMXNR_VAL_PUSCH_MUTING_ENABLED_FALSE                                                     0
+#define RFMXNR_VAL_PUSCH_MUTING_ENABLED_TRUE                                                      1
 
 // Values for RFMXNR_ATTR_PDSCH_MODULATION_TYPE
 #define RFMXNR_VAL_PDSCH_MODULATION_TYPE_QPSK                                                     1
@@ -4587,6 +4595,43 @@ int32 __stdcall RFmxNR_SetPUSCHSymbolAllocation(
    char attrVal[]
 );
 
+int32 __stdcall RFmxNR_GetPUSCHMutingEnabled(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxNR_SetPUSCHMutingEnabled(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxNR_GetPUSCHMutingSymbolPosition(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 arraySize,
+   char attrVal[]
+);
+
+int32 __stdcall RFmxNR_SetPUSCHMutingSymbolPosition(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   char attrVal[]
+);
+
+int32 __stdcall RFmxNR_GetPUSCHMutingCombOffset(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxNR_SetPUSCHMutingCombOffset(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
 int32 __stdcall RFmxNR_GetNumberOfPDSCHConfigurations(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -6001,6 +6046,12 @@ int32 __stdcall RFmxNR_ModAccGetResultsCompositePeakEVMSubcarrierIndex(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 *attrVal
+);
+
+int32 __stdcall RFmxNR_ModAccGetResultsNoiseCompensationEVMImprovement(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
 );
 
 int32 __stdcall RFmxNR_ModAccGetResultsCompositeRMSMagnitudeErrorMean(

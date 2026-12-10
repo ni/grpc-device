@@ -2,7 +2,7 @@
 /****************************************************************************************************
 *          National Instruments RFmx SpecAn
 *----------------------------------------------------------------------------------------------------
-*   Copyright(c) National Instruments 2024.  All Rights Reserved.
+*   Copyright(c) National Instruments 2027.  All Rights Reserved.
 *----------------------------------------------------------------------------------------------------
 *
 * Title:    niRFmxSpecAn.h
@@ -2947,6 +2947,19 @@ int32 __stdcall RFmxSpecAn_WaitForMeasurementComplete(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout
+);
+
+int32 __stdcall RFmxSpecAn_LockMeasurementResults(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   int32* totalAveragingCount,
+   int32* completedAveragingCount
+);
+
+int32 __stdcall RFmxSpecAn_UnlockMeasurementResults(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[]
 );
 
 int32 __stdcall RFmxSpecAn_IMCfgAutoIntermodsSetup(

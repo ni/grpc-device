@@ -99,6 +99,9 @@ class NiRFmxBluetoothLibrary : public nirfmxbluetooth_grpc::NiRFmxBluetoothLibra
   int32 Initiate(niRFmxInstrHandle instrumentHandle, char selectorString[], char resultName[]) override;
   int32 ModAccCfgAveraging(niRFmxInstrHandle instrumentHandle, char selectorString[], int32 averagingEnabled, int32 averagingCount) override;
   int32 ModAccCfgBurstSynchronizationType(niRFmxInstrHandle instrumentHandle, char selectorString[], int32 burstSynchronizationType) override;
+  int32 ModAccCfgReferenceWaveform(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 x0, float64 dx, NIComplexSingle referenceWaveform[], int32 arraySize) override;
+  int32 ModAccCfgReferenceWaveformInterleavedIQ(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 x0, float64 dx, float32 referenceWaveform[], int32 arraySize) override;
+  int32 ModAccCfgReferenceWaveformSplit(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 x0, float64 dx, float32 referenceWaveformI[], float32 referenceWaveformQ[], int32 arraySize) override;
   int32 ModAccFetchCSDetrendedPhaseTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float64* x0, float64* dx, float32 csDetrendedPhase[], int32 arraySize, int32* actualArraySize) override;
   int32 ModAccFetchCSToneTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float64* x0, float64* dx, float32 csToneAmplitude[], float32 csTonePhase[], int32 arraySize, int32* actualArraySize) override;
   int32 ModAccFetchConstellationTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, NIComplexSingle constellation[], int32 arraySize, int32* actualArraySize) override;
@@ -245,6 +248,9 @@ class NiRFmxBluetoothLibrary : public nirfmxbluetooth_grpc::NiRFmxBluetoothLibra
   using InitiatePtr = decltype(&RFmxBT_Initiate);
   using ModAccCfgAveragingPtr = decltype(&RFmxBT_ModAccCfgAveraging);
   using ModAccCfgBurstSynchronizationTypePtr = decltype(&RFmxBT_ModAccCfgBurstSynchronizationType);
+  using ModAccCfgReferenceWaveformPtr = decltype(&RFmxBT_ModAccCfgReferenceWaveform);
+  using ModAccCfgReferenceWaveformInterleavedIQPtr = decltype(&RFmxBT_ModAccCfgReferenceWaveform);
+  using ModAccCfgReferenceWaveformSplitPtr = decltype(&RFmxBT_ModAccCfgReferenceWaveformSplit);
   using ModAccFetchCSDetrendedPhaseTracePtr = decltype(&RFmxBT_ModAccFetchCSDetrendedPhaseTrace);
   using ModAccFetchCSToneTracePtr = decltype(&RFmxBT_ModAccFetchCSToneTrace);
   using ModAccFetchConstellationTracePtr = decltype(&RFmxBT_ModAccFetchConstellationTrace);
@@ -391,6 +397,9 @@ class NiRFmxBluetoothLibrary : public nirfmxbluetooth_grpc::NiRFmxBluetoothLibra
     InitiatePtr Initiate;
     ModAccCfgAveragingPtr ModAccCfgAveraging;
     ModAccCfgBurstSynchronizationTypePtr ModAccCfgBurstSynchronizationType;
+    ModAccCfgReferenceWaveformPtr ModAccCfgReferenceWaveform;
+    ModAccCfgReferenceWaveformInterleavedIQPtr ModAccCfgReferenceWaveformInterleavedIQ;
+    ModAccCfgReferenceWaveformSplitPtr ModAccCfgReferenceWaveformSplit;
     ModAccFetchCSDetrendedPhaseTracePtr ModAccFetchCSDetrendedPhaseTrace;
     ModAccFetchCSToneTracePtr ModAccFetchCSToneTrace;
     ModAccFetchConstellationTracePtr ModAccFetchConstellationTrace;

@@ -710,6 +710,12 @@ attributes = {
         'name': 'MODACC_FREQUENCY_TRACKING_ENABLED',
         'type': 'int32'
     },
+    11550788: {
+        'access': 'read-write',
+        'enum': 'ModAccEvmReferenceSymbolsMode',
+        'name': 'MODACC_EVM_REFERENCE_SYMBOLS_MODE',
+        'type': 'int32'
+    },
     11554816: {
         'access': 'read-write',
         'name': 'ACP_MEASUREMENT_ENABLED',

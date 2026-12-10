@@ -2,7 +2,7 @@
 /****************************************************************************************************
 *          National Instruments RFmx WLAN
 *----------------------------------------------------------------------------------------------------
-*   Copyright(c) National Instruments 2024.  All Rights Reserved.
+*   Copyright(c) National Instruments 2027.  All Rights Reserved.
 *----------------------------------------------------------------------------------------------------
 *
 * Title:    niRFmxWLAN.h
@@ -222,6 +222,12 @@
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_HT_SIG_PEAK_POWER_MAXIMUM                0x00a04043
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_VHT_SIG_A_AVERAGE_POWER_MEAN             0x00a04044
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_VHT_SIG_A_PEAK_POWER_MAXIMUM             0x00a04045
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_SIG_AVERAGE_POWER_MEAN               0x00a040ee
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_SIG_PEAK_POWER_MAXIMUM               0x00a040ef
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_SIG_A_AVERAGE_POWER_MEAN             0x00a040f0
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_SIG_A_PEAK_POWER_MAXIMUM             0x00a040f1
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_SIG_B_AVERAGE_POWER_MEAN             0x00a040f2
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_SIG_B_PEAK_POWER_MAXIMUM             0x00a040f3
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_HE_SIG_A_AVERAGE_POWER_MEAN              0x00a04046
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_HE_SIG_A_PEAK_POWER_MAXIMUM              0x00a04047
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_U_SIG_AVERAGE_POWER_MEAN                 0x00a040c0
@@ -244,6 +250,10 @@
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_HT_GF_STF_PEAK_POWER_MAXIMUM             0x00a0404f
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_VHT_STF_AVERAGE_POWER_MEAN               0x00a04050
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_VHT_STF_PEAK_POWER_MAXIMUM               0x00a04051
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_STF_AVERAGE_POWER_MEAN               0x00a040ea
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_STF_PEAK_POWER_MAXIMUM               0x00a040eb
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_DSTF_AVERAGE_POWER_MEAN              0x00a040f4
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_DSTF_PEAK_POWER_MAXIMUM              0x00a040f5
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_HE_STF_AVERAGE_POWER_MEAN                0x00a04052
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_HE_STF_PEAK_POWER_MAXIMUM                0x00a04053
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_EHT_STF_AVERAGE_POWER_MEAN               0x00a040c4
@@ -256,6 +266,10 @@
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_HT_ELTF_PEAK_POWER_MAXIMUM               0x00a04057
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_VHT_LTF_AVERAGE_POWER_MEAN               0x00a04058
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_VHT_LTF_PEAK_POWER_MAXIMUM               0x00a04059
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_LTF_AVERAGE_POWER_MEAN               0x00a040ec
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_LTF_PEAK_POWER_MAXIMUM               0x00a040ed
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_DLTF_AVERAGE_POWER_MEAN              0x00a040f6
+#define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_S1G_DLTF_PEAK_POWER_MAXIMUM              0x00a040f7
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_HE_LTF_AVERAGE_POWER_MEAN                0x00a0405a
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_HE_LTF_PEAK_POWER_MAXIMUM                0x00a0405b
 #define RFMXWLAN_ATTR_OFDMMODACC_RESULTS_POWER_EHT_LTF_AVERAGE_POWER_MEAN               0x00a040c6
@@ -5114,6 +5128,42 @@ int32 __stdcall RFmxWLAN_OFDMModAccGetResultsVHTSIGAPeakPowerMaximum(
    float64 *attrVal
 );
 
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GSIGAveragePowerMean(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GSIGPeakPowerMaximum(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GSIGAAveragePowerMean(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GSIGAPeakPowerMaximum(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GSIGBAveragePowerMean(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GSIGBPeakPowerMaximum(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
 int32 __stdcall RFmxWLAN_OFDMModAccGetResultsHESIGAAveragePowerMean(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -5246,6 +5296,30 @@ int32 __stdcall RFmxWLAN_OFDMModAccGetResultsVHTSTFPeakPowerMaximum(
    float64 *attrVal
 );
 
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GSTFAveragePowerMean(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GSTFPeakPowerMaximum(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GDSTFAveragePowerMean(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GDSTFPeakPowerMaximum(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
 int32 __stdcall RFmxWLAN_OFDMModAccGetResultsHESTFAveragePowerMean(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -5313,6 +5387,30 @@ int32 __stdcall RFmxWLAN_OFDMModAccGetResultsVHTLTFAveragePowerMean(
 );
 
 int32 __stdcall RFmxWLAN_OFDMModAccGetResultsVHTLTFPeakPowerMaximum(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GLTFAveragePowerMean(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GLTFPeakPowerMaximum(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GDLTFAveragePowerMean(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWLAN_OFDMModAccGetResultsS1GDLTFPeakPowerMaximum(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 *attrVal

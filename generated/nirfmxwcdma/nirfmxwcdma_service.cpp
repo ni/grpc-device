@@ -4791,8 +4791,8 @@ namespace nirfmxwcdma_grpc {
         int32* peak_active_cde_spreading_factor = reinterpret_cast<int32*>(response->mutable_peak_active_cde_spreading_factor()->mutable_data());
         response->mutable_peak_active_cde_code()->Resize(actual_array_size, 0);
         int32* peak_active_cde_code = reinterpret_cast<int32*>(response->mutable_peak_active_cde_code()->mutable_data());
-        response->mutable_peak_active_cde_branch()->Resize(actual_array_size, 0);
-        int32* peak_active_cde_branch = reinterpret_cast<int32*>(response->mutable_peak_active_cde_branch()->mutable_data());
+        response->mutable_peak_active_cde_branch_raw()->Resize(actual_array_size, 0);
+        int32* peak_active_cde_branch = reinterpret_cast<int32*>(response->mutable_peak_active_cde_branch_raw()->mutable_data());
         auto array_size = actual_array_size;
         status = library_->ModAccFetchPeakActiveCDEArray(instrument, selector_string, timeout, peak_active_cde, peak_active_cde_spreading_factor, peak_active_cde_code, peak_active_cde_branch, array_size, &actual_array_size);
         if (status == kErrorReadBufferTooSmall || status == kWarningCAPIStringTruncatedToFitBuffer) {
@@ -4806,6 +4806,15 @@ namespace nirfmxwcdma_grpc {
         response->mutable_peak_active_cde()->Resize(actual_array_size, 0);
         response->mutable_peak_active_cde_spreading_factor()->Resize(actual_array_size, 0);
         response->mutable_peak_active_cde_code()->Resize(actual_array_size, 0);
+        response->mutable_peak_active_cde_branch()->Clear();
+        response->mutable_peak_active_cde_branch()->Reserve(actual_array_size);
+        std::transform(
+          response->peak_active_cde_branch_raw().begin(),
+          response->peak_active_cde_branch_raw().begin() + actual_array_size,
+          google::protobuf::RepeatedFieldBackInserter(response->mutable_peak_active_cde_branch()),
+          [&](auto x) {
+              return static_cast<nirfmxwcdma_grpc::ModAccPeakActiveCdeBranch>(x);
+          });
         response->mutable_peak_active_cde_branch()->Resize(actual_array_size, 0);
         response->set_actual_array_size(actual_array_size);
         return ::grpc::Status::OK;
@@ -4871,8 +4880,8 @@ namespace nirfmxwcdma_grpc {
         float64* peak_cde = response->mutable_peak_cde()->mutable_data();
         response->mutable_peak_cde_code()->Resize(actual_array_size, 0);
         int32* peak_cde_code = reinterpret_cast<int32*>(response->mutable_peak_cde_code()->mutable_data());
-        response->mutable_peak_cde_branch()->Resize(actual_array_size, 0);
-        int32* peak_cde_branch = reinterpret_cast<int32*>(response->mutable_peak_cde_branch()->mutable_data());
+        response->mutable_peak_cde_branch_raw()->Resize(actual_array_size, 0);
+        int32* peak_cde_branch = reinterpret_cast<int32*>(response->mutable_peak_cde_branch_raw()->mutable_data());
         auto array_size = actual_array_size;
         status = library_->ModAccFetchPeakCDEArray(instrument, selector_string, timeout, peak_cde, peak_cde_code, peak_cde_branch, array_size, &actual_array_size);
         if (status == kErrorReadBufferTooSmall || status == kWarningCAPIStringTruncatedToFitBuffer) {
@@ -4885,6 +4894,15 @@ namespace nirfmxwcdma_grpc {
         response->set_status(status);
         response->mutable_peak_cde()->Resize(actual_array_size, 0);
         response->mutable_peak_cde_code()->Resize(actual_array_size, 0);
+        response->mutable_peak_cde_branch()->Clear();
+        response->mutable_peak_cde_branch()->Reserve(actual_array_size);
+        std::transform(
+          response->peak_cde_branch_raw().begin(),
+          response->peak_cde_branch_raw().begin() + actual_array_size,
+          google::protobuf::RepeatedFieldBackInserter(response->mutable_peak_cde_branch()),
+          [&](auto x) {
+              return static_cast<nirfmxwcdma_grpc::ModAccPeakCdeBranch>(x);
+          });
         response->mutable_peak_cde_branch()->Resize(actual_array_size, 0);
         response->set_actual_array_size(actual_array_size);
         return ::grpc::Status::OK;
@@ -4999,8 +5017,8 @@ namespace nirfmxwcdma_grpc {
         int32* peak_rcde_spreading_factor = reinterpret_cast<int32*>(response->mutable_peak_rcde_spreading_factor()->mutable_data());
         response->mutable_peak_rcde_code()->Resize(actual_array_size, 0);
         int32* peak_rcde_code = reinterpret_cast<int32*>(response->mutable_peak_rcde_code()->mutable_data());
-        response->mutable_peak_rcde_branch()->Resize(actual_array_size, 0);
-        int32* peak_rcde_branch = reinterpret_cast<int32*>(response->mutable_peak_rcde_branch()->mutable_data());
+        response->mutable_peak_rcde_branch_raw()->Resize(actual_array_size, 0);
+        int32* peak_rcde_branch = reinterpret_cast<int32*>(response->mutable_peak_rcde_branch_raw()->mutable_data());
         auto array_size = actual_array_size;
         status = library_->ModAccFetchRCDEArray(instrument, selector_string, timeout, peak_rcde, peak_rcde_spreading_factor, peak_rcde_code, peak_rcde_branch, array_size, &actual_array_size);
         if (status == kErrorReadBufferTooSmall || status == kWarningCAPIStringTruncatedToFitBuffer) {
@@ -5014,6 +5032,15 @@ namespace nirfmxwcdma_grpc {
         response->mutable_peak_rcde()->Resize(actual_array_size, 0);
         response->mutable_peak_rcde_spreading_factor()->Resize(actual_array_size, 0);
         response->mutable_peak_rcde_code()->Resize(actual_array_size, 0);
+        response->mutable_peak_rcde_branch()->Clear();
+        response->mutable_peak_rcde_branch()->Reserve(actual_array_size);
+        std::transform(
+          response->peak_rcde_branch_raw().begin(),
+          response->peak_rcde_branch_raw().begin() + actual_array_size,
+          google::protobuf::RepeatedFieldBackInserter(response->mutable_peak_rcde_branch()),
+          [&](auto x) {
+              return static_cast<nirfmxwcdma_grpc::ModAccPeakRcdeBranch>(x);
+          });
         response->mutable_peak_rcde_branch()->Resize(actual_array_size, 0);
         response->set_actual_array_size(actual_array_size);
         return ::grpc::Status::OK;

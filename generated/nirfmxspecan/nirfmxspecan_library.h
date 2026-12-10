@@ -301,6 +301,7 @@ class NiRFmxSpecAnLibrary : public nirfmxspecan_grpc::NiRFmxSpecAnLibraryInterfa
   int32 Initialize(char resourceName[], char optionString[], niRFmxInstrHandle* handleOut, int32* isNewSession) override;
   int32 InitializeFromNIRFSASession(uInt32 nirfsaSession, niRFmxInstrHandle* handleOut) override;
   int32 Initiate(niRFmxInstrHandle instrumentHandle, char selectorString[], char resultName[]) override;
+  int32 LockMeasurementResults(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, int32* totalAveragingCount, int32* completedAveragingCount) override;
   int32 MarkerCfgBandSpan(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 span) override;
   int32 MarkerCfgFunctionType(niRFmxInstrHandle instrumentHandle, char selectorString[], int32 functionType) override;
   int32 MarkerCfgNumberOfMarkers(niRFmxInstrHandle instrumentHandle, char selectorString[], int32 numberOfMarkers) override;
@@ -510,6 +511,7 @@ class NiRFmxSpecAnLibrary : public nirfmxspecan_grpc::NiRFmxSpecAnLibraryInterfa
   int32 TXPFetchMeasurement(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float64* averageMeanPower, float64* peakToAverageRatio, float64* maximumPower, float64* minimumPower) override;
   int32 TXPFetchPowerTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float64* x0, float64* dx, float32 power[], int32 arraySize, int32* actualArraySize) override;
   int32 TXPRead(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float64* averageMeanPower, float64* peakToAverageRatio, float64* maximumPower, float64* minimumPower) override;
+  int32 UnlockMeasurementResults(niRFmxInstrHandle instrumentHandle, char selectorString[]) override;
   int32 WaitForAcquisitionComplete(niRFmxInstrHandle instrumentHandle, float64 timeout) override;
   int32 WaitForMeasurementComplete(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout) override;
 
@@ -794,6 +796,7 @@ class NiRFmxSpecAnLibrary : public nirfmxspecan_grpc::NiRFmxSpecAnLibraryInterfa
   using InitializePtr = decltype(&RFmxSpecAn_Initialize);
   using InitializeFromNIRFSASessionPtr = decltype(&RFmxSpecAn_InitializeFromNIRFSASession);
   using InitiatePtr = decltype(&RFmxSpecAn_Initiate);
+  using LockMeasurementResultsPtr = decltype(&RFmxSpecAn_LockMeasurementResults);
   using MarkerCfgBandSpanPtr = decltype(&RFmxSpecAn_MarkerCfgBandSpan);
   using MarkerCfgFunctionTypePtr = decltype(&RFmxSpecAn_MarkerCfgFunctionType);
   using MarkerCfgNumberOfMarkersPtr = decltype(&RFmxSpecAn_MarkerCfgNumberOfMarkers);
@@ -1003,6 +1006,7 @@ class NiRFmxSpecAnLibrary : public nirfmxspecan_grpc::NiRFmxSpecAnLibraryInterfa
   using TXPFetchMeasurementPtr = decltype(&RFmxSpecAn_TXPFetchMeasurement);
   using TXPFetchPowerTracePtr = decltype(&RFmxSpecAn_TXPFetchPowerTrace);
   using TXPReadPtr = decltype(&RFmxSpecAn_TXPRead);
+  using UnlockMeasurementResultsPtr = decltype(&RFmxSpecAn_UnlockMeasurementResults);
   using WaitForAcquisitionCompletePtr = decltype(&RFmxSpecAn_WaitForAcquisitionComplete);
   using WaitForMeasurementCompletePtr = decltype(&RFmxSpecAn_WaitForMeasurementComplete);
 
@@ -1287,6 +1291,7 @@ class NiRFmxSpecAnLibrary : public nirfmxspecan_grpc::NiRFmxSpecAnLibraryInterfa
     InitializePtr Initialize;
     InitializeFromNIRFSASessionPtr InitializeFromNIRFSASession;
     InitiatePtr Initiate;
+    LockMeasurementResultsPtr LockMeasurementResults;
     MarkerCfgBandSpanPtr MarkerCfgBandSpan;
     MarkerCfgFunctionTypePtr MarkerCfgFunctionType;
     MarkerCfgNumberOfMarkersPtr MarkerCfgNumberOfMarkers;
@@ -1496,6 +1501,7 @@ class NiRFmxSpecAnLibrary : public nirfmxspecan_grpc::NiRFmxSpecAnLibraryInterfa
     TXPFetchMeasurementPtr TXPFetchMeasurement;
     TXPFetchPowerTracePtr TXPFetchPowerTrace;
     TXPReadPtr TXPRead;
+    UnlockMeasurementResultsPtr UnlockMeasurementResults;
     WaitForAcquisitionCompletePtr WaitForAcquisitionComplete;
     WaitForMeasurementCompletePtr WaitForMeasurementComplete;
   } FunctionLoadStatus;

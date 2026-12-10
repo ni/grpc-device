@@ -1826,6 +1826,76 @@ attributes = {
         'name': 'OFDMMODACC_RESULTS_PREAMBLE_TYPE',
         'type': 'int32'
     },
+    10502378: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_STF_AVERAGE_POWER_MEAN',
+        'type': 'float64'
+    },
+    10502379: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_STF_PEAK_POWER_MAXIMUM',
+        'type': 'float64'
+    },
+    10502380: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_LTF_AVERAGE_POWER_MEAN',
+        'type': 'float64'
+    },
+    10502381: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_LTF_PEAK_POWER_MAXIMUM',
+        'type': 'float64'
+    },
+    10502382: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_SIG_AVERAGE_POWER_MEAN',
+        'type': 'float64'
+    },
+    10502383: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_SIG_PEAK_POWER_MAXIMUM',
+        'type': 'float64'
+    },
+    10502384: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_SIG_A_AVERAGE_POWER_MEAN',
+        'type': 'float64'
+    },
+    10502385: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_SIG_A_PEAK_POWER_MAXIMUM',
+        'type': 'float64'
+    },
+    10502386: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_SIG_B_AVERAGE_POWER_MEAN',
+        'type': 'float64'
+    },
+    10502387: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_SIG_B_PEAK_POWER_MAXIMUM',
+        'type': 'float64'
+    },
+    10502388: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_DSTF_AVERAGE_POWER_MEAN',
+        'type': 'float64'
+    },
+    10502389: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_DSTF_PEAK_POWER_MAXIMUM',
+        'type': 'float64'
+    },
+    10502390: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_DLTF_AVERAGE_POWER_MEAN',
+        'type': 'float64'
+    },
+    10502391: {
+        'access': 'read-write',
+        'name': 'OFDMMODACC_RESULTS_POWER_S1G_DLTF_PEAK_POWER_MAXIMUM',
+        'type': 'float64'
+    },
     10506240: {
         'access': 'read-write',
         'name': 'SEM_MEASUREMENT_ENABLED',

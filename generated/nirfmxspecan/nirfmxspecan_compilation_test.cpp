@@ -1407,6 +1407,11 @@ int32 Initiate(niRFmxInstrHandle instrumentHandle, char selectorString[], char r
   return RFmxSpecAn_Initiate(instrumentHandle, selectorString, resultName);
 }
 
+int32 LockMeasurementResults(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, int32* totalAveragingCount, int32* completedAveragingCount)
+{
+  return RFmxSpecAn_LockMeasurementResults(instrumentHandle, selectorString, timeout, totalAveragingCount, completedAveragingCount);
+}
+
 int32 MarkerCfgBandSpan(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 span)
 {
   return RFmxSpecAn_MarkerCfgBandSpan(instrumentHandle, selectorString, span);
@@ -2450,6 +2455,11 @@ int32 TXPFetchPowerTrace(niRFmxInstrHandle instrumentHandle, char selectorString
 int32 TXPRead(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float64* averageMeanPower, float64* peakToAverageRatio, float64* maximumPower, float64* minimumPower)
 {
   return RFmxSpecAn_TXPRead(instrumentHandle, selectorString, timeout, averageMeanPower, peakToAverageRatio, maximumPower, minimumPower);
+}
+
+int32 UnlockMeasurementResults(niRFmxInstrHandle instrumentHandle, char selectorString[])
+{
+  return RFmxSpecAn_UnlockMeasurementResults(instrumentHandle, selectorString);
 }
 
 int32 WaitForAcquisitionComplete(niRFmxInstrHandle instrumentHandle, float64 timeout)

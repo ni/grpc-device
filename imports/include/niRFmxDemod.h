@@ -2,7 +2,7 @@
 /****************************************************************************************************
 *          National Instruments RFmx Demod
 *----------------------------------------------------------------------------------------------------
-*   Copyright(c) National Instruments 2021.  All Rights Reserved.
+*   Copyright(c) National Instruments 2027.  All Rights Reserved.
 *----------------------------------------------------------------------------------------------------
 *
 * Title:    niRFmxDemod.h
@@ -94,6 +94,7 @@
 #define RFMXDEMOD_ATTR_DDEMOD_M                                                           0x00201009
 #define RFMXDEMOD_ATTR_DDEMOD_SPECTRUM_INVERTED                                           0x00201012
 #define RFMXDEMOD_ATTR_DDEMOD_PSK_FORMAT                                                  0x0020100e
+#define RFMXDEMOD_ATTR_DDEMOD_SOQPSK_TIME_SCALING_FACTOR_B                                0x0020104b
 #define RFMXDEMOD_ATTR_DDEMOD_DIFFERENTIAL_ENABLED                                        0x00201005
 #define RFMXDEMOD_ATTR_DDEMOD_SYMBOL_RATE                                                 0x00201013
 #define RFMXDEMOD_ATTR_DDEMOD_NUMBER_OF_SYMBOLS                                           0x0020100d
@@ -2385,6 +2386,18 @@ int32 __stdcall RFmxDemod_DDemodSetPSKFormat(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 attrVal
+);
+
+int32 __stdcall RFmxDemod_DDemodGetSOQPSKTimeScalingFactorB(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxDemod_DDemodSetSOQPSKTimeScalingFactorB(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
 );
 
 int32 __stdcall RFmxDemod_DDemodGetDifferentialEnabled(

@@ -1,6 +1,6 @@
 
 //---------------------------------------------------------------------
-// This file is generated from NI-RFMXSPECAN API metadata version 25.8.0
+// This file is generated from NI-RFMXSPECAN API metadata version 27.0.0
 //---------------------------------------------------------------------
 // Proto file for the NI-RFMXSPECAN Metadata
 //---------------------------------------------------------------------
@@ -297,6 +297,7 @@ service NiRFmxSpecAn {
   rpc Initialize(InitializeRequest) returns (InitializeResponse);
   rpc InitializeFromNIRFSASession(InitializeFromNIRFSASessionRequest) returns (InitializeFromNIRFSASessionResponse);
   rpc Initiate(InitiateRequest) returns (InitiateResponse);
+  rpc LockMeasurementResults(LockMeasurementResultsRequest) returns (LockMeasurementResultsResponse);
   rpc MarkerCfgBandSpan(MarkerCfgBandSpanRequest) returns (MarkerCfgBandSpanResponse);
   rpc MarkerCfgFunctionType(MarkerCfgFunctionTypeRequest) returns (MarkerCfgFunctionTypeResponse);
   rpc MarkerCfgNumberOfMarkers(MarkerCfgNumberOfMarkersRequest) returns (MarkerCfgNumberOfMarkersResponse);
@@ -506,6 +507,7 @@ service NiRFmxSpecAn {
   rpc TXPFetchMeasurement(TXPFetchMeasurementRequest) returns (TXPFetchMeasurementResponse);
   rpc TXPFetchPowerTrace(TXPFetchPowerTraceRequest) returns (TXPFetchPowerTraceResponse);
   rpc TXPRead(TXPReadRequest) returns (TXPReadResponse);
+  rpc UnlockMeasurementResults(UnlockMeasurementResultsRequest) returns (UnlockMeasurementResultsResponse);
   rpc WaitForAcquisitionComplete(WaitForAcquisitionCompleteRequest) returns (WaitForAcquisitionCompleteResponse);
   rpc WaitForMeasurementComplete(WaitForMeasurementCompleteRequest) returns (WaitForMeasurementCompleteResponse);
 }
@@ -6725,6 +6727,18 @@ message InitiateResponse {
   int32 status = 1;
 }
 
+message LockMeasurementResultsRequest {
+  nidevice_grpc.Session instrument = 1;
+  string selector_string = 2;
+  double timeout = 3;
+}
+
+message LockMeasurementResultsResponse {
+  int32 status = 1;
+  int32 total_averaging_count = 2;
+  int32 completed_averaging_count = 3;
+}
+
 message MarkerCfgBandSpanRequest {
   nidevice_grpc.Session instrument = 1;
   string selector_string = 2;
@@ -9432,6 +9446,15 @@ message TXPReadResponse {
   double peak_to_average_ratio = 3;
   double maximum_power = 4;
   double minimum_power = 5;
+}
+
+message UnlockMeasurementResultsRequest {
+  nidevice_grpc.Session instrument = 1;
+  string selector_string = 2;
+}
+
+message UnlockMeasurementResultsResponse {
+  int32 status = 1;
 }
 
 message WaitForAcquisitionCompleteRequest {
