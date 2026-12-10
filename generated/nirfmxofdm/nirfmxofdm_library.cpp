@@ -31,7 +31,6 @@ NiRFmxOFDMLibrary::NiRFmxOFDMLibrary(std::shared_ptr<nidevice_grpc::SharedLibrar
   function_pointers_.AnalyzeIQ1Waveform = reinterpret_cast<AnalyzeIQ1WaveformPtr>(shared_library_->get_function_pointer("RFmxOFDM_AnalyzeIQ1Waveform"));
   function_pointers_.AnalyzeIQ1WaveformInterleavedIQ = reinterpret_cast<AnalyzeIQ1WaveformInterleavedIQPtr>(shared_library_->get_function_pointer("RFmxOFDM_AnalyzeIQ1Waveform"));
   function_pointers_.AnalyzeIQ1WaveformSplit = reinterpret_cast<AnalyzeIQ1WaveformSplitPtr>(shared_library_->get_function_pointer("RFmxOFDM_AnalyzeIQ1WaveformSplit"));
-  function_pointers_.AnalyzeSpectrum1Waveform = reinterpret_cast<AnalyzeSpectrum1WaveformPtr>(shared_library_->get_function_pointer("RFmxOFDM_AnalyzeSpectrum1Waveform"));
   function_pointers_.AutoLevel = reinterpret_cast<AutoLevelPtr>(shared_library_->get_function_pointer("RFmxOFDM_AutoLevel"));
   function_pointers_.BuildAllocationString = reinterpret_cast<BuildAllocationStringPtr>(shared_library_->get_function_pointer("RFmxOFDM_BuildAllocationString"));
   function_pointers_.BuildSignalString = reinterpret_cast<BuildSignalStringPtr>(shared_library_->get_function_pointer("RFmxOFDM_BuildSignalString"));
@@ -80,7 +79,6 @@ NiRFmxOFDMLibrary::NiRFmxOFDMLibrary(std::shared_ptr<nidevice_grpc::SharedLibrar
   function_pointers_.Initialize = reinterpret_cast<InitializePtr>(shared_library_->get_function_pointer("RFmxOFDM_Initialize"));
   function_pointers_.InitializeFromNIRFSASession = reinterpret_cast<InitializeFromNIRFSASessionPtr>(shared_library_->get_function_pointer("RFmxOFDM_InitializeFromNIRFSASession"));
   function_pointers_.Initiate = reinterpret_cast<InitiatePtr>(shared_library_->get_function_pointer("RFmxOFDM_Initiate"));
-  function_pointers_.LoadResourceAllocationCustomIQValuesFromFile = reinterpret_cast<LoadResourceAllocationCustomIQValuesFromFilePtr>(shared_library_->get_function_pointer("RFmxOFDM_LoadResourceAllocationCustomIQValuesFromFile"));
   function_pointers_.ModAccFetchChannelFrequencyResponseMeanTrace = reinterpret_cast<ModAccFetchChannelFrequencyResponseMeanTracePtr>(shared_library_->get_function_pointer("RFmxOFDM_ModAccFetchChannelFrequencyResponseMeanTrace"));
   function_pointers_.ModAccFetchDataConstellationTrace = reinterpret_cast<ModAccFetchDataConstellationTracePtr>(shared_library_->get_function_pointer("RFmxOFDM_ModAccFetchDataConstellationTrace"));
   function_pointers_.ModAccFetchDataConstellationTraceInterleavedIQ = reinterpret_cast<ModAccFetchDataConstellationTraceInterleavedIQPtr>(shared_library_->get_function_pointer("RFmxOFDM_ModAccFetchDataConstellationTrace"));
@@ -162,14 +160,6 @@ int32 NiRFmxOFDMLibrary::AnalyzeIQ1WaveformSplit(niRFmxInstrHandle instrumentHan
     throw nidevice_grpc::LibraryLoadException("Could not find RFmxOFDM_AnalyzeIQ1WaveformSplit.");
   }
   return function_pointers_.AnalyzeIQ1WaveformSplit(instrumentHandle, selectorString, resultName, x0, dx, iqi, iqq, arraySize, reset, reserved);
-}
-
-int32 NiRFmxOFDMLibrary::AnalyzeSpectrum1Waveform(niRFmxInstrHandle instrumentHandle, char selectorString[], char resultName[], float64 x0, float64 dx, float32 spectrum[], int32 arraySize, int32 reset, int64 reserved)
-{
-  if (!function_pointers_.AnalyzeSpectrum1Waveform) {
-    throw nidevice_grpc::LibraryLoadException("Could not find RFmxOFDM_AnalyzeSpectrum1Waveform.");
-  }
-  return function_pointers_.AnalyzeSpectrum1Waveform(instrumentHandle, selectorString, resultName, x0, dx, spectrum, arraySize, reset, reserved);
 }
 
 int32 NiRFmxOFDMLibrary::AutoLevel(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 bandwidth, float64 measurementInterval, float64* referenceLevel)
@@ -556,14 +546,6 @@ int32 NiRFmxOFDMLibrary::Initiate(niRFmxInstrHandle instrumentHandle, char selec
   return function_pointers_.Initiate(instrumentHandle, selectorString, resultName);
 }
 
-int32 NiRFmxOFDMLibrary::LoadResourceAllocationCustomIQValuesFromFile(niRFmxInstrHandle instrumentHandle, char selectorString[], char filePath[])
-{
-  if (!function_pointers_.LoadResourceAllocationCustomIQValuesFromFile) {
-    throw nidevice_grpc::LibraryLoadException("Could not find RFmxOFDM_LoadResourceAllocationCustomIQValuesFromFile.");
-  }
-  return function_pointers_.LoadResourceAllocationCustomIQValuesFromFile(instrumentHandle, selectorString, filePath);
-}
-
 int32 NiRFmxOFDMLibrary::ModAccFetchChannelFrequencyResponseMeanTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float64* x0, float64* dx, float32 channelFrequencyResponseMeanMagnitude[], float32 channelFrequencyResponseMeanPhase[], int32 arraySize, int32* actualArraySize)
 {
   if (!function_pointers_.ModAccFetchChannelFrequencyResponseMeanTrace) {
@@ -604,12 +586,12 @@ int32 NiRFmxOFDMLibrary::ModAccFetchDataRMSEVMPerSymbolMeanTrace(niRFmxInstrHand
   return function_pointers_.ModAccFetchDataRMSEVMPerSymbolMeanTrace(instrumentHandle, selectorString, timeout, x0, dx, dataRMSEVMPerSymbolMean, arraySize, actualArraySize);
 }
 
-int32 NiRFmxOFDMLibrary::ModAccFetchEVMSubcarrierIndices(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, int32 subcarrierIndices[], int32 arraySize, int32* actualArraySize)
+int32 NiRFmxOFDMLibrary::ModAccFetchEVMSubcarrierIndices(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, int32 evmSubcarrierIndices[], int32 arraySize, int32* actualArraySize)
 {
   if (!function_pointers_.ModAccFetchEVMSubcarrierIndices) {
     throw nidevice_grpc::LibraryLoadException("Could not find RFmxOFDM_ModAccFetchEVMSubcarrierIndices.");
   }
-  return function_pointers_.ModAccFetchEVMSubcarrierIndices(instrumentHandle, selectorString, timeout, subcarrierIndices, arraySize, actualArraySize);
+  return function_pointers_.ModAccFetchEVMSubcarrierIndices(instrumentHandle, selectorString, timeout, evmSubcarrierIndices, arraySize, actualArraySize);
 }
 
 int32 NiRFmxOFDMLibrary::ModAccFetchPilotConstellationTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, NIComplexSingle pilotConstellation[], int32 arraySize, int32* actualArraySize)

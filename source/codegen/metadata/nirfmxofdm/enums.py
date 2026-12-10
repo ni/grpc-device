@@ -197,15 +197,15 @@ enums = {
             }
         ]
     },
-    'ModAccAmplitudeTrackingEnabled': {
-        'enum-value-prefix': 'MODACC_AMPLITUDE_TRACKING_ENABLED',
+    'ModAccAcquisitionLengthMode': {
+        'enum-value-prefix': 'MODACC_ACQUISITION_LENGTH_MODE',
         'values': [
             {
-                'name': 'FALSE',
+                'name': 'MANUAL',
                 'value': 0
             },
             {
-                'name': 'TRUE',
+                'name': 'AUTO',
                 'value': 1
             }
         ]
@@ -253,6 +253,32 @@ enums = {
             }
         ]
     },
+    'ModAccCommonPilotErrorAmplitudeTrackingEnabled': {
+        'enum-value-prefix': 'MODACC_COMMON_PILOT_ERROR_AMPLITUDE_TRACKING_ENABLED',
+        'values': [
+            {
+                'name': 'FALSE',
+                'value': 0
+            },
+            {
+                'name': 'TRUE',
+                'value': 1
+            }
+        ]
+    },
+    'ModAccCommonPilotErrorPhaseTrackingEnabled': {
+        'enum-value-prefix': 'MODACC_COMMON_PILOT_ERROR_PHASE_TRACKING_ENABLED',
+        'values': [
+            {
+                'name': 'FALSE',
+                'value': 0
+            },
+            {
+                'name': 'TRUE',
+                'value': 1
+            }
+        ]
+    },
     'ModAccEvmUnit': {
         'enum-value-prefix': 'MODACC_EVM_UNIT',
         'values': [
@@ -292,8 +318,8 @@ enums = {
             }
         ]
     },
-    'ModAccPhaseTrackingEnabled': {
-        'enum-value-prefix': 'MODACC_PHASE_TRACKING_ENABLED',
+    'ModAccSpectrumInverted': {
+        'enum-value-prefix': 'MODACC_SPECTRUM_INVERTED',
         'values': [
             {
                 'name': 'FALSE',
@@ -347,11 +373,11 @@ enums = {
         'values': [
             {
                 'name': 'UNKNOWN',
-                'value': 0
+                'value': -1
             },
             {
                 'name': 'CUSTOM',
-                'value': 1
+                'value': 0
             }
         ]
     },
@@ -359,6 +385,10 @@ enums = {
         'values': [
             {
                 'name': 'UNKNOWN',
+                'value': -1
+            },
+            {
+                'name': 'CUSTOM',
                 'value': 0
             },
             {

@@ -25,7 +25,6 @@ class NiRFmxOFDMLibrary : public nirfmxofdm_grpc::NiRFmxOFDMLibraryInterface {
   int32 AnalyzeIQ1Waveform(niRFmxInstrHandle instrumentHandle, char selectorString[], char resultName[], float64 x0, float64 dx, NIComplexSingle iq[], int32 arraySize, int32 reset, int64 reserved) override;
   int32 AnalyzeIQ1WaveformInterleavedIQ(niRFmxInstrHandle instrumentHandle, char selectorString[], char resultName[], float64 x0, float64 dx, float32 iq[], int32 arraySize, int32 reset, int64 reserved) override;
   int32 AnalyzeIQ1WaveformSplit(niRFmxInstrHandle instrumentHandle, char selectorString[], char resultName[], float64 x0, float64 dx, float32 iqi[], float32 iqq[], int32 arraySize, int32 reset, int64 reserved) override;
-  int32 AnalyzeSpectrum1Waveform(niRFmxInstrHandle instrumentHandle, char selectorString[], char resultName[], float64 x0, float64 dx, float32 spectrum[], int32 arraySize, int32 reset, int64 reserved) override;
   int32 AutoLevel(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 bandwidth, float64 measurementInterval, float64* referenceLevel) override;
   int32 BuildAllocationString(char selectorString[], int32 allocationNumber, int32 selectorStringOutLength, char selectorStringOut[]) override;
   int32 BuildSignalString(char signalName[], char resultName[], int32 selectorStringLength, char selectorString[]) override;
@@ -74,13 +73,12 @@ class NiRFmxOFDMLibrary : public nirfmxofdm_grpc::NiRFmxOFDMLibraryInterface {
   int32 Initialize(char resourceName[], char optionString[], niRFmxInstrHandle* handleOut, int32* isNewSession) override;
   int32 InitializeFromNIRFSASession(uInt32 nirfsaSession, niRFmxInstrHandle* handleOut) override;
   int32 Initiate(niRFmxInstrHandle instrumentHandle, char selectorString[], char resultName[]) override;
-  int32 LoadResourceAllocationCustomIQValuesFromFile(niRFmxInstrHandle instrumentHandle, char selectorString[], char filePath[]) override;
   int32 ModAccFetchChannelFrequencyResponseMeanTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float64* x0, float64* dx, float32 channelFrequencyResponseMeanMagnitude[], float32 channelFrequencyResponseMeanPhase[], int32 arraySize, int32* actualArraySize) override;
   int32 ModAccFetchDataConstellationTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, NIComplexSingle dataConstellation[], int32 arraySize, int32* actualArraySize) override;
   int32 ModAccFetchDataConstellationTraceInterleavedIQ(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float32 dataConstellation[], int32 arraySize, int32* actualArraySize) override;
   int32 ModAccFetchDataConstellationTraceSplit(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float32 dataConstellationI[], float32 dataConstellationQ[], int32 arraySize, int32* actualArraySize) override;
   int32 ModAccFetchDataRMSEVMPerSymbolMeanTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float64* x0, float64* dx, float32 dataRMSEVMPerSymbolMean[], int32 arraySize, int32* actualArraySize) override;
-  int32 ModAccFetchEVMSubcarrierIndices(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, int32 subcarrierIndices[], int32 arraySize, int32* actualArraySize) override;
+  int32 ModAccFetchEVMSubcarrierIndices(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, int32 evmSubcarrierIndices[], int32 arraySize, int32* actualArraySize) override;
   int32 ModAccFetchPilotConstellationTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, NIComplexSingle pilotConstellation[], int32 arraySize, int32* actualArraySize) override;
   int32 ModAccFetchPilotConstellationTraceInterleavedIQ(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float32 pilotConstellation[], int32 arraySize, int32* actualArraySize) override;
   int32 ModAccFetchPilotConstellationTraceSplit(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float32 pilotConstellationI[], float32 pilotConstellationQ[], int32 arraySize, int32* actualArraySize) override;
@@ -119,7 +117,6 @@ class NiRFmxOFDMLibrary : public nirfmxofdm_grpc::NiRFmxOFDMLibraryInterface {
   using AnalyzeIQ1WaveformPtr = decltype(&RFmxOFDM_AnalyzeIQ1Waveform);
   using AnalyzeIQ1WaveformInterleavedIQPtr = decltype(&RFmxOFDM_AnalyzeIQ1Waveform);
   using AnalyzeIQ1WaveformSplitPtr = decltype(&RFmxOFDM_AnalyzeIQ1WaveformSplit);
-  using AnalyzeSpectrum1WaveformPtr = decltype(&RFmxOFDM_AnalyzeSpectrum1Waveform);
   using AutoLevelPtr = decltype(&RFmxOFDM_AutoLevel);
   using BuildAllocationStringPtr = decltype(&RFmxOFDM_BuildAllocationString);
   using BuildSignalStringPtr = decltype(&RFmxOFDM_BuildSignalString);
@@ -168,7 +165,6 @@ class NiRFmxOFDMLibrary : public nirfmxofdm_grpc::NiRFmxOFDMLibraryInterface {
   using InitializePtr = decltype(&RFmxOFDM_Initialize);
   using InitializeFromNIRFSASessionPtr = decltype(&RFmxOFDM_InitializeFromNIRFSASession);
   using InitiatePtr = decltype(&RFmxOFDM_Initiate);
-  using LoadResourceAllocationCustomIQValuesFromFilePtr = decltype(&RFmxOFDM_LoadResourceAllocationCustomIQValuesFromFile);
   using ModAccFetchChannelFrequencyResponseMeanTracePtr = decltype(&RFmxOFDM_ModAccFetchChannelFrequencyResponseMeanTrace);
   using ModAccFetchDataConstellationTracePtr = decltype(&RFmxOFDM_ModAccFetchDataConstellationTrace);
   using ModAccFetchDataConstellationTraceInterleavedIQPtr = decltype(&RFmxOFDM_ModAccFetchDataConstellationTrace);
@@ -213,7 +209,6 @@ class NiRFmxOFDMLibrary : public nirfmxofdm_grpc::NiRFmxOFDMLibraryInterface {
     AnalyzeIQ1WaveformPtr AnalyzeIQ1Waveform;
     AnalyzeIQ1WaveformInterleavedIQPtr AnalyzeIQ1WaveformInterleavedIQ;
     AnalyzeIQ1WaveformSplitPtr AnalyzeIQ1WaveformSplit;
-    AnalyzeSpectrum1WaveformPtr AnalyzeSpectrum1Waveform;
     AutoLevelPtr AutoLevel;
     BuildAllocationStringPtr BuildAllocationString;
     BuildSignalStringPtr BuildSignalString;
@@ -262,7 +257,6 @@ class NiRFmxOFDMLibrary : public nirfmxofdm_grpc::NiRFmxOFDMLibraryInterface {
     InitializePtr Initialize;
     InitializeFromNIRFSASessionPtr InitializeFromNIRFSASession;
     InitiatePtr Initiate;
-    LoadResourceAllocationCustomIQValuesFromFilePtr LoadResourceAllocationCustomIQValuesFromFile;
     ModAccFetchChannelFrequencyResponseMeanTracePtr ModAccFetchChannelFrequencyResponseMeanTrace;
     ModAccFetchDataConstellationTracePtr ModAccFetchDataConstellationTrace;
     ModAccFetchDataConstellationTraceInterleavedIQPtr ModAccFetchDataConstellationTraceInterleavedIQ;

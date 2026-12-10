@@ -27,11 +27,6 @@ int32 AnalyzeIQ1WaveformSplit(niRFmxInstrHandle instrumentHandle, char selectorS
   return RFmxOFDM_AnalyzeIQ1WaveformSplit(instrumentHandle, selectorString, resultName, x0, dx, iqi, iqq, arraySize, reset, reserved);
 }
 
-int32 AnalyzeSpectrum1Waveform(niRFmxInstrHandle instrumentHandle, char selectorString[], char resultName[], float64 x0, float64 dx, float32 spectrum[], int32 arraySize, int32 reset, int64 reserved)
-{
-  return RFmxOFDM_AnalyzeSpectrum1Waveform(instrumentHandle, selectorString, resultName, x0, dx, spectrum, arraySize, reset, reserved);
-}
-
 int32 AutoLevel(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 bandwidth, float64 measurementInterval, float64* referenceLevel)
 {
   return RFmxOFDM_AutoLevel(instrumentHandle, selectorString, bandwidth, measurementInterval, referenceLevel);
@@ -272,11 +267,6 @@ int32 Initiate(niRFmxInstrHandle instrumentHandle, char selectorString[], char r
   return RFmxOFDM_Initiate(instrumentHandle, selectorString, resultName);
 }
 
-int32 LoadResourceAllocationCustomIQValuesFromFile(niRFmxInstrHandle instrumentHandle, char selectorString[], char filePath[])
-{
-  return RFmxOFDM_LoadResourceAllocationCustomIQValuesFromFile(instrumentHandle, selectorString, filePath);
-}
-
 int32 ModAccFetchChannelFrequencyResponseMeanTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float64* x0, float64* dx, float32 channelFrequencyResponseMeanMagnitude[], float32 channelFrequencyResponseMeanPhase[], int32 arraySize, int32* actualArraySize)
 {
   return RFmxOFDM_ModAccFetchChannelFrequencyResponseMeanTrace(instrumentHandle, selectorString, timeout, x0, dx, channelFrequencyResponseMeanMagnitude, channelFrequencyResponseMeanPhase, arraySize, actualArraySize);
@@ -302,9 +292,9 @@ int32 ModAccFetchDataRMSEVMPerSymbolMeanTrace(niRFmxInstrHandle instrumentHandle
   return RFmxOFDM_ModAccFetchDataRMSEVMPerSymbolMeanTrace(instrumentHandle, selectorString, timeout, x0, dx, dataRMSEVMPerSymbolMean, arraySize, actualArraySize);
 }
 
-int32 ModAccFetchEVMSubcarrierIndices(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, int32 subcarrierIndices[], int32 arraySize, int32* actualArraySize)
+int32 ModAccFetchEVMSubcarrierIndices(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, int32 evmSubcarrierIndices[], int32 arraySize, int32* actualArraySize)
 {
-  return RFmxOFDM_ModAccFetchEVMSubcarrierIndices(instrumentHandle, selectorString, timeout, subcarrierIndices, arraySize, actualArraySize);
+  return RFmxOFDM_ModAccFetchEVMSubcarrierIndices(instrumentHandle, selectorString, timeout, evmSubcarrierIndices, arraySize, actualArraySize);
 }
 
 int32 ModAccFetchPilotConstellationTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, NIComplexSingle pilotConstellation[], int32 arraySize, int32* actualArraySize)

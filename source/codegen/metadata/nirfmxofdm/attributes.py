@@ -138,6 +138,16 @@ attributes = {
         'name': 'FRAME_RESOURCE_ALLOCATION_IQ_VALUES',
         'type': 'float32[]'
     },
+    15728667: {
+        'access': 'read-write',
+        'name': 'FRAME_RESOURCE_ALLOCATION_CONSTELLATION',
+        'type': 'float32[]'
+    },
+    15728668: {
+        'access': 'read-write',
+        'name': 'MODACC_COMMON_PILOT_ERROR_TRACKING_LENGTH',
+        'type': 'int32'
+    },
     15732732: {
         'access': 'read-write',
         'name': 'REFERENCE_LEVEL_HEADROOM',
@@ -240,14 +250,14 @@ attributes = {
     },
     15732754: {
         'access': 'read-write',
-        'enum': 'ModAccAmplitudeTrackingEnabled',
-        'name': 'MODACC_AMPLITUDE_TRACKING_ENABLED',
+        'enum': 'ModAccCommonPilotErrorAmplitudeTrackingEnabled',
+        'name': 'MODACC_COMMON_PILOT_ERROR_AMPLITUDE_TRACKING_ENABLED',
         'type': 'int32'
     },
     15732755: {
         'access': 'read-write',
-        'enum': 'ModAccPhaseTrackingEnabled',
-        'name': 'MODACC_PHASE_TRACKING_ENABLED',
+        'enum': 'ModAccCommonPilotErrorPhaseTrackingEnabled',
+        'name': 'MODACC_COMMON_PILOT_ERROR_PHASE_TRACKING_ENABLED',
         'type': 'int32'
     },
     15732756: {
@@ -317,6 +327,18 @@ attributes = {
     15732769: {
         'access': 'read-write',
         'name': 'MODACC_MULTICARRIER_FILTER_WINDOWED_SINC_FILTER_LENGTH',
+        'type': 'int32'
+    },
+    15732770: {
+        'access': 'read-write',
+        'enum': 'ModAccAcquisitionLengthMode',
+        'name': 'MODACC_ACQUISITION_LENGTH_MODE',
+        'type': 'int32'
+    },
+    15732771: {
+        'access': 'read-write',
+        'enum': 'ModAccSpectrumInverted',
+        'name': 'MODACC_SPECTRUM_INVERTED',
         'type': 'int32'
     },
     15777792: {

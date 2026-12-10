@@ -48,7 +48,6 @@ public:
   ::grpc::Status AnalyzeIQ1Waveform(::grpc::ServerContext* context, const AnalyzeIQ1WaveformRequest* request, AnalyzeIQ1WaveformResponse* response) override;
   ::grpc::Status AnalyzeIQ1WaveformInterleavedIQ(::grpc::ServerContext* context, const AnalyzeIQ1WaveformInterleavedIQRequest* request, AnalyzeIQ1WaveformInterleavedIQResponse* response) override;
   ::grpc::Status AnalyzeIQ1WaveformSplit(::grpc::ServerContext* context, const AnalyzeIQ1WaveformSplitRequest* request, AnalyzeIQ1WaveformSplitResponse* response) override;
-  ::grpc::Status AnalyzeSpectrum1Waveform(::grpc::ServerContext* context, const AnalyzeSpectrum1WaveformRequest* request, AnalyzeSpectrum1WaveformResponse* response) override;
   ::grpc::Status AutoLevel(::grpc::ServerContext* context, const AutoLevelRequest* request, AutoLevelResponse* response) override;
   ::grpc::Status BuildAllocationString(::grpc::ServerContext* context, const BuildAllocationStringRequest* request, BuildAllocationStringResponse* response) override;
   ::grpc::Status BuildSignalString(::grpc::ServerContext* context, const BuildSignalStringRequest* request, BuildSignalStringResponse* response) override;
@@ -97,7 +96,6 @@ public:
   ::grpc::Status Initialize(::grpc::ServerContext* context, const InitializeRequest* request, InitializeResponse* response) override;
   ::grpc::Status InitializeFromNIRFSASession(::grpc::ServerContext* context, const InitializeFromNIRFSASessionRequest* request, InitializeFromNIRFSASessionResponse* response) override;
   ::grpc::Status Initiate(::grpc::ServerContext* context, const InitiateRequest* request, InitiateResponse* response) override;
-  ::grpc::Status LoadResourceAllocationCustomIQValuesFromFile(::grpc::ServerContext* context, const LoadResourceAllocationCustomIQValuesFromFileRequest* request, LoadResourceAllocationCustomIQValuesFromFileResponse* response) override;
   ::grpc::Status ModAccFetchChannelFrequencyResponseMeanTrace(::grpc::ServerContext* context, const ModAccFetchChannelFrequencyResponseMeanTraceRequest* request, ModAccFetchChannelFrequencyResponseMeanTraceResponse* response) override;
   ::grpc::Status ModAccFetchDataConstellationTrace(::grpc::ServerContext* context, const ModAccFetchDataConstellationTraceRequest* request, ModAccFetchDataConstellationTraceResponse* response) override;
   ::grpc::Status ModAccFetchDataConstellationTraceInterleavedIQ(::grpc::ServerContext* context, const ModAccFetchDataConstellationTraceInterleavedIQRequest* request, ModAccFetchDataConstellationTraceInterleavedIQResponse* response) override;

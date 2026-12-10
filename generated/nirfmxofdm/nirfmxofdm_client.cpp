@@ -105,29 +105,6 @@ analyze_iq1_waveform_split(const StubPtr& stub, const nidevice_grpc::Session& in
   return response;
 }
 
-AnalyzeSpectrum1WaveformResponse
-analyze_spectrum1_waveform(const StubPtr& stub, const nidevice_grpc::Session& instrument, const std::string& selector_string, const std::string& result_name, const double& x0, const double& dx, const std::vector<float>& spectrum, const pb::int32& reset)
-{
-  ::grpc::ClientContext context;
-
-  auto request = AnalyzeSpectrum1WaveformRequest{};
-  request.mutable_instrument()->CopyFrom(instrument);
-  request.set_selector_string(selector_string);
-  request.set_result_name(result_name);
-  request.set_x0(x0);
-  request.set_dx(dx);
-  copy_array(spectrum, request.mutable_spectrum());
-  request.set_reset(reset);
-
-  auto response = AnalyzeSpectrum1WaveformResponse{};
-
-  raise_if_error(
-      stub->AnalyzeSpectrum1Waveform(&context, request, &response),
-      context);
-
-  return response;
-}
-
 AutoLevelResponse
 auto_level(const StubPtr& stub, const nidevice_grpc::Session& instrument, const std::string& selector_string, const double& bandwidth, const double& measurement_interval)
 {
@@ -1086,25 +1063,6 @@ initiate(const StubPtr& stub, const nidevice_grpc::Session& instrument, const st
 
   raise_if_error(
       stub->Initiate(&context, request, &response),
-      context);
-
-  return response;
-}
-
-LoadResourceAllocationCustomIQValuesFromFileResponse
-load_resource_allocation_custom_iq_values_from_file(const StubPtr& stub, const nidevice_grpc::Session& instrument, const std::string& selector_string, const std::string& file_path)
-{
-  ::grpc::ClientContext context;
-
-  auto request = LoadResourceAllocationCustomIQValuesFromFileRequest{};
-  request.mutable_instrument()->CopyFrom(instrument);
-  request.set_selector_string(selector_string);
-  request.set_file_path(file_path);
-
-  auto response = LoadResourceAllocationCustomIQValuesFromFileResponse{};
-
-  raise_if_error(
-      stub->LoadResourceAllocationCustomIQValuesFromFile(&context, request, &response),
       context);
 
   return response;

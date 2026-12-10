@@ -2,7 +2,7 @@
 /****************************************************************************************************
 *          National Instruments RFmx OFDM
 *----------------------------------------------------------------------------------------------------
-*   Copyright(c) National Instruments 2026.  All Rights Reserved.
+*   Copyright(c) National Instruments 2027.  All Rights Reserved.
 *----------------------------------------------------------------------------------------------------
 *
 * Title:    niRFmxOFDM.h
@@ -45,11 +45,13 @@
 #define RFMXOFDM_ATTR_FRAME_RESOURCE_ALLOCATION_SUBCARRIER_RANGE                               0x00f00017
 #define RFMXOFDM_ATTR_FRAME_RESOURCE_ALLOCATION_DATA_TYPE                                      0x00f00018
 #define RFMXOFDM_ATTR_FRAME_RESOURCE_ALLOCATION_MODULATION_TYPE                                0x00f00019
+#define RFMXOFDM_ATTR_FRAME_RESOURCE_ALLOCATION_CONSTELLATION                                  0x00f0001b
 #define RFMXOFDM_ATTR_FRAME_RESOURCE_ALLOCATION_IQ_VALUES                                      0x00f0001a
 #define RFMXOFDM_ATTR_MODACC_MEASUREMENT_ENABLED                                               0x00f01000
 #define RFMXOFDM_ATTR_MODACC_AVERAGING_ENABLED                                                 0x00f01002
 #define RFMXOFDM_ATTR_MODACC_AVERAGING_COUNT                                                   0x00f01003
 #define RFMXOFDM_ATTR_MODACC_EVM_UNIT                                                          0x00f01004
+#define RFMXOFDM_ATTR_MODACC_ACQUISITION_LENGTH_MODE                                           0x00f01022
 #define RFMXOFDM_ATTR_MODACC_ACQUISITION_LENGTH                                                0x00f01005
 #define RFMXOFDM_ATTR_MODACC_MEASUREMENT_OFFSET                                                0x00f0100b
 #define RFMXOFDM_ATTR_MODACC_MAXIMUM_MEASUREMENT_LENGTH                                        0x00f0100c
@@ -58,14 +60,16 @@
 #define RFMXOFDM_ATTR_MODACC_SYMBOL_CLOCK_OFFSET_CORRECTION_ENABLED                            0x00f0100f
 #define RFMXOFDM_ATTR_MODACC_CHANNEL_ESTIMATION_SMOOTHING_METHOD                               0x00f01010
 #define RFMXOFDM_ATTR_MODACC_CHANNEL_ESTIMATION_SMOOTHING_WINDOW_LENGTH                        0x00f01011
-#define RFMXOFDM_ATTR_MODACC_AMPLITUDE_TRACKING_ENABLED                                        0x00f01012
-#define RFMXOFDM_ATTR_MODACC_PHASE_TRACKING_ENABLED                                            0x00f01013
+#define RFMXOFDM_ATTR_MODACC_COMMON_PILOT_ERROR_AMPLITUDE_TRACKING_ENABLED                     0x00f01012
+#define RFMXOFDM_ATTR_MODACC_COMMON_PILOT_ERROR_PHASE_TRACKING_ENABLED                         0x00f01013
+#define RFMXOFDM_ATTR_MODACC_COMMON_PILOT_ERROR_TRACKING_LENGTH                                0x00f0001c
 #define RFMXOFDM_ATTR_MODACC_TIME_TRACKING_ENABLED                                             0x00f01014
 #define RFMXOFDM_ATTR_MODACC_MULTICARRIER_FILTER_TYPE                                          0x00f0101d
 #define RFMXOFDM_ATTR_MODACC_MULTICARRIER_FILTER_WINDOWED_SINC_6DB_BANDWIDTH                   0x00f0101e
 #define RFMXOFDM_ATTR_MODACC_MULTICARRIER_FILTER_WINDOWED_SINC_AUTO_FILTER_LENGTH_ENABLED      0x00f0101f
 #define RFMXOFDM_ATTR_MODACC_MULTICARRIER_FILTER_WINDOWED_SINC_50DB_BANDWIDTH                  0x00f01020
 #define RFMXOFDM_ATTR_MODACC_MULTICARRIER_FILTER_WINDOWED_SINC_FILTER_LENGTH                   0x00f01021
+#define RFMXOFDM_ATTR_MODACC_SPECTRUM_INVERTED                                                 0x00f01023
 #define RFMXOFDM_ATTR_MODACC_ALL_TRACES_ENABLED                                                0x00f01006
 #define RFMXOFDM_ATTR_MODACC_NUMBER_OF_ANALYSIS_THREADS                                        0x00f01007
 #define RFMXOFDM_ATTR_MODACC_RESULTS_COMPOSITE_RMS_EVM_MEAN                                    0x00f01008
@@ -134,11 +138,12 @@
 #define RFMXOFDM_VAL_RESOURCE_ALLOCATION_TYPE_PILOT                                                 3
 
 // Values for RFMXOFDM_ATTR_FRAME_RESOURCE_ALLOCATION_DATA_TYPE
-#define RFMXOFDM_VAL_RESOURCE_ALLOCATION_DATA_TYPE_UNKNOWN                                          0
-#define RFMXOFDM_VAL_RESOURCE_ALLOCATION_DATA_TYPE_CUSTOM                                           1
+#define RFMXOFDM_VAL_RESOURCE_ALLOCATION_DATA_TYPE_UNKNOWN                                          -1
+#define RFMXOFDM_VAL_RESOURCE_ALLOCATION_DATA_TYPE_CUSTOM                                           0
 
 // Values for RFMXOFDM_ATTR_FRAME_RESOURCE_ALLOCATION_MODULATION_TYPE
-#define RFMXOFDM_VAL_RESOURCE_ALLOCATION_MODULATION_TYPE_UNKNOWN                                    0
+#define RFMXOFDM_VAL_RESOURCE_ALLOCATION_MODULATION_TYPE_UNKNOWN                                    -1
+#define RFMXOFDM_VAL_RESOURCE_ALLOCATION_MODULATION_TYPE_CUSTOM                                     0
 #define RFMXOFDM_VAL_RESOURCE_ALLOCATION_MODULATION_TYPE_BPSK                                       1
 #define RFMXOFDM_VAL_RESOURCE_ALLOCATION_MODULATION_TYPE_QPSK                                       2
 #define RFMXOFDM_VAL_RESOURCE_ALLOCATION_MODULATION_TYPE_8_QAM                                      3
@@ -158,6 +163,10 @@
 #define RFMXOFDM_VAL_MODACC_EVM_UNIT_PERCENTAGE                                                     0
 #define RFMXOFDM_VAL_MODACC_EVM_UNIT_DB                                                             1
 
+// Values for RFMXOFDM_ATTR_MODACC_ACQUISITION_LENGTH_MODE
+#define RFMXOFDM_VAL_MODACC_ACQUISITION_LENGTH_MODE_MANUAL                                          0
+#define RFMXOFDM_VAL_MODACC_ACQUISITION_LENGTH_MODE_AUTO                                            1
+
 // Values for RFMXOFDM_ATTR_MODACC_AUTO_SYMBOL_TIME_ADJUSTMENT_ENABLED
 #define RFMXOFDM_VAL_MODACC_AUTO_SYMBOL_TIME_ADJUSTMENT_ENABLED_FALSE                               0
 #define RFMXOFDM_VAL_MODACC_AUTO_SYMBOL_TIME_ADJUSTMENT_ENABLED_TRUE                                1
@@ -171,13 +180,13 @@
 #define RFMXOFDM_VAL_MODACC_CHANNEL_ESTIMATION_SMOOTHING_METHOD_RECTANGULAR_WINDOW                  1
 #define RFMXOFDM_VAL_MODACC_CHANNEL_ESTIMATION_SMOOTHING_METHOD_TRIANGULAR_WINDOW                   2
 
-// Values for RFMXOFDM_ATTR_MODACC_AMPLITUDE_TRACKING_ENABLED
-#define RFMXOFDM_VAL_MODACC_AMPLITUDE_TRACKING_ENABLED_FALSE                                        0
-#define RFMXOFDM_VAL_MODACC_AMPLITUDE_TRACKING_ENABLED_TRUE                                         1
+// Values for RFMXOFDM_ATTR_MODACC_COMMON_PILOT_ERROR_AMPLITUDE_TRACKING_ENABLED
+#define RFMXOFDM_VAL_MODACC_COMMON_PILOT_ERROR_AMPLITUDE_TRACKING_ENABLED_FALSE                     0
+#define RFMXOFDM_VAL_MODACC_COMMON_PILOT_ERROR_AMPLITUDE_TRACKING_ENABLED_TRUE                      1
 
-// Values for RFMXOFDM_ATTR_MODACC_PHASE_TRACKING_ENABLED
-#define RFMXOFDM_VAL_MODACC_PHASE_TRACKING_ENABLED_FALSE                                            0
-#define RFMXOFDM_VAL_MODACC_PHASE_TRACKING_ENABLED_TRUE                                             1
+// Values for RFMXOFDM_ATTR_MODACC_COMMON_PILOT_ERROR_PHASE_TRACKING_ENABLED
+#define RFMXOFDM_VAL_MODACC_COMMON_PILOT_ERROR_PHASE_TRACKING_ENABLED_FALSE                         0
+#define RFMXOFDM_VAL_MODACC_COMMON_PILOT_ERROR_PHASE_TRACKING_ENABLED_TRUE                          1
 
 // Values for RFMXOFDM_ATTR_MODACC_TIME_TRACKING_ENABLED
 #define RFMXOFDM_VAL_MODACC_TIME_TRACKING_ENABLED_FALSE                                             0
@@ -190,6 +199,10 @@
 // Values for RFMXOFDM_ATTR_MODACC_MULTICARRIER_FILTER_WINDOWED_SINC_AUTO_FILTER_LENGTH_ENABLED
 #define RFMXOFDM_VAL_MODACC_MULTICARRIER_FILTER_WINDOWED_SINC_AUTO_FILTER_LENGTH_ENABLED_FALSE      0
 #define RFMXOFDM_VAL_MODACC_MULTICARRIER_FILTER_WINDOWED_SINC_AUTO_FILTER_LENGTH_ENABLED_TRUE       1
+
+// Values for RFMXOFDM_ATTR_MODACC_SPECTRUM_INVERTED
+#define RFMXOFDM_VAL_MODACC_SPECTRUM_INVERTED__FALSE                                                0
+#define RFMXOFDM_VAL_MODACC_SPECTRUM_INVERTED__TRUE                                                 1
 
 // Values for RFMXOFDM_ATTR_LIMITED_CONFIGURATION_CHANGE
 #define RFMXOFDM_VAL_LIMITED_CONFIGURATION_CHANGE_DISABLED                                          0
@@ -644,18 +657,6 @@ int32 __stdcall RFmxOFDM_AnalyzeIQ1WaveformSplit(
    int64 reserved
 );
 
-int32 __stdcall RFmxOFDM_AnalyzeSpectrum1Waveform(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   char resultName[],
-   float64 x0,
-   float64 dx,
-   float32 spectrum[],
-   int32 arraySize,
-   int32 reset,
-   int64 reserved
-);
-
 int32 __stdcall RFmxOFDM_AutoLevel(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -720,12 +721,6 @@ int32 __stdcall RFmxOFDM_WaitForMeasurementComplete(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout
-);
-
-int32 __stdcall RFmxOFDM_LoadResourceAllocationCustomIQValuesFromFile(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   char filePath[]
 );
 
 int32 __stdcall RFmxOFDM_CfgExternalAttenuation(
@@ -869,7 +864,7 @@ int32 __stdcall RFmxOFDM_ModAccFetchEVMSubcarrierIndices(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   int32 subcarrierIndices[],
+   int32 EVMSubcarrierIndices[],
    int32 arraySize,
    int32* actualArraySize
 );
@@ -1235,6 +1230,21 @@ int32 __stdcall RFmxOFDM_SetFrameResourceAllocationModulationType(
    int32 attrVal
 );
 
+int32 __stdcall RFmxOFDM_GetFrameResourceAllocationConstellation(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float32 attrVal[],
+   int32 arraySize,
+   int32 *actualArraySize
+);
+
+int32 __stdcall RFmxOFDM_SetFrameResourceAllocationConstellation(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float32 attrVal[],
+   int32 arraySize
+);
+
 int32 __stdcall RFmxOFDM_GetFrameResourceAllocationIQValues(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -1329,6 +1339,18 @@ int32 __stdcall RFmxOFDM_ModAccGetEVMUnit(
 );
 
 int32 __stdcall RFmxOFDM_ModAccSetEVMUnit(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxOFDM_ModAccGetAcquisitionLengthMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxOFDM_ModAccSetAcquisitionLengthMode(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 attrVal
@@ -1430,25 +1452,37 @@ int32 __stdcall RFmxOFDM_ModAccSetChannelEstimationSmoothingWindowLength(
    int32 attrVal
 );
 
-int32 __stdcall RFmxOFDM_ModAccGetAmplitudeTrackingEnabled(
+int32 __stdcall RFmxOFDM_ModAccGetCommonPilotErrorAmplitudeTrackingEnabled(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 *attrVal
 );
 
-int32 __stdcall RFmxOFDM_ModAccSetAmplitudeTrackingEnabled(
+int32 __stdcall RFmxOFDM_ModAccSetCommonPilotErrorAmplitudeTrackingEnabled(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 attrVal
 );
 
-int32 __stdcall RFmxOFDM_ModAccGetPhaseTrackingEnabled(
+int32 __stdcall RFmxOFDM_ModAccGetCommonPilotErrorPhaseTrackingEnabled(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 *attrVal
 );
 
-int32 __stdcall RFmxOFDM_ModAccSetPhaseTrackingEnabled(
+int32 __stdcall RFmxOFDM_ModAccSetCommonPilotErrorPhaseTrackingEnabled(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxOFDM_ModAccGetCommonPilotErrorTrackingLength(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxOFDM_ModAccSetCommonPilotErrorTrackingLength(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 attrVal
@@ -1521,6 +1555,18 @@ int32 __stdcall RFmxOFDM_ModAccGetMulticarrierFilterWindowedSincFilterLength(
 );
 
 int32 __stdcall RFmxOFDM_ModAccSetMulticarrierFilterWindowedSincFilterLength(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxOFDM_ModAccGetSpectrumInverted(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxOFDM_ModAccSetSpectrumInverted(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 attrVal

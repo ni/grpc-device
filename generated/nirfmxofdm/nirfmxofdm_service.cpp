@@ -187,39 +187,6 @@ namespace nirfmxofdm_grpc {
 
   //---------------------------------------------------------------------
   //---------------------------------------------------------------------
-  ::grpc::Status NiRFmxOFDMService::AnalyzeSpectrum1Waveform(::grpc::ServerContext* context, const AnalyzeSpectrum1WaveformRequest* request, AnalyzeSpectrum1WaveformResponse* response)
-  {
-    if (context->IsCancelled()) {
-      return ::grpc::Status::CANCELLED;
-    }
-    try {
-      auto instrument_grpc_session = request->instrument();
-      niRFmxInstrHandle instrument = session_repository_->access_session(instrument_grpc_session.name());
-      auto selector_string_mbcs = convert_from_grpc<std::string>(request->selector_string());
-      char* selector_string = (char*)selector_string_mbcs.c_str();
-      auto result_name_mbcs = convert_from_grpc<std::string>(request->result_name());
-      char* result_name = (char*)result_name_mbcs.c_str();
-      float64 x0 = request->x0();
-      float64 dx = request->dx();
-      auto spectrum = const_cast<float32*>(request->spectrum().data());
-      auto array_size_raw = request->spectrum().size();
-      int32 array_size = nidevice_grpc::converters::convert_size<int32>(array_size_raw, "array_size");
-      int32 reset = request->reset();
-      auto reserved = 0;
-      auto status = library_->AnalyzeSpectrum1Waveform(instrument, selector_string, result_name, x0, dx, spectrum, array_size, reset, reserved);
-      if (!status_ok(status)) {
-        return ConvertApiErrorStatusForNiRFmxInstrHandle(context, status, instrument);
-      }
-      response->set_status(status);
-      return ::grpc::Status::OK;
-    }
-    catch (nidevice_grpc::NonDriverException& ex) {
-      return ex.GetStatus();
-    }
-  }
-
-  //---------------------------------------------------------------------
-  //---------------------------------------------------------------------
   ::grpc::Status NiRFmxOFDMService::AutoLevel(::grpc::ServerContext* context, const AutoLevelRequest* request, AutoLevelResponse* response)
   {
     if (context->IsCancelled()) {
@@ -1913,32 +1880,6 @@ namespace nirfmxofdm_grpc {
 
   //---------------------------------------------------------------------
   //---------------------------------------------------------------------
-  ::grpc::Status NiRFmxOFDMService::LoadResourceAllocationCustomIQValuesFromFile(::grpc::ServerContext* context, const LoadResourceAllocationCustomIQValuesFromFileRequest* request, LoadResourceAllocationCustomIQValuesFromFileResponse* response)
-  {
-    if (context->IsCancelled()) {
-      return ::grpc::Status::CANCELLED;
-    }
-    try {
-      auto instrument_grpc_session = request->instrument();
-      niRFmxInstrHandle instrument = session_repository_->access_session(instrument_grpc_session.name());
-      auto selector_string_mbcs = convert_from_grpc<std::string>(request->selector_string());
-      char* selector_string = (char*)selector_string_mbcs.c_str();
-      auto file_path_mbcs = convert_from_grpc<std::string>(request->file_path());
-      char* file_path = (char*)file_path_mbcs.c_str();
-      auto status = library_->LoadResourceAllocationCustomIQValuesFromFile(instrument, selector_string, file_path);
-      if (!status_ok(status)) {
-        return ConvertApiErrorStatusForNiRFmxInstrHandle(context, status, instrument);
-      }
-      response->set_status(status);
-      return ::grpc::Status::OK;
-    }
-    catch (nidevice_grpc::NonDriverException& ex) {
-      return ex.GetStatus();
-    }
-  }
-
-  //---------------------------------------------------------------------
-  //---------------------------------------------------------------------
   ::grpc::Status NiRFmxOFDMService::ModAccFetchChannelFrequencyResponseMeanTrace(::grpc::ServerContext* context, const ModAccFetchChannelFrequencyResponseMeanTraceRequest* request, ModAccFetchChannelFrequencyResponseMeanTraceResponse* response)
   {
     if (context->IsCancelled()) {
@@ -2181,10 +2122,10 @@ namespace nirfmxofdm_grpc {
         if (!status_ok(status)) {
           return ConvertApiErrorStatusForNiRFmxInstrHandle(context, status, instrument);
         }
-        response->mutable_subcarrier_indices()->Resize(actual_array_size, 0);
-        int32* subcarrier_indices = reinterpret_cast<int32*>(response->mutable_subcarrier_indices()->mutable_data());
+        response->mutable_evm_subcarrier_indices()->Resize(actual_array_size, 0);
+        int32* evm_subcarrier_indices = reinterpret_cast<int32*>(response->mutable_evm_subcarrier_indices()->mutable_data());
         auto array_size = actual_array_size;
-        status = library_->ModAccFetchEVMSubcarrierIndices(instrument, selector_string, timeout, subcarrier_indices, array_size, &actual_array_size);
+        status = library_->ModAccFetchEVMSubcarrierIndices(instrument, selector_string, timeout, evm_subcarrier_indices, array_size, &actual_array_size);
         if (status == kErrorReadBufferTooSmall || status == kWarningCAPIStringTruncatedToFitBuffer) {
           // buffer is now too small, try again
           continue;
@@ -2193,7 +2134,7 @@ namespace nirfmxofdm_grpc {
           return ConvertApiErrorStatusForNiRFmxInstrHandle(context, status, instrument);
         }
         response->set_status(status);
-        response->mutable_subcarrier_indices()->Resize(actual_array_size, 0);
+        response->mutable_evm_subcarrier_indices()->Resize(actual_array_size, 0);
         response->set_actual_array_size(actual_array_size);
         return ::grpc::Status::OK;
       }
