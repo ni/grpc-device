@@ -1077,7 +1077,7 @@ functions = {
                     'mechanism': 'len',
                     'value': 'sparameterTableSize'
                 },
-                'type': 'struct NIComplexNumber[]'
+                'type': 'struct NIComplexNumber_struct[]'
             },
             {
                 'cppName': 'sparameterTableSize',
@@ -1370,7 +1370,7 @@ functions = {
                 'name': 'errorMessage',
                 'size': {
                     'mechanism': 'fixed',
-                    'value': 256
+                    'value': 1024
                 },
                 'type': 'ViChar[]'
             }
@@ -1402,7 +1402,7 @@ functions = {
                 'name': 'errorMessage',
                 'size': {
                     'mechanism': 'fixed',
-                    'value': 256
+                    'value': 1024
                 },
                 'type': 'ViChar[]'
             }
@@ -1811,7 +1811,7 @@ functions = {
                     'value': 'sparametersArraySize',
                     'value_twist': 'numberOfSparameters'
                 },
-                'type': 'struct NIComplexNumber[]'
+                'type': 'struct NIComplexNumber_struct[]'
             },
             {
                 'cppName': 'sparametersArraySize',
@@ -2516,6 +2516,26 @@ functions = {
         ],
         'returns': 'ViStatus'
     },
+    'LockSession': {
+        'codegen_method': 'private',
+        'parameters': [
+            {
+                'cppName': 'vi',
+                'direction': 'in',
+                'grpc_type': 'nidevice_grpc.Session',
+                'name': 'vi',
+                'type': 'ViSession'
+            },
+            {
+                'cppName': 'callerHasLock',
+                'direction': 'out',
+                'grpc_type': 'bool',
+                'name': 'callerHasLock',
+                'type': 'ViBoolean'
+            }
+        ],
+        'returns': 'ViStatus'
+    },
     'PerformPowerSearch': {
         'codegen_method': 'public',
         'parameters': [
@@ -2875,7 +2895,7 @@ functions = {
                 'name': 'selfTestMessage',
                 'size': {
                     'mechanism': 'fixed',
-                    'value': 256
+                    'value': 2048
                 },
                 'type': 'ViChar[]'
             }
@@ -3335,6 +3355,26 @@ functions = {
         ],
         'returns': 'ViStatus'
     },
+    'UnlockSession': {
+        'codegen_method': 'private',
+        'parameters': [
+            {
+                'cppName': 'vi',
+                'direction': 'in',
+                'grpc_type': 'nidevice_grpc.Session',
+                'name': 'vi',
+                'type': 'ViSession'
+            },
+            {
+                'cppName': 'callerHasLock',
+                'direction': 'out',
+                'grpc_type': 'bool',
+                'name': 'callerHasLock',
+                'type': 'ViBoolean'
+            }
+        ],
+        'returns': 'ViStatus'
+    },
     'WaitUntilSettled': {
         'codegen_method': 'public',
         'parameters': [
@@ -3458,7 +3498,7 @@ functions = {
                     'mechanism': 'len',
                     'value': 'numberOfSamples'
                 },
-                'type': 'NIComplexNumberF32[]'
+                'type': 'NIComplexNumberF32_struct[]'
             },
             {
                 'cppName': 'moreDataPending',
@@ -3510,7 +3550,7 @@ functions = {
                     'mechanism': 'len',
                     'value': 'numberOfSamples'
                 },
-                'type': 'NIComplexNumber[]'
+                'type': 'NIComplexNumber_struct[]'
             },
             {
                 'cppName': 'moreDataPending',
@@ -3562,7 +3602,7 @@ functions = {
                     'mechanism': 'len',
                     'value': 'numberOfSamples'
                 },
-                'type': 'NIComplexI16[]'
+                'type': 'NIComplexI16_struct[]'
             }
         ],
         'returns': 'ViStatus'

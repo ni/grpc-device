@@ -311,35 +311,35 @@ enums = {
             },
             {
                 'name': 'RTSI0',
-                'value': 'NIRFSA_VAL_PXI_TRIG0_STR'
+                'value': 'PXI_Trig0'
             },
             {
                 'name': 'RTSI1',
-                'value': 'NIRFSA_VAL_PXI_TRIG1_STR'
+                'value': 'PXI_Trig1'
             },
             {
                 'name': 'RTSI2',
-                'value': 'NIRFSA_VAL_PXI_TRIG2_STR'
+                'value': 'PXI_Trig2'
             },
             {
                 'name': 'RTSI3',
-                'value': 'NIRFSA_VAL_PXI_TRIG3_STR'
+                'value': 'PXI_Trig3'
             },
             {
                 'name': 'RTSI4',
-                'value': 'NIRFSA_VAL_PXI_TRIG4_STR'
+                'value': 'PXI_Trig4'
             },
             {
                 'name': 'RTSI5',
-                'value': 'NIRFSA_VAL_PXI_TRIG5_STR'
+                'value': 'PXI_Trig5'
             },
             {
                 'name': 'RTSI6',
-                'value': 'NIRFSA_VAL_PXI_TRIG6_STR'
+                'value': 'PXI_Trig6'
             },
             {
                 'name': 'RTSI7',
-                'value': 'NIRFSA_VAL_PXI_TRIG7_STR'
+                'value': 'PXI_Trig7'
             },
             {
                 'name': 'TIMER_EVENT',

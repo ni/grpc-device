@@ -332,7 +332,7 @@ functions = {
                 'cppName': 'source',
                 'direction': 'in',
                 'grpc_type': 'string',
-                'hardcoded_value': '""',
+                'hardcoded_value': '"0"',
                 'include_in_proto': False,
                 'name': 'source',
                 'type': 'ViConstString'
@@ -805,7 +805,7 @@ functions = {
                     'mechanism': 'len',
                     'value': 'sparameterTableSize'
                 },
-                'type': 'struct NIComplexNumber[]'
+                'type': 'struct NIComplexNumber_struct[]'
             },
             {
                 'cppName': 'sparameterTableSize',
@@ -1077,7 +1077,7 @@ functions = {
                 'name': 'errorMessage',
                 'size': {
                     'mechanism': 'fixed',
-                    'value': 256
+                    'value': 1024
                 },
                 'type': 'ViChar[]'
             }
@@ -1109,7 +1109,7 @@ functions = {
                 'name': 'errorMessage',
                 'size': {
                     'mechanism': 'fixed',
-                    'value': 256
+                    'value': 1024
                 },
                 'type': 'ViChar[]'
             }
@@ -1207,7 +1207,7 @@ functions = {
                     'mechanism': 'custom-code',
                     'value': 'numberOfSamples * numberOfRecords'
                 },
-                'type': 'struct NIComplexNumberF32[]'
+                'type': 'struct NIComplexNumberF32_struct[]'
             },
             {
                 'cppName': 'wfmInfo',
@@ -1218,7 +1218,7 @@ functions = {
                     'mechanism': 'passed-in',
                     'value': 'numberOfRecords'
                 },
-                'type': 'struct niRFSA_wfmInfo[]'
+                'type': 'struct niRFSA_wfmInfo_struct[]'
             }
         ],
         'returns': 'ViStatus'
@@ -1278,7 +1278,7 @@ functions = {
                     'mechanism': 'custom-code',
                     'value': 'numberOfSamples * numberOfRecords'
                 },
-                'type': 'struct NIComplexNumber[]'
+                'type': 'struct NIComplexNumber_struct[]'
             },
             {
                 'cppName': 'wfmInfo',
@@ -1289,7 +1289,7 @@ functions = {
                     'mechanism': 'passed-in',
                     'value': 'numberOfRecords'
                 },
-                'type': 'struct niRFSA_wfmInfo[]'
+                'type': 'struct niRFSA_wfmInfo_struct[]'
             }
         ],
         'returns': 'ViStatus'
@@ -1349,7 +1349,7 @@ functions = {
                     'mechanism': 'custom-code',
                     'value': 'numberOfSamples * numberOfRecords'
                 },
-                'type': 'struct NIComplexI16[]'
+                'type': 'struct NIComplexI16_struct[]'
             },
             {
                 'cppName': 'wfmInfo',
@@ -1360,7 +1360,7 @@ functions = {
                     'mechanism': 'passed-in',
                     'value': 'numberOfRecords'
                 },
-                'type': 'struct niRFSA_wfmInfo[]'
+                'type': 'struct niRFSA_wfmInfo_struct[]'
             }
         ],
         'returns': 'ViStatus'
@@ -1413,14 +1413,14 @@ functions = {
                     'mechanism': 'passed-in',
                     'value': 'numberOfSamples'
                 },
-                'type': 'struct NIComplexNumberF32[]'
+                'type': 'struct NIComplexNumberF32_struct[]'
             },
             {
                 'cppName': 'wfmInfo',
                 'direction': 'out',
                 'grpc_type': 'WaveformInfo',
                 'name': 'wfmInfo',
-                'type': 'struct niRFSA_wfmInfo'
+                'type': 'struct niRFSA_wfmInfo_struct'
             }
         ],
         'returns': 'ViStatus'
@@ -1473,14 +1473,14 @@ functions = {
                     'mechanism': 'passed-in',
                     'value': 'numberOfSamples'
                 },
-                'type': 'struct NIComplexNumber[]'
+                'type': 'struct NIComplexNumber_struct[]'
             },
             {
                 'cppName': 'wfmInfo',
                 'direction': 'out',
                 'grpc_type': 'WaveformInfo',
                 'name': 'wfmInfo',
-                'type': 'struct niRFSA_wfmInfo'
+                'type': 'struct niRFSA_wfmInfo_struct'
             }
         ],
         'returns': 'ViStatus'
@@ -1533,14 +1533,14 @@ functions = {
                     'mechanism': 'passed-in',
                     'value': 'numberOfSamples'
                 },
-                'type': 'struct NIComplexI16[]'
+                'type': 'struct NIComplexI16_struct[]'
             },
             {
                 'cppName': 'wfmInfo',
                 'direction': 'out',
                 'grpc_type': 'WaveformInfo',
                 'name': 'wfmInfo',
-                'type': 'struct niRFSA_wfmInfo'
+                'type': 'struct niRFSA_wfmInfo_struct'
             }
         ],
         'returns': 'ViStatus'
@@ -1779,7 +1779,7 @@ functions = {
                 'name': 'info',
                 'size': {
                     'mechanism': 'fixed',
-                    'value': 22
+                    'value': 2048
                 },
                 'type': 'ViChar[]'
             }
@@ -1826,7 +1826,7 @@ functions = {
                     'value': 'sparametersArraySize',
                     'value_twist': 'numberOfSparameters'
                 },
-                'type': 'struct NIComplexNumber[]'
+                'type': 'struct NIComplexNumber_struct[]'
             },
             {
                 'cppName': 'sparametersArraySize',
@@ -2205,7 +2205,7 @@ functions = {
                     'value': 'arraySize',
                     'value_twist': 'numberOfCoefficientSets'
                 },
-                'type': 'struct niRFSA_coefficientInfo[]'
+                'type': 'struct niRFSA_coefficientInfo_struct[]'
             },
             {
                 'cppName': 'numberOfCoefficientSets',
@@ -2275,6 +2275,9 @@ functions = {
                 'name': 'name',
                 'size': {
                     'mechanism': 'ivi-dance-with-a-twist',
+                    'tags': [
+                        'strlen-bug'
+                    ],
                     'value': 'bufferSize',
                     'value_twist': 'bufferSize'
                 },
@@ -2367,7 +2370,7 @@ functions = {
                     'value': 'arraySize',
                     'value_twist': 'numberOfCoefficientSets'
                 },
-                'type': 'struct niRFSA_coefficientInfo[]'
+                'type': 'struct niRFSA_coefficientInfo_struct[]'
             },
             {
                 'cppName': 'numberOfCoefficientSets',
@@ -2478,7 +2481,7 @@ functions = {
                 'direction': 'out',
                 'grpc_type': 'nidevice_grpc.SmtSpectrumInfo',
                 'name': 'spectrumInfo',
-                'type': 'SmtSpectrumInfo'
+                'type': 'SmtSpectrumInfo_struct'
             }
         ],
         'returns': 'ViStatus'
@@ -2814,6 +2817,26 @@ functions = {
         ],
         'returns': 'ViStatus'
     },
+    'LockSession': {
+        'codegen_method': 'private',
+        'parameters': [
+            {
+                'cppName': 'vi',
+                'direction': 'in',
+                'grpc_type': 'nidevice_grpc.Session',
+                'name': 'vi',
+                'type': 'ViSession'
+            },
+            {
+                'cppName': 'callerHasLock',
+                'direction': 'out',
+                'grpc_type': 'bool',
+                'name': 'callerHasLock',
+                'type': 'ViBoolean'
+            }
+        ],
+        'returns': 'ViStatus'
+    },
     'PerformThermalCorrection': {
         'codegen_method': 'public',
         'parameters': [
@@ -2860,7 +2883,7 @@ functions = {
                     'mechanism': 'passed-in',
                     'value': 'dataArraySize'
                 },
-                'type': 'struct NIComplexNumber[]'
+                'type': 'struct NIComplexNumber_struct[]'
             },
             {
                 'cppName': 'dataArraySize',
@@ -2875,7 +2898,7 @@ functions = {
                 'direction': 'out',
                 'grpc_type': 'WaveformInfo',
                 'name': 'wfmInfo',
-                'type': 'struct niRFSA_wfmInfo'
+                'type': 'struct niRFSA_wfmInfo_struct'
             }
         ],
         'returns': 'ViStatus'
@@ -2928,7 +2951,7 @@ functions = {
                 'direction': 'out',
                 'grpc_type': 'SpectrumInfo',
                 'name': 'spectrumInfo',
-                'type': 'struct niRFSA_spectrumInfo'
+                'type': 'struct niRFSA_spectrumInfo_struct'
             }
         ],
         'returns': 'ViStatus'
@@ -2981,7 +3004,7 @@ functions = {
                 'direction': 'out',
                 'grpc_type': 'SpectrumInfo',
                 'name': 'spectrumInfo',
-                'type': 'struct niRFSA_spectrumInfo'
+                'type': 'struct niRFSA_spectrumInfo_struct'
             }
         ],
         'returns': 'ViStatus'
@@ -3247,7 +3270,7 @@ functions = {
                 'name': 'selfTestMessage',
                 'size': {
                     'mechanism': 'fixed',
-                    'value': 256
+                    'value': 2048
                 },
                 'type': 'ViChar[]'
             }
@@ -3543,6 +3566,26 @@ functions = {
                     'value': 'bufferSize'
                 },
                 'type': 'ViInt8[]'
+            }
+        ],
+        'returns': 'ViStatus'
+    },
+    'UnlockSession': {
+        'codegen_method': 'private',
+        'parameters': [
+            {
+                'cppName': 'vi',
+                'direction': 'in',
+                'grpc_type': 'nidevice_grpc.Session',
+                'name': 'vi',
+                'type': 'ViSession'
+            },
+            {
+                'cppName': 'callerHasLock',
+                'direction': 'out',
+                'grpc_type': 'bool',
+                'name': 'callerHasLock',
+                'type': 'ViBoolean'
             }
         ],
         'returns': 'ViStatus'

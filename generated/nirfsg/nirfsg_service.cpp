@@ -11,6 +11,7 @@
 #include <iostream>
 #include <atomic>
 #include <vector>
+#include "custom/ivi_errors.h"
 #include <server/converters.h>
 
 namespace nirfsg_grpc {
@@ -1356,7 +1357,7 @@ namespace nirfsg_grpc {
       auto frequencies = const_cast<ViReal64*>(request->frequencies().data());
       auto frequencies_size_raw = request->frequencies().size();
       ViInt32 frequencies_size = nidevice_grpc::converters::convert_size<ViInt32>(frequencies_size_raw, "frequencies_size");
-      auto sparameter_table = convert_from_grpc<NIComplexNumber>(request->sparameter_table());
+      auto sparameter_table = convert_from_grpc<NIComplexNumber_struct>(request->sparameter_table());
       auto sparameter_table_size_raw = request->sparameter_table().size();
       ViInt32 sparameter_table_size = nidevice_grpc::converters::convert_size<ViInt32>(sparameter_table_size_raw, "sparameter_table_size");
       ViInt32 number_of_ports = request->number_of_ports();
@@ -1719,7 +1720,7 @@ namespace nirfsg_grpc {
       auto vi_grpc_session = request->vi();
       ViSession vi = session_repository_->access_session(vi_grpc_session.name());
       ViStatus error_code = request->error_code();
-      std::string error_message(256 - 1, '\0');
+      std::string error_message(1024 - 1, '\0');
       auto status = library_->ErrorMessage(vi, error_code, (ViChar*)error_message.data());
       if (!status_ok(status)) {
         return ConvertApiErrorStatusForViSession(context, status, vi);
@@ -1747,7 +1748,7 @@ namespace nirfsg_grpc {
       auto vi_grpc_session = request->vi();
       ViSession vi = session_repository_->access_session(vi_grpc_session.name());
       ViInt32 error_code {};
-      std::string error_message(256 - 1, '\0');
+      std::string error_message(1024 - 1, '\0');
       auto status = library_->ErrorQuery(vi, &error_code, (ViChar*)error_message.data());
       if (!status_ok(status)) {
         return ConvertApiErrorStatusForViSession(context, status, vi);
@@ -2176,7 +2177,7 @@ namespace nirfsg_grpc {
         if (!status_ok(status)) {
           return ConvertApiErrorStatusForViSession(context, status, vi);
         }
-        std::vector<NIComplexNumber> sparameters(number_of_sparameters, NIComplexNumber());
+        std::vector<NIComplexNumber_struct> sparameters(number_of_sparameters, NIComplexNumber_struct());
         auto sparameters_array_size = number_of_sparameters;
         status = library_->GetDeembeddingSparameters(vi, sparameters.data(), sparameters_array_size, &number_of_sparameters, &number_of_ports);
         if (status == kErrorReadBufferTooSmall || status == kWarningCAPIStringTruncatedToFitBuffer) {
@@ -3219,7 +3220,7 @@ namespace nirfsg_grpc {
       auto vi_grpc_session = request->vi();
       ViSession vi = session_repository_->access_session(vi_grpc_session.name());
       ViInt16 self_test_result {};
-      std::string self_test_message(256 - 1, '\0');
+      std::string self_test_message(2048 - 1, '\0');
       auto status = library_->SelfTest(vi, &self_test_result, (ViChar*)self_test_message.data());
       if (!status_ok(status)) {
         return ConvertApiErrorStatusForViSession(context, status, vi);

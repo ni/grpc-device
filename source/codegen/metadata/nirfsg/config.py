@@ -2,8 +2,11 @@
 # This file is generated from NI-RFSG API metadata version 27.0.0d9999
 config = {
     'additional_headers': {
+        'custom/ivi_errors.h': [
+            'service.cpp'
+        ]
     },
-    'api_version': '27.0.0',
+    'api_version': '27.0.0d9999',
     'c_function_prefix': 'niRFSG_',
     'c_header': 'niRFSG.h',
     'close_function': 'Close',

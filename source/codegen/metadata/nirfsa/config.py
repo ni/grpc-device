@@ -2,8 +2,15 @@
 # This file is generated from NI-RFSA API metadata version 27.0.0d9999
 config = {
     'additional_headers': {
+        'custom/ivi_errors.h': [
+            'service.cpp'
+        ],
+        'custom/nirfsa_aliases.h': [
+            'service.cpp',
+            'library_interface.h'
+        ]
     },
-    'api_version': '27.0.0',
+    'api_version': '27.0.0d9999',
     'c_function_prefix': 'niRFSA_',
     'c_header': 'niRFSA.h',
     'close_function': 'Close',
@@ -23,7 +30,7 @@ config = {
                 }
             ],
             'grpc_name': 'CoefficientInfo',
-            'name': 'niRFSA_coefficientInfo'
+            'name': 'niRFSA_coefficientInfo_struct'
         },
         {
             'fields': [
@@ -59,7 +66,7 @@ config = {
                 }
             ],
             'grpc_name': 'WaveformInfo',
-            'name': 'niRFSA_wfmInfo'
+            'name': 'niRFSA_wfmInfo_struct'
         },
         {
             'fields': [
@@ -80,7 +87,7 @@ config = {
                 }
             ],
             'grpc_name': 'SpectrumInfo',
-            'name': 'niRFSA_spectrumInfo'
+            'name': 'niRFSA_spectrumInfo_struct'
         }
     ],
     'driver_name': 'NI-RFSA',
