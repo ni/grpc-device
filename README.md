@@ -32,8 +32,8 @@ Indicates the most recent driver version used to test builds of the current sour
 | NI-RFmx WCDMA             | 2025 Q1       | Not Supported | Not Supported |
 | NI-RFmx WLAN              | 2026 Q4       | Not Supported | Not Supported |
 | NI-RFmx WLANGen           | 2026 Q2       | Not Supported | Not Supported |
-| NI-RFSA                   | 2026 Q4       | 2026 Q4       | 2026 Q4       |
-| NI-RFSG                   | 2026 Q4       | 2026 Q4       | 2026 Q4       |
+| NI-RFSA                   | 2027 Q1       | 2027 Q1       | 2027 Q1       |
+| NI-RFSG                   | 2027 Q1       | 2027 Q1       | 2027 Q1       |
 | NI-SCOPE                  | 2023 Q2       | 2023 Q2       | 2023 Q2       |
 | NI-SWITCH                 | 2023 Q1       | 2023 Q1       | 2023 Q1       |
 | NI-TClk                   | 2023 Q1       | 2023 Q1       | 2023 Q1       |
