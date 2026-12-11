@@ -57,12 +57,12 @@ class NiRFSGLibraryInterface {
   virtual ViStatus CreateDeembeddingSparameterTableArray(ViSession vi, ViConstString port, ViConstString tableName, ViReal64 frequencies[], ViInt32 frequenciesSize, NIComplexNumber_struct sparameterTable[], ViInt32 sparameterTableSize, ViInt32 numberOfPorts, ViInt32 sparameterOrientation) = 0;
   virtual ViStatus CreateDeembeddingSparameterTableS2PFile(ViSession vi, ViConstString port, ViConstString tableName, ViConstString s2pFilePath, ViInt32 sparameterOrientation) = 0;
   virtual ViStatus DeleteAllDeembeddingTables(ViSession vi) = 0;
-  virtual ViStatus DisableCalibrationPlane(ViSession vi, ViConstString channelName) = 0;
   virtual ViStatus DeleteConfigurationList(ViSession vi, ViConstString listName) = 0;
   virtual ViStatus DeleteDeembeddingTable(ViSession vi, ViConstString port, ViConstString tableName) = 0;
   virtual ViStatus DeleteScript(ViSession vi, ViConstString scriptName) = 0;
   virtual ViStatus Disable(ViSession vi) = 0;
   virtual ViStatus DisableAllModulation(ViSession vi) = 0;
+  virtual ViStatus DisableCalibrationPlane(ViSession vi, ViConstString channelName) = 0;
   virtual ViStatus DisableConfigurationListStepTrigger(ViSession vi) = 0;
   virtual ViStatus DisableScriptTrigger(ViSession vi, ViConstString triggerID) = 0;
   virtual ViStatus DisableStartTrigger(ViSession vi) = 0;
@@ -72,7 +72,6 @@ class NiRFSGLibraryInterface {
   virtual ViStatus ExportSignal(ViSession vi, ViInt32 signal, ViConstString signalIdentifier, ViConstString outputTerminal) = 0;
   virtual ViStatus GetAllNamedWaveformNames(ViSession vi, ViChar waveformNames[], ViInt32 bufferSize, ViInt32* actualBufferSize) = 0;
   virtual ViStatus GetAllScriptNames(ViSession vi, ViChar scriptNames[], ViInt32 bufferSize, ViInt32* actualBufferSize) = 0;
-  virtual ViStatus GetScript(ViSession vi, ViConstString scriptName, ViChar Script[], ViInt32 bufferSize, ViInt32* actualBufferSize) = 0;
   virtual ViStatus GetAttributeViBoolean(ViSession vi, ViConstString channelName, ViAttr attributeId, ViBoolean* value) = 0;
   virtual ViStatus GetAttributeViInt32(ViSession vi, ViConstString channelName, ViAttr attributeId, ViInt32* value) = 0;
   virtual ViStatus GetAttributeViInt64(ViSession vi, ViConstString channelName, ViAttr attributeId, ViInt64* value) = 0;
@@ -84,6 +83,7 @@ class NiRFSGLibraryInterface {
   virtual ViStatus GetError(ViSession vi, ViStatus* errorCode, ViInt32 errorDescriptionBufferSize, ViChar errorDescription[]) = 0;
   virtual ViStatus GetExternalCalibrationLastDateAndTime(ViSession vi, ViInt32* year, ViInt32* month, ViInt32* day, ViInt32* hour, ViInt32* minute, ViInt32* second) = 0;
   virtual ViStatus GetMaxSettablePower(ViSession vi, ViReal64* value) = 0;
+  virtual ViStatus GetScript(ViSession vi, ViConstString scriptName, ViChar Script[], ViInt32 bufferSize, ViInt32* actualBufferSize) = 0;
   virtual ViStatus GetSelfCalibrationDateAndTime(ViSession vi, ViInt32 module, ViInt32* year, ViInt32* month, ViInt32* day, ViInt32* hour, ViInt32* minute, ViInt32* second) = 0;
   virtual ViStatus GetSelfCalibrationTemperature(ViSession vi, ViInt32 module, ViReal64* temperature) = 0;
   virtual ViStatus GetTerminalName(ViSession vi, ViInt32 signal, ViConstString signalIdentifier, ViInt32 bufferSize, ViChar terminalName[]) = 0;

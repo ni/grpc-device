@@ -1457,30 +1457,6 @@ namespace nirfsg_grpc {
 
   //---------------------------------------------------------------------
   //---------------------------------------------------------------------
-  ::grpc::Status NiRFSGService::DisableCalibrationPlane(::grpc::ServerContext* context, const DisableCalibrationPlaneRequest* request, DisableCalibrationPlaneResponse* response)
-  {
-    if (context->IsCancelled()) {
-      return ::grpc::Status::CANCELLED;
-    }
-    try {
-      auto vi_grpc_session = request->vi();
-      ViSession vi = session_repository_->access_session(vi_grpc_session.name());
-      auto channel_name_mbcs = convert_from_grpc<std::string>(request->channel_name());
-      auto channel_name = channel_name_mbcs.c_str();
-      auto status = library_->DisableCalibrationPlane(vi, channel_name);
-      if (!status_ok(status)) {
-        return ConvertApiErrorStatusForViSession(context, status, vi);
-      }
-      response->set_status(status);
-      return ::grpc::Status::OK;
-    }
-    catch (nidevice_grpc::NonDriverException& ex) {
-      return ex.GetStatus();
-    }
-  }
-
-  //---------------------------------------------------------------------
-  //---------------------------------------------------------------------
   ::grpc::Status NiRFSGService::DeleteConfigurationList(::grpc::ServerContext* context, const DeleteConfigurationListRequest* request, DeleteConfigurationListResponse* response)
   {
     if (context->IsCancelled()) {
@@ -1586,6 +1562,30 @@ namespace nirfsg_grpc {
       auto vi_grpc_session = request->vi();
       ViSession vi = session_repository_->access_session(vi_grpc_session.name());
       auto status = library_->DisableAllModulation(vi);
+      if (!status_ok(status)) {
+        return ConvertApiErrorStatusForViSession(context, status, vi);
+      }
+      response->set_status(status);
+      return ::grpc::Status::OK;
+    }
+    catch (nidevice_grpc::NonDriverException& ex) {
+      return ex.GetStatus();
+    }
+  }
+
+  //---------------------------------------------------------------------
+  //---------------------------------------------------------------------
+  ::grpc::Status NiRFSGService::DisableCalibrationPlane(::grpc::ServerContext* context, const DisableCalibrationPlaneRequest* request, DisableCalibrationPlaneResponse* response)
+  {
+    if (context->IsCancelled()) {
+      return ::grpc::Status::CANCELLED;
+    }
+    try {
+      auto vi_grpc_session = request->vi();
+      ViSession vi = session_repository_->access_session(vi_grpc_session.name());
+      auto channel_name_mbcs = convert_from_grpc<std::string>(request->channel_name());
+      auto channel_name = channel_name_mbcs.c_str();
+      auto status = library_->DisableCalibrationPlane(vi, channel_name);
       if (!status_ok(status)) {
         return ConvertApiErrorStatusForViSession(context, status, vi);
       }
@@ -1925,51 +1925,6 @@ namespace nirfsg_grpc {
         convert_to_grpc(script_names, &script_names_utf8);
         response->set_script_names(script_names_utf8);
         nidevice_grpc::converters::trim_trailing_nulls(*(response->mutable_script_names()));
-        response->set_actual_buffer_size(actual_buffer_size);
-        return ::grpc::Status::OK;
-      }
-    }
-    catch (nidevice_grpc::NonDriverException& ex) {
-      return ex.GetStatus();
-    }
-  }
-
-  //---------------------------------------------------------------------
-  //---------------------------------------------------------------------
-  ::grpc::Status NiRFSGService::GetScript(::grpc::ServerContext* context, const GetScriptRequest* request, GetScriptResponse* response)
-  {
-    if (context->IsCancelled()) {
-      return ::grpc::Status::CANCELLED;
-    }
-    try {
-      auto vi_grpc_session = request->vi();
-      ViSession vi = session_repository_->access_session(vi_grpc_session.name());
-      auto script_name_mbcs = convert_from_grpc<std::string>(request->script_name());
-      auto script_name = script_name_mbcs.c_str();
-      ViInt32 actual_buffer_size {};
-      while (true) {
-        auto status = library_->GetScript(vi, script_name, nullptr, 0, &actual_buffer_size);
-        if (!status_ok(status)) {
-          return ConvertApiErrorStatusForViSession(context, status, vi);
-        }
-        std::string script;
-        if (actual_buffer_size > 0) {
-            script.resize(actual_buffer_size - 1);
-        }
-        auto buffer_size = actual_buffer_size;
-        status = library_->GetScript(vi, script_name, (ViChar*)script.data(), buffer_size, &actual_buffer_size);
-        if (status == kErrorReadBufferTooSmall || status == kWarningCAPIStringTruncatedToFitBuffer) {
-          // buffer is now too small, try again
-          continue;
-        }
-        if (!status_ok(status)) {
-          return ConvertApiErrorStatusForViSession(context, status, vi);
-        }
-        response->set_status(status);
-        std::string script_utf8;
-        convert_to_grpc(script, &script_utf8);
-        response->set_script(script_utf8);
-        nidevice_grpc::converters::trim_trailing_nulls(*(response->mutable_script()));
         response->set_actual_buffer_size(actual_buffer_size);
         return ::grpc::Status::OK;
       }
@@ -2348,6 +2303,51 @@ namespace nirfsg_grpc {
       response->set_status(status);
       response->set_value(value);
       return ::grpc::Status::OK;
+    }
+    catch (nidevice_grpc::NonDriverException& ex) {
+      return ex.GetStatus();
+    }
+  }
+
+  //---------------------------------------------------------------------
+  //---------------------------------------------------------------------
+  ::grpc::Status NiRFSGService::GetScript(::grpc::ServerContext* context, const GetScriptRequest* request, GetScriptResponse* response)
+  {
+    if (context->IsCancelled()) {
+      return ::grpc::Status::CANCELLED;
+    }
+    try {
+      auto vi_grpc_session = request->vi();
+      ViSession vi = session_repository_->access_session(vi_grpc_session.name());
+      auto script_name_mbcs = convert_from_grpc<std::string>(request->script_name());
+      auto script_name = script_name_mbcs.c_str();
+      ViInt32 actual_buffer_size {};
+      while (true) {
+        auto status = library_->GetScript(vi, script_name, nullptr, 0, &actual_buffer_size);
+        if (!status_ok(status)) {
+          return ConvertApiErrorStatusForViSession(context, status, vi);
+        }
+        std::string script;
+        if (actual_buffer_size > 0) {
+            script.resize(actual_buffer_size - 1);
+        }
+        auto buffer_size = actual_buffer_size;
+        status = library_->GetScript(vi, script_name, (ViChar*)script.data(), buffer_size, &actual_buffer_size);
+        if (status == kErrorReadBufferTooSmall || status == kWarningCAPIStringTruncatedToFitBuffer) {
+          // buffer is now too small, try again
+          continue;
+        }
+        if (!status_ok(status)) {
+          return ConvertApiErrorStatusForViSession(context, status, vi);
+        }
+        response->set_status(status);
+        std::string script_utf8;
+        convert_to_grpc(script, &script_utf8);
+        response->set_script(script_utf8);
+        nidevice_grpc::converters::trim_trailing_nulls(*(response->mutable_script()));
+        response->set_actual_buffer_size(actual_buffer_size);
+        return ::grpc::Status::OK;
+      }
     }
     catch (nidevice_grpc::NonDriverException& ex) {
       return ex.GetStatus();

@@ -11,8 +11,8 @@
 #include <iostream>
 #include <atomic>
 #include <vector>
-#include "custom/nirfsa_aliases.h"
 #include "custom/ivi_errors.h"
+#include "custom/nirfsa_aliases.h"
 #include <server/converters.h>
 
 namespace nirfsa_grpc {
@@ -3436,19 +3436,19 @@ namespace nirfsa_grpc {
 namespace nidevice_grpc {
 namespace converters {
 template <>
+void convert_to_grpc(const niRFSA_coefficientInfo_struct& input, nirfsa_grpc::CoefficientInfo* output) 
+{
+  output->set_offset(input.offset);
+  output->set_gain(input.gain);
+}
+
+template <>
 void convert_to_grpc(const niRFSA_wfmInfo_struct& input, nirfsa_grpc::WaveformInfo* output) 
 {
   output->set_absolute_initial_x(input.absoluteInitialX);
   output->set_relative_initial_x(input.relativeInitialX);
   output->set_x_increment(input.xIncrement);
   output->set_actual_samples(input.actualSamples);
-  output->set_offset(input.offset);
-  output->set_gain(input.gain);
-}
-
-template <>
-void convert_to_grpc(const niRFSA_coefficientInfo_struct& input, nirfsa_grpc::CoefficientInfo* output) 
-{
   output->set_offset(input.offset);
   output->set_gain(input.gain);
 }

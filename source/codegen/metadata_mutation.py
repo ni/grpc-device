@@ -109,6 +109,8 @@ _ALREADY_MUTATED = (
     "NI-SCOPE",
     "NI-SWITCH",
     "NI-TClk",
+    "NI-RFSA",
+    "NI-RFSG",
 )
 
 
@@ -310,11 +312,12 @@ def _add_attribute_values_enums(enums, attribute_enums_by_type, group_name):
     """Add new enums to enums metadata, for use as the value parameter of SetAttribute APIs."""
     for type_name in attribute_enums_by_type:
         unmapped_values = {}
-        # For mapped enums, we want legacy (no 'order') entries first (in encounter order),
-        # then append all ordered entries sorted by their 'order' field. We collect them
+        # For mapped enums, we want legacy (no 'mapped_enum_append_index') entries first (in
+        # encounter order), then append all indexed entries sorted by that index. We collect them
         # separately and merge after processing all contributing enums of this type.
         mapped_legacy_values = {}
-        mapped_ordered_values = []  # list of tuples (order, value_name, value_value, deprecated)
+        # list of tuples (mapped_enum_append_index, value_name, value_value, deprecated)
+        mapped_ordered_values = []
 
         for enum_name in sorted(attribute_enums_by_type[type_name]):
             enum = enums[enum_name]
@@ -329,18 +332,23 @@ def _add_attribute_values_enums(enums, attribute_enums_by_type, group_name):
                 # A value is deprecated if either its own enum or the value itself is deprecated.
                 deprecated = enum_deprecated or value.get("deprecated", False)
                 if is_mapped_enum:
-                    if "order" in value:
+                    if "mapped_enum_append_index" in value:
                         mapped_ordered_values.append(
-                            (value["order"], value_name, value["value"], deprecated)
+                            (
+                                value["mapped_enum_append_index"],
+                                value_name,
+                                value["value"],
+                                deprecated,
+                            )
                         )
                     else:
                         mapped_legacy_values[value_name] = (value["value"], deprecated)
                 else:
                     unmapped_values[value_name] = (value["value"], deprecated)
 
-        # Now append ordered mapped entries sorted by their 'order'.
+        # Now append ordered mapped entries sorted by their 'mapped_enum_append_index'.
         if mapped_ordered_values:
-            # stable sort to maintain original order in case of same order fields
+            # stable sort to maintain original order in case of same mapped_enum_append_index fields
             mapped_ordered_values.sort(key=lambda t: t[0])
             for _, value_name, value_val, deprecated in mapped_ordered_values:
                 mapped_legacy_values[value_name] = (value_val, deprecated)

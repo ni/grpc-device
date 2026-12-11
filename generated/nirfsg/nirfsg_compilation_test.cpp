@@ -217,11 +217,6 @@ ViStatus DeleteAllDeembeddingTables(ViSession vi)
   return niRFSG_DeleteAllDeembeddingTables(vi);
 }
 
-ViStatus DisableCalibrationPlane(ViSession vi, ViConstString channelName)
-{
-  return niRFSG_DisableCalibrationPlane(vi, channelName);
-}
-
 ViStatus DeleteConfigurationList(ViSession vi, ViConstString listName)
 {
   return niRFSG_DeleteConfigurationList(vi, listName);
@@ -245,6 +240,11 @@ ViStatus Disable(ViSession vi)
 ViStatus DisableAllModulation(ViSession vi)
 {
   return niRFSG_DisableAllModulation(vi);
+}
+
+ViStatus DisableCalibrationPlane(ViSession vi, ViConstString channelName)
+{
+  return niRFSG_DisableCalibrationPlane(vi, channelName);
 }
 
 ViStatus DisableConfigurationListStepTrigger(ViSession vi)
@@ -290,11 +290,6 @@ ViStatus GetAllNamedWaveformNames(ViSession vi, ViChar waveformNames[], ViInt32 
 ViStatus GetAllScriptNames(ViSession vi, ViChar scriptNames[], ViInt32 bufferSize, ViInt32* actualBufferSize)
 {
   return niRFSG_GetAllScriptNames(vi, scriptNames, bufferSize, actualBufferSize);
-}
-
-ViStatus GetScript(ViSession vi, ViConstString scriptName, ViChar Script[], ViInt32 bufferSize, ViInt32* actualBufferSize)
-{
-  return niRFSG_GetScript(vi, scriptName, Script, bufferSize, actualBufferSize);
 }
 
 ViStatus GetAttributeViBoolean(ViSession vi, ViConstString channelName, ViAttr attributeId, ViBoolean* value)
@@ -350,6 +345,11 @@ ViStatus GetExternalCalibrationLastDateAndTime(ViSession vi, ViInt32* year, ViIn
 ViStatus GetMaxSettablePower(ViSession vi, ViReal64* value)
 {
   return niRFSG_GetMaxSettablePower(vi, value);
+}
+
+ViStatus GetScript(ViSession vi, ViConstString scriptName, ViChar Script[], ViInt32 bufferSize, ViInt32* actualBufferSize)
+{
+  return niRFSG_GetScript(vi, scriptName, Script, bufferSize, actualBufferSize);
 }
 
 ViStatus GetSelfCalibrationDateAndTime(ViSession vi, ViInt32 module, ViInt32* year, ViInt32* month, ViInt32* day, ViInt32* hour, ViInt32* minute, ViInt32* second)
