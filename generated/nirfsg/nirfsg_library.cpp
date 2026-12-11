@@ -1053,7 +1053,7 @@ ViStatus NiRFSGLibrary::WriteArbWaveform(ViSession vi, ViConstString waveformNam
   return function_pointers_.WriteArbWaveform(vi, waveformName, numberOfSamples, iData, qData, moreDataPending);
 }
 
-ViStatus NiRFSGLibrary::WriteArbWaveformComplexF32(ViSession vi, ViConstString waveformName, ViInt32 numberOfSamples, NIComplexNumberF32 wfmData[], ViBoolean moreDataPending)
+ViStatus NiRFSGLibrary::WriteArbWaveformComplexF32(ViSession vi, ViConstString waveformName, ViInt32 numberOfSamples, NIComplexNumberF32_struct wfmData[], ViBoolean moreDataPending)
 {
   if (!function_pointers_.WriteArbWaveformComplexF32) {
     throw nidevice_grpc::LibraryLoadException("Could not find niRFSG_WriteArbWaveformComplexF32.");
@@ -1061,7 +1061,7 @@ ViStatus NiRFSGLibrary::WriteArbWaveformComplexF32(ViSession vi, ViConstString w
   return function_pointers_.WriteArbWaveformComplexF32(vi, waveformName, numberOfSamples, wfmData, moreDataPending);
 }
 
-ViStatus NiRFSGLibrary::WriteArbWaveformComplexF64(ViSession vi, ViConstString waveformName, ViInt32 numberOfSamples, NIComplexNumber wfmData[], ViBoolean moreDataPending)
+ViStatus NiRFSGLibrary::WriteArbWaveformComplexF64(ViSession vi, ViConstString waveformName, ViInt32 numberOfSamples, NIComplexNumber_struct wfmData[], ViBoolean moreDataPending)
 {
   if (!function_pointers_.WriteArbWaveformComplexF64) {
     throw nidevice_grpc::LibraryLoadException("Could not find niRFSG_WriteArbWaveformComplexF64.");
@@ -1069,7 +1069,7 @@ ViStatus NiRFSGLibrary::WriteArbWaveformComplexF64(ViSession vi, ViConstString w
   return function_pointers_.WriteArbWaveformComplexF64(vi, waveformName, numberOfSamples, wfmData, moreDataPending);
 }
 
-ViStatus NiRFSGLibrary::WriteArbWaveformComplexI16(ViSession vi, ViConstString waveformName, ViInt32 numberOfSamples, NIComplexI16 wfmData[])
+ViStatus NiRFSGLibrary::WriteArbWaveformComplexI16(ViSession vi, ViConstString waveformName, ViInt32 numberOfSamples, NIComplexI16_struct wfmData[])
 {
   if (!function_pointers_.WriteArbWaveformComplexI16) {
     throw nidevice_grpc::LibraryLoadException("Could not find niRFSG_WriteArbWaveformComplexI16.");

@@ -3731,7 +3731,7 @@ namespace nirfsg_grpc {
       auto waveform_name = waveform_name_mbcs.c_str();
       auto number_of_samples_raw = request->wfm_data().size();
       ViInt32 number_of_samples = nidevice_grpc::converters::convert_size<ViInt32>(number_of_samples_raw, "number_of_samples");
-      auto wfm_data = convert_from_grpc<NIComplexNumberF32>(request->wfm_data());
+      auto wfm_data = convert_from_grpc<NIComplexNumberF32_struct>(request->wfm_data());
       ViBoolean more_data_pending = request->more_data_pending();
       auto status = library_->WriteArbWaveformComplexF32(vi, waveform_name, number_of_samples, wfm_data.data(), more_data_pending);
       if (!status_ok(status)) {
@@ -3759,7 +3759,7 @@ namespace nirfsg_grpc {
       auto waveform_name = waveform_name_mbcs.c_str();
       auto number_of_samples_raw = request->wfm_data().size();
       ViInt32 number_of_samples = nidevice_grpc::converters::convert_size<ViInt32>(number_of_samples_raw, "number_of_samples");
-      auto wfm_data = convert_from_grpc<NIComplexNumber>(request->wfm_data());
+      auto wfm_data = convert_from_grpc<NIComplexNumber_struct>(request->wfm_data());
       ViBoolean more_data_pending = request->more_data_pending();
       auto status = library_->WriteArbWaveformComplexF64(vi, waveform_name, number_of_samples, wfm_data.data(), more_data_pending);
       if (!status_ok(status)) {
@@ -3787,7 +3787,7 @@ namespace nirfsg_grpc {
       auto waveform_name = waveform_name_mbcs.c_str();
       auto number_of_samples_raw = request->wfm_data().size();
       ViInt32 number_of_samples = nidevice_grpc::converters::convert_size<ViInt32>(number_of_samples_raw, "number_of_samples");
-      auto wfm_data = convert_from_grpc<NIComplexI16>(request->wfm_data());
+      auto wfm_data = convert_from_grpc<NIComplexI16_struct>(request->wfm_data());
       auto status = library_->WriteArbWaveformComplexI16(vi, waveform_name, number_of_samples, wfm_data.data());
       if (!status_ok(status)) {
         return ConvertApiErrorStatusForViSession(context, status, vi);
@@ -3871,9 +3871,4 @@ namespace nirfsg_grpc {
   {
   }
 } // namespace nirfsg_grpc
-
-namespace nidevice_grpc {
-namespace converters {
-} // converters
-} // nidevice_grpc
 

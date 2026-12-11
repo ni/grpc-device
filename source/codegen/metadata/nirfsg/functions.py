@@ -1077,7 +1077,7 @@ functions = {
                     'mechanism': 'len',
                     'value': 'sparameterTableSize'
                 },
-                'type': 'struct NIComplexNumber_struct[]'
+                'type': 'NIComplexNumber_struct[]'
             },
             {
                 'cppName': 'sparameterTableSize',
@@ -1811,7 +1811,7 @@ functions = {
                     'value': 'sparametersArraySize',
                     'value_twist': 'numberOfSparameters'
                 },
-                'type': 'struct NIComplexNumber_struct[]'
+                'type': 'NIComplexNumber_struct[]'
             },
             {
                 'cppName': 'sparametersArraySize',
