@@ -214,7 +214,13 @@ read or write, before copying bytes or parsing protobuf. This prevents the regre
 tests themselves from overflowing memory, blocking on sockets, or allocating
 buffers sized by hostile prefixes. The invalid-length cases are intentionally
 expected to fail until the production helper rejects these lengths. These are
-helper-level tests, not end-to-end socket or shared-memory tests.
+helper-level tests, not end-to-end socket tests.
+
+`SidebandSharedMemoryTests` use a real 4 KiB shared-memory mapping. The mapping starts with an
+8-byte length prefix that another process can write, so the usable payload size
+(`SidebandData_BufferSize`) is the mapping size minus 8. These tests check that a prefix that
+reaches past the mapping is rejected, a payload of exactly the usable size is parsed, and an
+oversized write is refused. Run them with `--gtest_filter="*SidebandSharedMemory*"`.
 
 `DataMonikerSidebandLengthTests` in `IntegrationTestsRunner` covers the same read path end to
 end over the real SOCKETS transport (`BeginSidebandStream` + `RunSidebandSocketsAccept` + a raw

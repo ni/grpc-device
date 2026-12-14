@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cstdint>
+#include <cstring>
 #include <limits>
 #include <stdexcept>
 #include <string>
@@ -460,6 +461,99 @@ INSTANTIATE_TEST_SUITE_P(
         InvalidLengthCase{SERIALIZE_BUFFER_SIZE + 1, "CapacityPlusOne"},
         InvalidLengthCase{std::numeric_limits<int64_t>::max(), "Int64Max"}),
     [](const ::testing::TestParamInfo<InvalidLengthCase>& info) { return info.param.name; });
+
+// Shared memory stores an 8-byte length prefix at the start of the mapping, and another process can
+// write that prefix, so the usable payload is the mapping size minus the prefix.
+constexpr int64_t SHARED_MEMORY_MAPPING_SIZE = 4096;
+constexpr int64_t SHARED_MEMORY_PAYLOAD_CAPACITY = SHARED_MEMORY_MAPPING_SIZE - static_cast<int64_t>(sizeof(int64_t));
+
+class SharedMemorySidebandProbe {
+ public:
+  explicit SharedMemorySidebandProbe(const std::string& id) : sideband_(id, SHARED_MEMORY_MAPPING_SIZE)
+  {
+    mapping_ = sideband_.GetBuffer();
+  }
+
+  bool mapped() const { return mapping_ != nullptr; }
+
+  void WritePrefixedPayload(int64_t length, const std::string& payload)
+  {
+    std::memcpy(mapping_, &length, sizeof(length));
+    std::memcpy(mapping_ + sizeof(length), payload.data(), payload.size());
+  }
+
+  int64_t token() { return reinterpret_cast<int64_t>(static_cast<SidebandData*>(&sideband_)); }
+
+ private:
+  SharedMemorySidebandData sideband_;
+  uint8_t* mapping_ = nullptr;
+};
+
+std::string SharedMemoryTestId()
+{
+  const auto* info = ::testing::UnitTest::GetInstance()->current_test_info();
+  auto id = std::string("grpc_device_unit_") + info->test_suite_name() + "_" + info->name();
+  std::replace(id.begin(), id.end(), '/', '_');
+  return id;
+}
+
+TEST(SidebandSharedMemoryTests, BufferSize_ExcludesLengthPrefix)
+{
+  SharedMemorySidebandProbe sideband(SharedMemoryTestId());
+
+  EXPECT_EQ(SHARED_MEMORY_PAYLOAD_CAPACITY, SidebandData_BufferSize(sideband.token()));
+}
+
+TEST(SidebandSharedMemoryTests, ReadSidebandMessage_LengthEqualToPayloadCapacity_Parses)
+{
+  SharedMemorySidebandProbe sideband(SharedMemoryTestId());
+  ASSERT_TRUE(sideband.mapped());
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse expected;
+  // A one-byte tag and two-byte length precede the string.
+  expected.set_sideband_identifier(std::string(static_cast<size_t>(SHARED_MEMORY_PAYLOAD_CAPACITY - 3), 'a'));
+  const auto payload = expected.SerializeAsString();
+  ASSERT_EQ(SHARED_MEMORY_PAYLOAD_CAPACITY, static_cast<int64_t>(payload.size()));
+  sideband.WritePrefixedPayload(SHARED_MEMORY_PAYLOAD_CAPACITY, payload);
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse actual;
+
+  EXPECT_TRUE(ReadSidebandMessage(sideband.token(), &actual));
+  EXPECT_EQ(payload, actual.SerializeAsString());
+}
+
+class SidebandSharedMemoryInvalidLengthTests : public SidebandGrpcInvalidLengthTests {};
+
+TEST_P(SidebandSharedMemoryInvalidLengthTests, ReadSidebandMessage_PrefixPastMapping_ReturnsFalseWithoutParsing)
+{
+  SharedMemorySidebandProbe sideband(SharedMemoryTestId());
+  ASSERT_TRUE(sideband.mapped());
+  sideband.WritePrefixedPayload(GetParam().length, {});
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+  message.set_sideband_identifier("unchanged");
+  const auto original_message = message.SerializeAsString();
+
+  EXPECT_FALSE(ReadSidebandMessage(sideband.token(), &message));
+  EXPECT_EQ(original_message, message.SerializeAsString());
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    MappingBoundaries,
+    SidebandSharedMemoryInvalidLengthTests,
+    ::testing::Values(
+        InvalidLengthCase{-1, "NegativeOne"},
+        InvalidLengthCase{SHARED_MEMORY_PAYLOAD_CAPACITY + 1, "PayloadCapacityPlusOne"},
+        InvalidLengthCase{SHARED_MEMORY_MAPPING_SIZE, "MappingSize"},
+        InvalidLengthCase{std::numeric_limits<int64_t>::max(), "Int64Max"}),
+    [](const ::testing::TestParamInfo<InvalidLengthCase>& info) { return info.param.name; });
+
+TEST(SidebandSharedMemoryTests, WriteSidebandMessage_LargerThanPayloadCapacity_ReturnsZero)
+{
+  SharedMemorySidebandProbe sideband(SharedMemoryTestId());
+  ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
+  message.set_sideband_identifier(std::string(static_cast<size_t>(SHARED_MEMORY_PAYLOAD_CAPACITY - 2), 'a'));
+  ASSERT_EQ(SHARED_MEMORY_PAYLOAD_CAPACITY + 1, static_cast<int64_t>(message.ByteSizeLong()));
+
+  EXPECT_EQ(0, WriteSidebandMessage(sideband.token(), message));
+}
 
 }  // namespace
 }  // namespace unit
