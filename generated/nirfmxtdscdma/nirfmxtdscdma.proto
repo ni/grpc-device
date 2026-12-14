@@ -1,6 +1,6 @@
 
 //---------------------------------------------------------------------
-// This file is generated from NI-rfmxtdscdma API metadata version 25.3.0
+// This file is generated from NI-rfmxtdscdma API metadata version 27.0.0
 //---------------------------------------------------------------------
 // Proto file for the NI-rfmxtdscdma Metadata
 //---------------------------------------------------------------------
@@ -626,9 +626,9 @@ enum ModAccDetectedModulationType {
   MODACC_DETECTED_MODULATION_TYPE_16QAM = 2;
 }
 
-enum ModAccMeasurementSlotType {
-  MODACC_MEASUREMENT_SLOT_TYPE_TRAFFIC = 0;
-  MODACC_MEASUREMENT_SLOT_TYPE_PILOT = 1;
+enum ModAccSlotType {
+  MODACC_SLOT_TYPE_TRAFFIC = 0;
+  MODACC_SLOT_TYPE_PILOT = 1;
 }
 
 enum ModAccSynchronizationMode {
@@ -2158,7 +2158,7 @@ message ModAccCfgSlotTypeRequest {
   nidevice_grpc.Session instrument = 1;
   string selector_string = 2;
   oneof slot_type_enum {
-    ModAccMeasurementSlotType slot_type = 3;
+    ModAccSlotType slot_type = 3;
     int32 slot_type_raw = 4;
   }
 }
