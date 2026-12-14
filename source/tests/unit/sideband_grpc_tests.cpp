@@ -468,7 +468,9 @@ class SharedMemorySidebandProbe {
  public:
   explicit SharedMemorySidebandProbe(const std::string& id) : sideband_(id, SHARED_MEMORY_MAPPING_SIZE)
   {
-    mapping_ = sideband_.GetBuffer();
+    // GetBuffer() is defined inline in sideband_shared_memory.cc, so GCC does not export it.
+    // BeginDirectWrite() returns the same mapping pointer through an exported virtual.
+    mapping_ = sideband_.BeginDirectWrite();
   }
 
   bool mapped() const { return mapping_ != nullptr; }
