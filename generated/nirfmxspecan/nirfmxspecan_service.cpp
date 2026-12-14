@@ -11425,6 +11425,35 @@ namespace nirfmxspecan_grpc {
 
   //---------------------------------------------------------------------
   //---------------------------------------------------------------------
+  ::grpc::Status NiRFmxSpecAnService::LockMeasurementResults(::grpc::ServerContext* context, const LockMeasurementResultsRequest* request, LockMeasurementResultsResponse* response)
+  {
+    if (context->IsCancelled()) {
+      return ::grpc::Status::CANCELLED;
+    }
+    try {
+      auto instrument_grpc_session = request->instrument();
+      niRFmxInstrHandle instrument = session_repository_->access_session(instrument_grpc_session.name());
+      auto selector_string_mbcs = convert_from_grpc<std::string>(request->selector_string());
+      char* selector_string = (char*)selector_string_mbcs.c_str();
+      float64 timeout = request->timeout();
+      int32 total_averaging_count {};
+      int32 completed_averaging_count {};
+      auto status = library_->LockMeasurementResults(instrument, selector_string, timeout, &total_averaging_count, &completed_averaging_count);
+      if (!status_ok(status)) {
+        return ConvertApiErrorStatusForNiRFmxInstrHandle(context, status, instrument);
+      }
+      response->set_status(status);
+      response->set_total_averaging_count(total_averaging_count);
+      response->set_completed_averaging_count(completed_averaging_count);
+      return ::grpc::Status::OK;
+    }
+    catch (nidevice_grpc::NonDriverException& ex) {
+      return ex.GetStatus();
+    }
+  }
+
+  //---------------------------------------------------------------------
+  //---------------------------------------------------------------------
   ::grpc::Status NiRFmxSpecAnService::MarkerCfgBandSpan(::grpc::ServerContext* context, const MarkerCfgBandSpanRequest* request, MarkerCfgBandSpanResponse* response)
   {
     if (context->IsCancelled()) {
@@ -19586,6 +19615,30 @@ namespace nirfmxspecan_grpc {
       response->set_peak_to_average_ratio(peak_to_average_ratio);
       response->set_maximum_power(maximum_power);
       response->set_minimum_power(minimum_power);
+      return ::grpc::Status::OK;
+    }
+    catch (nidevice_grpc::NonDriverException& ex) {
+      return ex.GetStatus();
+    }
+  }
+
+  //---------------------------------------------------------------------
+  //---------------------------------------------------------------------
+  ::grpc::Status NiRFmxSpecAnService::UnlockMeasurementResults(::grpc::ServerContext* context, const UnlockMeasurementResultsRequest* request, UnlockMeasurementResultsResponse* response)
+  {
+    if (context->IsCancelled()) {
+      return ::grpc::Status::CANCELLED;
+    }
+    try {
+      auto instrument_grpc_session = request->instrument();
+      niRFmxInstrHandle instrument = session_repository_->access_session(instrument_grpc_session.name());
+      auto selector_string_mbcs = convert_from_grpc<std::string>(request->selector_string());
+      char* selector_string = (char*)selector_string_mbcs.c_str();
+      auto status = library_->UnlockMeasurementResults(instrument, selector_string);
+      if (!status_ok(status)) {
+        return ConvertApiErrorStatusForNiRFmxInstrHandle(context, status, instrument);
+      }
+      response->set_status(status);
       return ::grpc::Status::OK;
     }
     catch (nidevice_grpc::NonDriverException& ex) {

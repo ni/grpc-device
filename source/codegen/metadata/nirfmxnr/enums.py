@@ -2008,6 +2008,18 @@ enums = {
             }
         ]
     },
+    'PuschMutingEnabled': {
+        'values': [
+            {
+                'name': 'FALSE',
+                'value': 0
+            },
+            {
+                'name': 'TRUE',
+                'value': 1
+            }
+        ]
+    },
     'PuschPtrsEnabled': {
         'values': [
             {

@@ -2,7 +2,7 @@
 /****************************************************************************************************
 *          National Instruments RFmx CDMA2k
 *----------------------------------------------------------------------------------------------------
-*   Copyright(c) National Instruments 2023.  All Rights Reserved.
+*   Copyright(c) National Instruments 2027.  All Rights Reserved.
 *----------------------------------------------------------------------------------------------------
 *
 * Title:    niRFmxCDMA2k.h
@@ -19,6 +19,31 @@
 
 #include "niRFmxInstr.h"
 
+#define RFMXCDMA2K_ATTR_SELECTED_PORTS                                          0x00600ffd
+#define RFMXCDMA2K_ATTR_CENTER_FREQUENCY                                        0x00600001
+#define RFMXCDMA2K_ATTR_REFERENCE_LEVEL                                         0x00600002
+#define RFMXCDMA2K_ATTR_EXTERNAL_ATTENUATION                                    0x00600003
+#define RFMXCDMA2K_ATTR_REFERENCE_LEVEL_HEADROOM                                0x00600ffc
+#define RFMXCDMA2K_ATTR_TRIGGER_TYPE                                            0x00600004
+#define RFMXCDMA2K_ATTR_DIGITAL_EDGE_TRIGGER_SOURCE                             0x00600005
+#define RFMXCDMA2K_ATTR_DIGITAL_EDGE_TRIGGER_EDGE                               0x00600006
+#define RFMXCDMA2K_ATTR_IQ_POWER_EDGE_TRIGGER_SOURCE                            0x00600007
+#define RFMXCDMA2K_ATTR_IQ_POWER_EDGE_TRIGGER_LEVEL                             0x00600008
+#define RFMXCDMA2K_ATTR_IQ_POWER_EDGE_TRIGGER_LEVEL_TYPE                        0x00600fff
+#define RFMXCDMA2K_ATTR_IQ_POWER_EDGE_TRIGGER_SLOPE                             0x00600009
+#define RFMXCDMA2K_ATTR_TRIGGER_DELAY                                           0x0060000a
+#define RFMXCDMA2K_ATTR_TRIGGER_MINIMUM_QUIET_TIME_MODE                         0x0060000b
+#define RFMXCDMA2K_ATTR_TRIGGER_MINIMUM_QUIET_TIME_DURATION                     0x0060000c
+#define RFMXCDMA2K_ATTR_LINK_DIRECTION                                          0x0060000d
+#define RFMXCDMA2K_ATTR_BAND_CLASS                                              0x00600010
+#define RFMXCDMA2K_ATTR_RADIO_CONFIGURATION                                     0x00600011
+#define RFMXCDMA2K_ATTR_CHANNEL_CONFIGURATION_MODE                              0x00600012
+#define RFMXCDMA2K_ATTR_NUMBER_OF_CHANNELS                                      0x00600016
+#define RFMXCDMA2K_ATTR_WALSH_CODE_LENGTH                                       0x00600017
+#define RFMXCDMA2K_ATTR_WALSH_CODE_NUMBER                                       0x00600018
+#define RFMXCDMA2K_ATTR_BRANCH                                                  0x00600019
+#define RFMXCDMA2K_ATTR_UPLINK_SPREADING_LONG_CODE_MASK                         0x0060001e
+#define RFMXCDMA2K_ATTR_DOWNLINK_SPREADING_PN_OFFSET                            0x00600020
 #define RFMXCDMA2K_ATTR_MODACC_MEASUREMENT_ENABLED                              0x00611000
 #define RFMXCDMA2K_ATTR_MODACC_SYNCHRONIZATION_MODE                             0x00611005
 #define RFMXCDMA2K_ATTR_MODACC_MEASUREMENT_OFFSET                               0x00611006
@@ -72,6 +97,7 @@
 #define RFMXCDMA2K_ATTR_ACP_IF_OUTPUT_POWER_OFFSET_AUTO                         0x00601034
 #define RFMXCDMA2K_ATTR_ACP_NEAR_IF_OUTPUT_POWER_OFFSET                         0x00601035
 #define RFMXCDMA2K_ATTR_ACP_FAR_IF_OUTPUT_POWER_OFFSET                          0x00601036
+#define RFMXCDMA2K_ATTR_ACP_SEQUENTIAL_FFT_SIZE                                 0x00601038
 #define RFMXCDMA2K_ATTR_ACP_ALL_TRACES_ENABLED                                  0x00601021
 #define RFMXCDMA2K_ATTR_ACP_NUMBER_OF_ANALYSIS_THREADS                          0x00601014
 #define RFMXCDMA2K_ATTR_ACP_RESULTS_CARRIER_ABSOLUTE_POWER                      0x00601026
@@ -79,7 +105,6 @@
 #define RFMXCDMA2K_ATTR_ACP_RESULTS_LOWER_OFFSET_RELATIVE_POWER                 0x0060102d
 #define RFMXCDMA2K_ATTR_ACP_RESULTS_UPPER_OFFSET_ABSOLUTE_POWER                 0x00601032
 #define RFMXCDMA2K_ATTR_ACP_RESULTS_UPPER_OFFSET_RELATIVE_POWER                 0x00601033
-#define RFMXCDMA2K_ATTR_ACP_SEQUENTIAL_FFT_SIZE                                 0x00601038
 #define RFMXCDMA2K_ATTR_CHP_MEASUREMENT_ENABLED                                 0x00603000
 #define RFMXCDMA2K_ATTR_CHP_INTEGRATION_BANDWIDTH                               0x00603002
 #define RFMXCDMA2K_ATTR_CHP_RBW_FILTER_AUTO_BANDWIDTH                           0x0060300c
@@ -175,32 +200,6 @@
 #define RFMXCDMA2K_ATTR_QEVM_RESULTS_MAXIMUM_IQ_QUADRATURE_ERROR                0x0061201c
 #define RFMXCDMA2K_ATTR_QEVM_RESULTS_MEAN_CHIP_RATE_ERROR                       0x0061201d
 #define RFMXCDMA2K_ATTR_QEVM_RESULTS_MAXIMUM_CHIP_RATE_ERROR                    0x0061201e
-#define RFMXCDMA2K_ATTR_LIMITED_CONFIGURATION_CHANGE                            0x0060d003
-#define RFMXCDMA2K_ATTR_RESULT_FETCH_TIMEOUT                                    0x0060c000
-#define RFMXCDMA2K_ATTR_CENTER_FREQUENCY                                        0x00600001
-#define RFMXCDMA2K_ATTR_REFERENCE_LEVEL                                         0x00600002
-#define RFMXCDMA2K_ATTR_EXTERNAL_ATTENUATION                                    0x00600003
-#define RFMXCDMA2K_ATTR_TRIGGER_TYPE                                            0x00600004
-#define RFMXCDMA2K_ATTR_DIGITAL_EDGE_TRIGGER_SOURCE                             0x00600005
-#define RFMXCDMA2K_ATTR_DIGITAL_EDGE_TRIGGER_EDGE                               0x00600006
-#define RFMXCDMA2K_ATTR_IQ_POWER_EDGE_TRIGGER_SOURCE                            0x00600007
-#define RFMXCDMA2K_ATTR_IQ_POWER_EDGE_TRIGGER_LEVEL                             0x00600008
-#define RFMXCDMA2K_ATTR_IQ_POWER_EDGE_TRIGGER_LEVEL_TYPE                        0x00600fff
-#define RFMXCDMA2K_ATTR_IQ_POWER_EDGE_TRIGGER_SLOPE                             0x00600009
-#define RFMXCDMA2K_ATTR_TRIGGER_DELAY                                           0x0060000a
-#define RFMXCDMA2K_ATTR_TRIGGER_MINIMUM_QUIET_TIME_MODE                         0x0060000b
-#define RFMXCDMA2K_ATTR_TRIGGER_MINIMUM_QUIET_TIME_DURATION                     0x0060000c
-#define RFMXCDMA2K_ATTR_LINK_DIRECTION                                          0x0060000d
-#define RFMXCDMA2K_ATTR_BAND_CLASS                                              0x00600010
-#define RFMXCDMA2K_ATTR_RADIO_CONFIGURATION                                     0x00600011
-#define RFMXCDMA2K_ATTR_CHANNEL_CONFIGURATION_MODE                              0x00600012
-#define RFMXCDMA2K_ATTR_NUMBER_OF_CHANNELS                                      0x00600016
-#define RFMXCDMA2K_ATTR_WALSH_CODE_LENGTH                                       0x00600017
-#define RFMXCDMA2K_ATTR_WALSH_CODE_NUMBER                                       0x00600018
-#define RFMXCDMA2K_ATTR_BRANCH                                                  0x00600019
-#define RFMXCDMA2K_ATTR_UPLINK_SPREADING_LONG_CODE_MASK                         0x0060001e
-#define RFMXCDMA2K_ATTR_DOWNLINK_SPREADING_PN_OFFSET                            0x00600020
-#define RFMXCDMA2K_ATTR_AUTO_LEVEL_INITIAL_REFERENCE_LEVEL                      0x0060d000
 #define RFMXCDMA2K_ATTR_CDA_MEASUREMENT_ENABLED                                 0x00613000
 #define RFMXCDMA2K_ATTR_CDA_SYNCHRONIZATION_MODE                                0x00613002
 #define RFMXCDMA2K_ATTR_CDA_MEASUREMENT_OFFSET                                  0x00613003
@@ -252,8 +251,9 @@
 #define RFMXCDMA2K_ATTR_SLOTPHASE_TRANSIENT_DURATION                            0x00615007
 #define RFMXCDMA2K_ATTR_SLOTPHASE_ALL_TRACES_ENABLED                            0x00615008
 #define RFMXCDMA2K_ATTR_SLOTPHASE_RESULTS_MAXIMUM_PHASE_DISCONTINUITY           0x0061500b
-#define RFMXCDMA2K_ATTR_SELECTED_PORTS                                          0x00600ffd
-#define RFMXCDMA2K_ATTR_REFERENCE_LEVEL_HEADROOM                                0x00600ffc
+#define RFMXCDMA2K_ATTR_AUTO_LEVEL_INITIAL_REFERENCE_LEVEL                      0x0060d000
+#define RFMXCDMA2K_ATTR_LIMITED_CONFIGURATION_CHANGE                            0x0060d003
+#define RFMXCDMA2K_ATTR_RESULT_FETCH_TIMEOUT                                    0x0060c000
 
 // Values for RFMXCDMA2K_ATTR_TRIGGER_TYPE
 #define RFMXCDMA2K_VAL_TRIGGER_TYPE_NONE                                                              0
@@ -512,50 +512,14 @@
 #define RFMXCDMA2K_VAL_QEVM_RECEIVE_FILTER_ENABLED_FALSE                                              0
 #define RFMXCDMA2K_VAL_QEVM_RECEIVE_FILTER_ENABLED_TRUE                                               1
 
-// Values for RFMXCDMA2K_ATTR_LIMITED_CONFIGURATION_CHANGE
-#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_DISABLED                                          0
-#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_NO_CHANGE                                         1
-#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_FREQUENCY                                         2
-#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_REFERENCE_LEVEL                                   3
-#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_FREQUENCY_AND_REFERENCE_LEVEL                     4
-#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_SELECTED_PORTS_FREQUENCY_AND_REFERENCE_LEVEL      5
-
-// Values for Boolean
-#define RFMXCDMA2K_VAL_FALSE                                                                          0
-#define RFMXCDMA2K_VAL_TRUE                                                                           1
-
-// Values for MeasurementTypes
-#define RFMXCDMA2K_VAL_MODACC                                                                         1 << 0
-#define RFMXCDMA2K_VAL_ACP                                                                            1 << 1
-#define RFMXCDMA2K_VAL_CHP                                                                            1 << 2
-#define RFMXCDMA2K_VAL_OBW                                                                            1 << 3
-#define RFMXCDMA2K_VAL_SEM                                                                            1 << 4
-#define RFMXCDMA2K_VAL_QEVM                                                                           1 << 5
-#define RFMXCDMA2K_VAL_CDA                                                                            1 << 6
-#define RFMXCDMA2K_VAL_SLOTPHASE                                                                      1 << 7
-#define RFMXCDMA2K_VAL_SLOTPOWER                                                                      1 << 8
-
-// Values for FrequencyReferenceSource
-#define RFMXCDMA2K_VAL_ONBOARD_CLOCK_STR                                                              "OnboardClock"
-#define RFMXCDMA2K_VAL_REF_IN_STR                                                                     "RefIn"
-#define RFMXCDMA2K_VAL_PXI_CLK_STR                                                                    "PXI_Clk"
-#define RFMXCDMA2K_VAL_CLK_IN_STR                                                                     "ClkIn"
-
-// Values for RFMXCDMA2K_ATTR_LINK_DIRECTION
-#define RFMXCDMA2K_VAL_LINK_DIRECTION_UPLINK                                                          1
-
-// Values for MechanicalAttenuationAuto
-#define RFMXCDMA2K_VAL_MECHANICAL_ATTENUATION_AUTO_FALSE                                              0
-#define RFMXCDMA2K_VAL_MECHANICAL_ATTENUATION_AUTO_TRUE                                               1
-
-// Values for RFAttenuationAuto
-#define RFMXCDMA2K_VAL_RF_ATTENUATION_AUTO_FALSE                                                      0
-#define RFMXCDMA2K_VAL_RF_ATTENUATION_AUTO_TRUE                                                       1
-
 // Values for RFMXCDMA2K_ATTR_CDA_SYNCHRONIZATION_MODE
 #define RFMXCDMA2K_VAL_CDA_SYNCHRONIZATION_MODE_FRAME                                                 0
 #define RFMXCDMA2K_VAL_CDA_SYNCHRONIZATION_MODE_SLOT                                                  1
 #define RFMXCDMA2K_VAL_CDA_SYNCHRONIZATION_MODE_ARBITRARY                                             2
+
+// Values for RFMXCDMA2K_ATTR_CDA_MEASUREMENT_CHANNEL_BRANCH
+#define RFMXCDMA2K_VAL_CDA_MEASUREMENT_CHANNEL_BRANCH_I                                               0
+#define RFMXCDMA2K_VAL_CDA_MEASUREMENT_CHANNEL_BRANCH_Q                                               1
 
 // Values for RFMXCDMA2K_ATTR_CDA_POWER_UNIT
 #define RFMXCDMA2K_VAL_CDA_POWER_UNIT_DB                                                              0
@@ -573,13 +537,13 @@
 #define RFMXCDMA2K_VAL_CDA_IQ_GAIN_IMBALANCE_REMOVAL_ENABLED_FALSE                                    0
 #define RFMXCDMA2K_VAL_CDA_IQ_GAIN_IMBALANCE_REMOVAL_ENABLED_TRUE                                     1
 
-// Values for RFMXCDMA2K_ATTR_CDA_MEASUREMENT_CHANNEL_BRANCH
-#define RFMXCDMA2K_VAL_CDA_MEASUREMENT_CHANNEL_BRANCH_I                                               0
-#define RFMXCDMA2K_VAL_CDA_MEASUREMENT_CHANNEL_BRANCH_Q                                               1
-
 // Values for RFMXCDMA2K_ATTR_CDA_IQ_QUADRATURE_ERROR_REMOVAL_ENABLED
 #define RFMXCDMA2K_VAL_CDA_IQ_QUADRATURE_ERROR_REMOVAL_ENABLED_FALSE                                  0
 #define RFMXCDMA2K_VAL_CDA_IQ_QUADRATURE_ERROR_REMOVAL_ENABLED_TRUE                                   1
+
+// Values for RFMXCDMA2K_ATTR_CDA_RECEIVE_FILTER_ENABLED
+#define RFMXCDMA2K_VAL_CDA_RECEIVE_FILTER_ENABLED_FALSE                                               0
+#define RFMXCDMA2K_VAL_CDA_RECEIVE_FILTER_ENABLED_TRUE                                                1
 
 // Values for RFMXCDMA2K_ATTR_SLOTPOWER_SYNCHRONIZATION_MODE
 #define RFMXCDMA2K_VAL_SLOTPOWER_SYNCHRONIZATION_MODE_FRAME                                           0
@@ -605,9 +569,42 @@
 #define RFMXCDMA2K_VAL_SLOTPHASE_RECEIVE_FILTER_ENABLED_FALSE                                         0
 #define RFMXCDMA2K_VAL_SLOTPHASE_RECEIVE_FILTER_ENABLED_TRUE                                          1
 
-// Values for RFMXCDMA2K_ATTR_CDA_RECEIVE_FILTER_ENABLED
-#define RFMXCDMA2K_VAL_CDA_RECEIVE_FILTER_ENABLED_FALSE                                               0
-#define RFMXCDMA2K_VAL_CDA_RECEIVE_FILTER_ENABLED_TRUE                                                1
+// Values for RFMXCDMA2K_ATTR_LIMITED_CONFIGURATION_CHANGE
+#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_DISABLED                                          0
+#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_NO_CHANGE                                         1
+#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_FREQUENCY                                         2
+#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_REFERENCE_LEVEL                                   3
+#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_FREQUENCY_AND_REFERENCE_LEVEL                     4
+#define RFMXCDMA2K_VAL_LIMITED_CONFIGURATION_CHANGE_SELECTED_PORTS_FREQUENCY_AND_REFERENCE_LEVEL      5
+
+// Values for FrequencyReferenceSource
+#define RFMXCDMA2K_VAL_ONBOARD_CLOCK_STR                                                              "OnboardClock"
+#define RFMXCDMA2K_VAL_REF_IN_STR                                                                     "RefIn"
+#define RFMXCDMA2K_VAL_PXI_CLK_STR                                                                    "PXI_Clk"
+#define RFMXCDMA2K_VAL_CLK_IN_STR                                                                     "ClkIn"
+
+// Values for Boolean
+#define RFMXCDMA2K_VAL_FALSE                                                                          0
+#define RFMXCDMA2K_VAL_TRUE                                                                           1
+
+// Values for MeasurementTypes
+#define RFMXCDMA2K_VAL_MODACC                                                                         1<<0
+#define RFMXCDMA2K_VAL_ACP                                                                            1<<1
+#define RFMXCDMA2K_VAL_CHP                                                                            1<<2
+#define RFMXCDMA2K_VAL_OBW                                                                            1<<3
+#define RFMXCDMA2K_VAL_SEM                                                                            1<<4
+#define RFMXCDMA2K_VAL_QEVM                                                                           1<<5
+#define RFMXCDMA2K_VAL_CDA                                                                            1<<6
+#define RFMXCDMA2K_VAL_SLOTPHASE                                                                      1<<7
+#define RFMXCDMA2K_VAL_SLOTPOWER                                                                      1<<8
+
+// Values for RFAttenuationAuto
+#define RFMXCDMA2K_VAL_RF_ATTENUATION_AUTO_FALSE                                                      0
+#define RFMXCDMA2K_VAL_RF_ATTENUATION_AUTO_TRUE                                                       1
+
+// Values for MechanicalAttenuationAuto
+#define RFMXCDMA2K_VAL_MECHANICAL_ATTENUATION_AUTO_FALSE                                              0
+#define RFMXCDMA2K_VAL_MECHANICAL_ATTENUATION_AUTO_TRUE                                               1
 
 /* ---------------- RFmxCDMA2k APIs ------------------ */
 
@@ -1097,6 +1094,14 @@ int32 __stdcall RFmxCDMA2k_AnalyzeSpectrum1Waveform(
    int64 reserved
 );
 
+int32 __stdcall RFmxCDMA2k_CfgFrequencyChannelNumber(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 linkDirection,
+   int32 bandClass,
+   int32 channelNumber
+);
+
 int32 __stdcall RFmxCDMA2k_SendSoftwareEdgeTrigger(
    niRFmxInstrHandle instrumentHandle
 );
@@ -1115,14 +1120,6 @@ int32 __stdcall RFmxCDMA2k_CloneSignalConfiguration(
 int32 __stdcall RFmxCDMA2k_DeleteSignalConfiguration(
    niRFmxInstrHandle instrumentHandle,
    char signalName[]
-);
-
-int32 __stdcall RFmxCDMA2k_CfgFrequencyChannelNumber(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 linkDirection,
-   int32 bandClass,
-   int32 channelNumber
 );
 
 int32 __stdcall RFmxCDMA2k_CfgBandClass(
@@ -1198,88 +1195,6 @@ int32 __stdcall RFmxCDMA2k_CfgUserDefinedChannelArray(
    int32 numberOfElements
 );
 
-int32 __stdcall RFmxCDMA2k_ModAccCfgSynchronizationModeAndInterval(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 synchronizationMode,
-   int32 measurementOffset,
-   int32 measurementLength
-);
-
-int32 __stdcall RFmxCDMA2k_SEMCfgAveraging(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 averagingEnabled,
-   int32 averagingCount,
-   int32 averagingType
-);
-
-int32 __stdcall RFmxCDMA2k_SEMCfgSweepTime(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 sweepTimeAuto,
-   float64 sweepTimeInterval
-);
-
-int32 __stdcall RFmxCDMA2k_QEVMCfgAveraging(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 averagingEnabled,
-   int32 averagingCount
-);
-
-int32 __stdcall RFmxCDMA2k_QEVMCfgMeasurementLength(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 measurementLength
-);
-
-int32 __stdcall RFmxCDMA2k_CHPCfgAveraging(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 averagingEnabled,
-   int32 averagingCount,
-   int32 averagingType
-);
-
-int32 __stdcall RFmxCDMA2k_CHPCfgRBWFilter(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 RBWAuto,
-   float64 RBW,
-   int32 RBWFilterType
-);
-
-int32 __stdcall RFmxCDMA2k_CHPCfgSweepTime(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 sweepTimeAuto,
-   float64 sweepTimeInterval
-);
-
-int32 __stdcall RFmxCDMA2k_OBWCfgAveraging(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 averagingEnabled,
-   int32 averagingCount,
-   int32 averagingType
-);
-
-int32 __stdcall RFmxCDMA2k_OBWCfgRBWFilter(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 RBWAuto,
-   float64 RBW,
-   int32 RBWFilterType
-);
-
-int32 __stdcall RFmxCDMA2k_OBWCfgSweepTime(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 sweepTimeAuto,
-   float64 sweepTimeInterval
-);
-
 int32 __stdcall RFmxCDMA2k_ACPCfgAveraging(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -1319,6 +1234,88 @@ int32 __stdcall RFmxCDMA2k_ACPCfgSweepTime(
    char selectorString[],
    int32 sweepTimeAuto,
    float64 sweepTimeInterval
+);
+
+int32 __stdcall RFmxCDMA2k_CHPCfgAveraging(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 averagingEnabled,
+   int32 averagingCount,
+   int32 averagingType
+);
+
+int32 __stdcall RFmxCDMA2k_CHPCfgRBWFilter(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 RBWAuto,
+   float64 RBW,
+   int32 RBWFilterType
+);
+
+int32 __stdcall RFmxCDMA2k_CHPCfgSweepTime(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 sweepTimeAuto,
+   float64 sweepTimeInterval
+);
+
+int32 __stdcall RFmxCDMA2k_ModAccCfgSynchronizationModeAndInterval(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 synchronizationMode,
+   int32 measurementOffset,
+   int32 measurementLength
+);
+
+int32 __stdcall RFmxCDMA2k_OBWCfgAveraging(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 averagingEnabled,
+   int32 averagingCount,
+   int32 averagingType
+);
+
+int32 __stdcall RFmxCDMA2k_OBWCfgRBWFilter(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 RBWAuto,
+   float64 RBW,
+   int32 RBWFilterType
+);
+
+int32 __stdcall RFmxCDMA2k_OBWCfgSweepTime(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 sweepTimeAuto,
+   float64 sweepTimeInterval
+);
+
+int32 __stdcall RFmxCDMA2k_SEMCfgAveraging(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 averagingEnabled,
+   int32 averagingCount,
+   int32 averagingType
+);
+
+int32 __stdcall RFmxCDMA2k_SEMCfgSweepTime(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 sweepTimeAuto,
+   float64 sweepTimeInterval
+);
+
+int32 __stdcall RFmxCDMA2k_QEVMCfgAveraging(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 averagingEnabled,
+   int32 averagingCount
+);
+
+int32 __stdcall RFmxCDMA2k_QEVMCfgMeasurementLength(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 measurementLength
 );
 
 int32 __stdcall RFmxCDMA2k_CDACfgSynchronizationModeAndInterval(
@@ -1390,16 +1387,16 @@ int32 __stdcall RFmxCDMA2k_AbortMeasurements(
    char selectorString[]
 );
 
+int32 __stdcall RFmxCDMA2k_DisableTrigger(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[]
+);
+
 int32 __stdcall RFmxCDMA2k_SelectMeasurements(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    uInt32 measurements,
    int32 enableAllTraces
-);
-
-int32 __stdcall RFmxCDMA2k_DisableTrigger(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[]
 );
 
 int32 __stdcall RFmxCDMA2k_CfgDigitalEdgeTrigger(
@@ -1440,203 +1437,86 @@ int32 __stdcall RFmxCDMA2k_GetAllNamedResultNames(
    int32* defaultResultExists
 );
 
-int32 __stdcall RFmxCDMA2k_QEVMFetchEVMTrace(
+int32 __stdcall RFmxCDMA2k_ACPFetchOffsetMeasurementArray(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   float64* x0,
-   float64* dx,
-   float32 EVM[],
+   float64 lowerRelativePower[],
+   float64 upperRelativePower[],
+   float64 lowerAbsolutePower[],
+   float64 upperAbsolutePower[],
    int32 arraySize,
    int32* actualArraySize
 );
 
-int32 __stdcall RFmxCDMA2k_QEVMFetchConstellationTrace(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   NIComplexSingle constellation[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxCDMA2k_QEVMFetchConstellationTraceSplit(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float32 constellationI[],
-   float32 constellationQ[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxCDMA2k_QEVMFetchMagnitudeErrorTrace(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* x0,
-   float64* dx,
-   float32 magnitudeError[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxCDMA2k_QEVMFetchPhaseErrorTrace(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* x0,
-   float64* dx,
-   float32 phaseError[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxCDMA2k_QEVMFetchEVM(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* meanRMSEVM,
-   float64* maximumPeakEVM,
-   float64* meanFrequencyError,
-   float64* meanMagnitudeError,
-   float64* meanPhaseError,
-   float64* meanChipRateError
-);
-
-int32 __stdcall RFmxCDMA2k_QEVMFetchIQImpairments(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* meanIQOriginOffset,
-   float64* meanIQGainImbalance,
-   float64* meanIQQuadratureError,
-   float64* maximumIQOriginOffset,
-   float64* maximumIQGainImbalance,
-   float64* maximumIQQuadratureError
-);
-
-int32 __stdcall RFmxCDMA2k_SEMFetchLowerOffsetMarginArray(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   int32 measurementStatus[],
-   float64 margin[],
-   float64 marginFrequency[],
-   float64 marginAbsolutePower[],
-   float64 marginRelativePower[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxCDMA2k_SEMFetchLowerOffsetPowerArray(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64 absoluteIntegratedPower[],
-   float64 relativeIntegratedPower[],
-   float64 absolutePeakPower[],
-   float64 peakFrequency[],
-   float64 relativePeakPower[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxCDMA2k_SEMFetchSpectrum(
+int32 __stdcall RFmxCDMA2k_ACPFetchSpectrum(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
    float64* x0,
    float64* dx,
    float32 spectrum[],
-   float32 relativeMask[],
-   float32 absoluteMask[],
    int32 arraySize,
    int32* actualArraySize
 );
 
-int32 __stdcall RFmxCDMA2k_SEMFetchUpperOffsetMarginArray(
+int32 __stdcall RFmxCDMA2k_ACPFetchAbsolutePowersTrace(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   int32 measurementStatus[],
-   float64 margin[],
-   float64 marginFrequency[],
-   float64 marginAbsolutePower[],
-   float64 marginRelativePower[],
+   int32 traceIndex,
+   float64* x0,
+   float64* dx,
+   float32 absolutePowersTrace[],
    int32 arraySize,
    int32* actualArraySize
 );
 
-int32 __stdcall RFmxCDMA2k_SEMFetchUpperOffsetPowerArray(
+int32 __stdcall RFmxCDMA2k_ACPFetchRelativePowersTrace(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   float64 absoluteIntegratedPower[],
-   float64 relativeIntegratedPower[],
-   float64 absolutePeakPower[],
-   float64 peakFrequency[],
-   float64 relativePeakPower[],
+   int32 traceIndex,
+   float64* x0,
+   float64* dx,
+   float32 relativePowersTrace[],
    int32 arraySize,
    int32* actualArraySize
 );
 
-int32 __stdcall RFmxCDMA2k_SEMFetchCarrierAbsoluteIntegratedPower(
+int32 __stdcall RFmxCDMA2k_ACPFetchOffsetMeasurement(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   float64* carrierAbsoluteIntegratedPower
+   float64* lowerRelativePower,
+   float64* upperRelativePower,
+   float64* lowerAbsolutePower,
+   float64* upperAbsolutePower
 );
 
-int32 __stdcall RFmxCDMA2k_SEMFetchLowerOffsetMargin(
+int32 __stdcall RFmxCDMA2k_ACPFetchCarrierAbsolutePower(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   int32* measurementStatus,
-   float64* margin,
-   float64* marginFrequency,
-   float64* marginAbsolutePower,
-   float64* marginRelativePower
+   float64* carrierAbsolutePower
 );
 
-int32 __stdcall RFmxCDMA2k_SEMFetchLowerOffsetPower(
+int32 __stdcall RFmxCDMA2k_CHPFetchSpectrum(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   float64* absoluteIntegratedPower,
-   float64* relativeIntegratedPower,
-   float64* absolutePeakPower,
-   float64* peakFrequency,
-   float64* relativePeakPower
+   float64* x0,
+   float64* dx,
+   float32 spectrum[],
+   int32 arraySize,
+   int32* actualArraySize
 );
 
-int32 __stdcall RFmxCDMA2k_SEMFetchMeasurementStatus(
+int32 __stdcall RFmxCDMA2k_CHPFetchCarrierAbsolutePower(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   int32* measurementStatus
-);
-
-int32 __stdcall RFmxCDMA2k_SEMFetchUpperOffsetMargin(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   int32* measurementStatus,
-   float64* margin,
-   float64* marginFrequency,
-   float64* marginAbsolutePower,
-   float64* marginRelativePower
-);
-
-int32 __stdcall RFmxCDMA2k_SEMFetchUpperOffsetPower(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* absoluteIntegratedPower,
-   float64* relativeIntegratedPower,
-   float64* absolutePeakPower,
-   float64* peakFrequency,
-   float64* relativePeakPower
+   float64* carrierAbsolutePower
 );
 
 int32 __stdcall RFmxCDMA2k_ModAccFetchDetectedChannelArray(
@@ -1759,88 +1639,6 @@ int32 __stdcall RFmxCDMA2k_ModAccFetchPeakCDE(
    int32* peakCDEBranch
 );
 
-int32 __stdcall RFmxCDMA2k_ACPFetchOffsetMeasurementArray(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64 lowerRelativePower[],
-   float64 upperRelativePower[],
-   float64 lowerAbsolutePower[],
-   float64 upperAbsolutePower[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxCDMA2k_ACPFetchSpectrum(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* x0,
-   float64* dx,
-   float32 spectrum[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxCDMA2k_ACPFetchRelativePowersTrace(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   int32 traceIndex,
-   float64* x0,
-   float64* dx,
-   float32 relativePowersTrace[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxCDMA2k_ACPFetchAbsolutePowersTrace(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   int32 traceIndex,
-   float64* x0,
-   float64* dx,
-   float32 absolutePowersTrace[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxCDMA2k_ACPFetchOffsetMeasurement(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* lowerRelativePower,
-   float64* upperRelativePower,
-   float64* lowerAbsolutePower,
-   float64* upperAbsolutePower
-);
-
-int32 __stdcall RFmxCDMA2k_ACPFetchCarrierAbsolutePower(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* carrierAbsolutePower
-);
-
-int32 __stdcall RFmxCDMA2k_CHPFetchSpectrum(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* x0,
-   float64* dx,
-   float32 spectrum[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxCDMA2k_CHPFetchCarrierAbsolutePower(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* carrierAbsolutePower
-);
-
 int32 __stdcall RFmxCDMA2k_OBWFetchSpectrum(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -1860,6 +1658,205 @@ int32 __stdcall RFmxCDMA2k_OBWFetchMeasurement(
    float64* absolutePower,
    float64* startFrequency,
    float64* stopFrequency
+);
+
+int32 __stdcall RFmxCDMA2k_SEMFetchLowerOffsetMarginArray(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   int32 measurementStatus[],
+   float64 margin[],
+   float64 marginFrequency[],
+   float64 marginAbsolutePower[],
+   float64 marginRelativePower[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxCDMA2k_SEMFetchLowerOffsetPowerArray(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64 absoluteIntegratedPower[],
+   float64 relativeIntegratedPower[],
+   float64 absolutePeakPower[],
+   float64 peakFrequency[],
+   float64 relativePeakPower[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxCDMA2k_SEMFetchUpperOffsetMarginArray(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   int32 measurementStatus[],
+   float64 margin[],
+   float64 marginFrequency[],
+   float64 marginAbsolutePower[],
+   float64 marginRelativePower[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxCDMA2k_SEMFetchUpperOffsetPowerArray(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64 absoluteIntegratedPower[],
+   float64 relativeIntegratedPower[],
+   float64 absolutePeakPower[],
+   float64 peakFrequency[],
+   float64 relativePeakPower[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxCDMA2k_SEMFetchSpectrum(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* x0,
+   float64* dx,
+   float32 spectrum[],
+   float32 relativeMask[],
+   float32 absoluteMask[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxCDMA2k_SEMFetchCarrierAbsoluteIntegratedPower(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* carrierAbsoluteIntegratedPower
+);
+
+int32 __stdcall RFmxCDMA2k_SEMFetchLowerOffsetMargin(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   int32* measurementStatus,
+   float64* margin,
+   float64* marginFrequency,
+   float64* marginAbsolutePower,
+   float64* marginRelativePower
+);
+
+int32 __stdcall RFmxCDMA2k_SEMFetchLowerOffsetPower(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* absoluteIntegratedPower,
+   float64* relativeIntegratedPower,
+   float64* absolutePeakPower,
+   float64* peakFrequency,
+   float64* relativePeakPower
+);
+
+int32 __stdcall RFmxCDMA2k_SEMFetchMeasurementStatus(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   int32* measurementStatus
+);
+
+int32 __stdcall RFmxCDMA2k_SEMFetchUpperOffsetMargin(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   int32* measurementStatus,
+   float64* margin,
+   float64* marginFrequency,
+   float64* marginAbsolutePower,
+   float64* marginRelativePower
+);
+
+int32 __stdcall RFmxCDMA2k_SEMFetchUpperOffsetPower(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* absoluteIntegratedPower,
+   float64* relativeIntegratedPower,
+   float64* absolutePeakPower,
+   float64* peakFrequency,
+   float64* relativePeakPower
+);
+
+int32 __stdcall RFmxCDMA2k_QEVMFetchEVMTrace(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* x0,
+   float64* dx,
+   float32 EVM[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxCDMA2k_QEVMFetchConstellationTrace(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   NIComplexSingle constellation[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxCDMA2k_QEVMFetchConstellationTraceSplit(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float32 constellationI[],
+   float32 constellationQ[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxCDMA2k_QEVMFetchMagnitudeErrorTrace(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* x0,
+   float64* dx,
+   float32 magnitudeError[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxCDMA2k_QEVMFetchPhaseErrorTrace(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* x0,
+   float64* dx,
+   float32 phaseError[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxCDMA2k_QEVMFetchEVM(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* meanRMSEVM,
+   float64* maximumPeakEVM,
+   float64* meanFrequencyError,
+   float64* meanMagnitudeError,
+   float64* meanPhaseError,
+   float64* meanChipRateError
+);
+
+int32 __stdcall RFmxCDMA2k_QEVMFetchIQImpairments(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* meanIQOriginOffset,
+   float64* meanIQGainImbalance,
+   float64* meanIQQuadratureError,
+   float64* maximumIQOriginOffset,
+   float64* maximumIQGainImbalance,
+   float64* maximumIQQuadratureError
 );
 
 int32 __stdcall RFmxCDMA2k_CDAFetchSymbolEVMTrace(
@@ -2017,6 +2014,319 @@ int32 __stdcall RFmxCDMA2k_SlotPhaseFetchMaximumPhaseDiscontinuity(
    char selectorString[],
    float64 timeout,
    float64* maximumPhaseDiscontinuity
+);
+
+int32 __stdcall RFmxCDMA2k_GetSelectedPorts(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 arraySize,
+   char attrVal[]
+);
+
+int32 __stdcall RFmxCDMA2k_SetSelectedPorts(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   char attrVal[]
+);
+
+int32 __stdcall RFmxCDMA2k_GetCenterFrequency(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetCenterFrequency(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetReferenceLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetReferenceLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetExternalAttenuation(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetExternalAttenuation(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetReferenceLevelHeadroom(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetReferenceLevelHeadroom(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetTriggerType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetTriggerType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetDigitalEdgeTriggerEdge(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetDigitalEdgeTriggerEdge(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetIQPowerEdgeTriggerLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetIQPowerEdgeTriggerLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetIQPowerEdgeTriggerLevelType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetIQPowerEdgeTriggerLevelType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetIQPowerEdgeTriggerSlope(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetIQPowerEdgeTriggerSlope(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetTriggerDelay(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetTriggerDelay(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetTriggerMinimumQuietTimeMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetTriggerMinimumQuietTimeMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetTriggerMinimumQuietTimeDuration(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetTriggerMinimumQuietTimeDuration(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetLinkDirection(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetLinkDirection(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetBandClass(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetBandClass(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetRadioConfiguration(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetRadioConfiguration(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetChannelConfigurationMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetChannelConfigurationMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetNumberOfChannels(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetNumberOfChannels(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetWalshCodeLength(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetWalshCodeLength(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetWalshCodeNumber(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetWalshCodeNumber(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetBranch(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetBranch(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetUplinkSpreadingLongCodeMask(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int64 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetUplinkSpreadingLongCodeMask(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int64 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetDownlinkSpreadingPNOffset(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetDownlinkSpreadingPNOffset(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetAutoLevelInitialReferenceLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetAutoLevelInitialReferenceLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetLimitedConfigurationChange(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetLimitedConfigurationChange(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_GetResultFetchTimeout(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_SetResultFetchTimeout(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
 );
 
 int32 __stdcall RFmxCDMA2k_ModAccGetMeasurementEnabled(
@@ -2499,6 +2809,18 @@ int32 __stdcall RFmxCDMA2k_ACPSetAdvancedFarIFOutputPowerOffset(
    float64 attrVal
 );
 
+int32 __stdcall RFmxCDMA2k_ACPGetSequentialFFTSize(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxCDMA2k_ACPSetSequentialFFTSize(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
 int32 __stdcall RFmxCDMA2k_ACPGetAllTracesEnabled(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -2551,18 +2873,6 @@ int32 __stdcall RFmxCDMA2k_ACPGetResultsUpperOffsetRelativePower(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_ACPGetSequentialFFTSize(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_ACPSetSequentialFFTSize(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
 );
 
 int32 __stdcall RFmxCDMA2k_CHPGetMeasurementEnabled(
@@ -3379,319 +3689,6 @@ int32 __stdcall RFmxCDMA2k_QEVMGetResultsMaximumChipRateError(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetLimitedConfigurationChange(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetLimitedConfigurationChange(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetResultFetchTimeout(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetResultFetchTimeout(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetCenterFrequency(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetCenterFrequency(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetReferenceLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetReferenceLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetExternalAttenuation(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetExternalAttenuation(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetTriggerType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetTriggerType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetDigitalEdgeTriggerEdge(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetDigitalEdgeTriggerEdge(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetIQPowerEdgeTriggerLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetIQPowerEdgeTriggerLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetIQPowerEdgeTriggerLevelType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetIQPowerEdgeTriggerLevelType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetIQPowerEdgeTriggerSlope(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetIQPowerEdgeTriggerSlope(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetTriggerDelay(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetTriggerDelay(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetTriggerMinimumQuietTimeMode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetTriggerMinimumQuietTimeMode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetTriggerMinimumQuietTimeDuration(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetTriggerMinimumQuietTimeDuration(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetLinkDirection(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetLinkDirection(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetBandClass(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetBandClass(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetRadioConfiguration(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetRadioConfiguration(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetChannelConfigurationMode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetChannelConfigurationMode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetNumberOfChannels(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetNumberOfChannels(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetWalshCodeLength(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetWalshCodeLength(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetWalshCodeNumber(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetWalshCodeNumber(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetBranch(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetBranch(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetUplinkSpreadingLongCodeMask(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetUplinkSpreadingLongCodeMask(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int64 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetDownlinkSpreadingPNOffset(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetDownlinkSpreadingPNOffset(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetAutoLevelInitialReferenceLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetAutoLevelInitialReferenceLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_GetSelectedPorts(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 arraySize,
-   char attrVal[]
-);
-
-int32 __stdcall RFmxCDMA2k_SetSelectedPorts(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   char attrVal[]
-);
-
-int32 __stdcall RFmxCDMA2k_GetReferenceLevelHeadroom(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxCDMA2k_SetReferenceLevelHeadroom(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
 );
 
 int32 __stdcall RFmxCDMA2k_CDAGetMeasurementEnabled(

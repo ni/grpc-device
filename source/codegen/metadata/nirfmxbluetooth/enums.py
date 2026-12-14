@@ -463,6 +463,19 @@ enums = {
             }
         ]
     },
+    'ModAccEvmReferenceSymbolsMode': {
+        'enum-value-prefix': 'MODACC_EVM_REFERENCE_SYMBOLS_MODE',
+        'values': [
+            {
+                'name': 'ACQUIRED_WAVEFORM',
+                'value': 0
+            },
+            {
+                'name': 'REFERENCE_WAVEFORM',
+                'value': 1
+            }
+        ]
+    },
     'ModAccFrequencyTrackingEnabled': {
         'enum-value-prefix': 'MODACC_FREQUENCY_TRACKING_ENABLED',
         'values': [

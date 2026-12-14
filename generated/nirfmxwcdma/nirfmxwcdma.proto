@@ -1,6 +1,6 @@
 
 //---------------------------------------------------------------------
-// This file is generated from NI-rfmxwcdma API metadata version 25.3.0
+// This file is generated from NI-rfmxwcdma API metadata version 27.0.0
 //---------------------------------------------------------------------
 // Proto file for the NI-rfmxwcdma Metadata
 //---------------------------------------------------------------------
@@ -2655,7 +2655,8 @@ message ModAccFetchPeakActiveCDEArrayResponse {
   repeated double peak_active_cde = 2;
   repeated int32 peak_active_cde_spreading_factor = 3;
   repeated int32 peak_active_cde_code = 4;
-  repeated int32 peak_active_cde_branch = 5;
+  repeated int32 peak_active_cde_branch_raw = 5;
+  repeated ModAccPeakActiveCdeBranch peak_active_cde_branch = 7;
   int32 actual_array_size = 6;
 }
 
@@ -2683,7 +2684,8 @@ message ModAccFetchPeakCDEArrayResponse {
   int32 status = 1;
   repeated double peak_cde = 2;
   repeated int32 peak_cde_code = 3;
-  repeated int32 peak_cde_branch = 4;
+  repeated int32 peak_cde_branch_raw = 4;
+  repeated ModAccPeakCdeBranch peak_cde_branch = 6;
   int32 actual_array_size = 5;
 }
 
@@ -2727,7 +2729,8 @@ message ModAccFetchRCDEArrayResponse {
   repeated double peak_rcde = 2;
   repeated int32 peak_rcde_spreading_factor = 3;
   repeated int32 peak_rcde_code = 4;
-  repeated int32 peak_rcde_branch = 5;
+  repeated int32 peak_rcde_branch_raw = 5;
+  repeated ModAccPeakRcdeBranch peak_rcde_branch = 7;
   int32 actual_array_size = 6;
 }
 

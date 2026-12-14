@@ -512,6 +512,10 @@ enums = {
     'LinkDirection': {
         'values': [
             {
+                'name': 'DOWNLINK',
+                'value': 0
+            },
+            {
                 'name': 'UPLINK',
                 'value': 1
             }

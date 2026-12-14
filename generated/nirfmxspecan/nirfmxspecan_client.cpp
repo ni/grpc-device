@@ -6244,6 +6244,25 @@ initiate(const StubPtr& stub, const nidevice_grpc::Session& instrument, const st
   return response;
 }
 
+LockMeasurementResultsResponse
+lock_measurement_results(const StubPtr& stub, const nidevice_grpc::Session& instrument, const std::string& selector_string, const double& timeout)
+{
+  ::grpc::ClientContext context;
+
+  auto request = LockMeasurementResultsRequest{};
+  request.mutable_instrument()->CopyFrom(instrument);
+  request.set_selector_string(selector_string);
+  request.set_timeout(timeout);
+
+  auto response = LockMeasurementResultsResponse{};
+
+  raise_if_error(
+      stub->LockMeasurementResults(&context, request, &response),
+      context);
+
+  return response;
+}
+
 MarkerCfgBandSpanResponse
 marker_cfg_band_span(const StubPtr& stub, const nidevice_grpc::Session& instrument, const std::string& selector_string, const double& span)
 {
@@ -10977,6 +10996,24 @@ txp_read(const StubPtr& stub, const nidevice_grpc::Session& instrument, const st
 
   raise_if_error(
       stub->TXPRead(&context, request, &response),
+      context);
+
+  return response;
+}
+
+UnlockMeasurementResultsResponse
+unlock_measurement_results(const StubPtr& stub, const nidevice_grpc::Session& instrument, const std::string& selector_string)
+{
+  ::grpc::ClientContext context;
+
+  auto request = UnlockMeasurementResultsRequest{};
+  request.mutable_instrument()->CopyFrom(instrument);
+  request.set_selector_string(selector_string);
+
+  auto response = UnlockMeasurementResultsResponse{};
+
+  raise_if_error(
+      stub->UnlockMeasurementResults(&context, request, &response),
       context);
 
   return response;

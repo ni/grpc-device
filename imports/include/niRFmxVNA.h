@@ -2,7 +2,7 @@
 /****************************************************************************************************
 *          National Instruments RFmx VNA
 *----------------------------------------------------------------------------------------------------
-*   Copyright(c) National Instruments 2024.  All Rights Reserved.
+*   Copyright(c) National Instruments 2027.  All Rights Reserved.
 *----------------------------------------------------------------------------------------------------
 *
 * Title:    niRFmxVNA.h
@@ -3063,10 +3063,22 @@ int32 __stdcall RFmxVNA_GetCorrectionCalibrationThruPortsAuto(
    int32 *attrVal
 );
 
+int32 __stdcall RFmxVNA_SetCorrectionCalibrationThruPortsAuto(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
 int32 __stdcall RFmxVNA_GetCorrectionCalibrationThruPorts(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 arraySize,
+   char attrVal[]
+);
+
+int32 __stdcall RFmxVNA_SetCorrectionCalibrationThruPorts(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
    char attrVal[]
 );
 
