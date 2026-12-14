@@ -167,7 +167,9 @@ When moniker streaming with sideband support is enabled, the server also listens
 | An IPv4 address or host name, for example `"192.168.1.10"` | Listen on that address only (remote connections to that address) |
 | `"0.0.0.0"` | Listen on all interfaces |
 
-`"sideband_port"` defaults to `50055`. The sideband listener is IPv4 only. `"[::1]"` and `"[::]"` are accepted and listen on loopback and all interfaces, respectively. Any other IPv6 address causes the server to log an error and disable sideband streaming. Use an IPv4 address or host name, because the C++ sideband client cannot parse an IPv6 address in `connection_url`.
+`"sideband_port"` defaults to `50055`. The sideband listener is IPv4 only. `"[::1]"` and `"[::]"` are accepted and listen on loopback and all interfaces, respectively. Use an IPv4 address or host name, because the C++ sideband client cannot parse an IPv6 address in `connection_url`.
+
+If the sideband listener cannot start (for example, the port is in use, `"sideband_address"` does not resolve, or it is an IPv6 address other than `"[::1]"` or `"[::]"`), the server prints an error but keeps running. `BeginSidebandStream` still succeeds, but clients cannot connect to the returned `connection_url`, and later `BeginSidebandStream` calls block until the server restarts.
 
 **Default behavior by version:**
 

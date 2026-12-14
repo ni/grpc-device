@@ -34,7 +34,6 @@
 #include <ostream>
 #include <string>
 #include <thread>
-#include <type_traits>
 
 namespace ni {
 namespace tests {
@@ -89,31 +88,29 @@ void SetIoTimeouts(NativeSocket s)
   setsockopt(s, SOL_SOCKET, SO_SNDTIMEO, reinterpret_cast<const char*>(&timeout), sizeof(timeout));
 }
 
+// Returns 0 if no port could be reserved.
 int PickFreeLoopbackPort()
 {
   NativeSocket probe = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+  if (probe == kInvalidSocket) {
+    return 0;
+  }
   auto address = LoopbackAddress(0);
-  bind(probe, reinterpret_cast<sockaddr*>(&address), sizeof(address));
   socklen_t length = sizeof(address);
-  getsockname(probe, reinterpret_cast<sockaddr*>(&address), &length);
+  const bool ok = bind(probe, reinterpret_cast<sockaddr*>(&address), sizeof(address)) == 0 &&
+      getsockname(probe, reinterpret_cast<sockaddr*>(&address), &length) == 0;
   CloseNativeSocket(probe);
-  return ntohs(address.sin_port);
+  return ok ? ntohs(address.sin_port) : 0;
 }
 
-// Supports both the blocking (address, port) accept loop and the (address, port, stop_flag) variant.
-template <typename AcceptFunction>
-void StartAcceptThread(AcceptFunction accept, int port)
+bool EndsWith(const std::string& value, const std::string& suffix)
 {
-  if constexpr (std::is_invocable_v<AcceptFunction, const char*, int>) {
-    std::thread([accept, port] { accept("localhost", port); }).detach();
-  }
-  else {
-    static std::atomic<bool> never_stop{false};
-    std::thread([accept, port] { accept("localhost", port, never_stop); }).detach();
-  }
+  return value.size() >= suffix.size() && value.compare(value.size() - suffix.size(), suffix.size(), suffix) == 0;
 }
 
 // RunSidebandSocketsAccept owns process-wide state (listen port, connect queue), so start it once.
+// Every SOCKETS sideband stream in this process, including ones begun by other test suites, is
+// advertised on this port and accepted by this thread. Returns 0 if the listener did not start.
 int SidebandPort()
 {
   static std::once_flag once;
@@ -123,17 +120,20 @@ int SidebandPort()
     WSADATA wsa_data{};
     WSAStartup(MAKEWORD(2, 2), &wsa_data);
 #endif
-    port = PickFreeLoopbackPort();
-    StartAcceptThread(&RunSidebandSocketsAccept, port);
+    const int listen_port = PickFreeLoopbackPort();
+    if (listen_port == 0) {
+      return;
+    }
+    std::thread([listen_port] { RunSidebandSocketsAccept("localhost", listen_port); }).detach();
     // BeginSidebandStream publishes the accept thread's port; wait so it doesn't report the default.
-    const auto expected_suffix = ":" + std::to_string(port);
+    const auto expected_suffix = ":" + std::to_string(listen_port);
     const auto deadline = std::chrono::steady_clock::now() + 5s;
     char address[1024] = {};
     do {
       GetSidebandConnectionAddress(::SidebandStrategy::SOCKETS, address);
-      if (std::string(address).size() >= expected_suffix.size() &&
-          std::string(address).compare(std::string(address).size() - expected_suffix.size(), expected_suffix.size(), expected_suffix) == 0) {
-        break;
+      if (EndsWith(address, expected_suffix)) {
+        port = listen_port;
+        return;
       }
       std::this_thread::sleep_for(10ms);
     } while (std::chrono::steady_clock::now() < deadline);
@@ -285,6 +285,7 @@ class DataMonikerSidebandLengthTests : public ::testing::Test {
   void SetUp() override
   {
     const int port = SidebandPort();
+    ASSERT_NE(0, port) << "The sideband accept thread did not start; later SOCKETS tests in this process will fail";
 
     BeginMonikerSidebandStreamRequest request;
     request.set_strategy(ni::data_monikers::SidebandStrategy::SOCKETS);
@@ -398,8 +399,9 @@ TEST_F(DataMonikerSidebandLengthTests, LengthOneAboveCapacity_IsRejected)
   ExpectMessageRejected("length = capacity + 1");
 }
 
-// MSVC ASan does not flag the first few bytes past a page-aligned 1 MiB block, so capacity + 1
-// relies on the wire assertion above; this larger overflow is also visible to ASan on Windows.
+// MSVC's STL over-allocates large std::vector buffers for alignment, so ASan cannot see the first
+// few bytes past the 1 MiB serialize buffer. Capacity + 1 relies on the wire assertion above; this
+// larger overflow is also visible to ASan on Windows.
 TEST_F(DataMonikerSidebandLengthTests, LengthWellAboveCapacity_IsRejected)
 {
   ASSERT_NO_FATAL_FAILURE(SendOverCapacityMessage(kSerializeBufferCapacity + 64 * 1024));

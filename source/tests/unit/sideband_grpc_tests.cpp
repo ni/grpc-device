@@ -1,8 +1,6 @@
-#include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
 #include <algorithm>
-#include <cassert>
 #include <cstdint>
 #include <cstring>
 #include <limits>
@@ -151,7 +149,7 @@ class SidebandGrpcInvalidLengthTests : public ::testing::TestWithParam<InvalidLe
 
 TEST_P(SidebandGrpcInvalidLengthTests, ReadSidebandMessage_InvalidLength_ReturnsFalseWithoutReadingPayload)
 {
-  ::testing::StrictMock<BoundedSocketSidebandData> sideband(GetParam().length);
+  BoundedSocketSidebandData sideband(GetParam().length);
   ::ni::data_monikers::BeginMonikerSidebandStreamResponse message;
   message.set_sideband_identifier("unchanged");
   const auto original_message = message.SerializeAsString();
@@ -204,7 +202,7 @@ TEST_P(SidebandGrpcValidLengthTests, ReadSidebandMessage_ValidLength_ReadsAndPar
   }
   const auto payload = expected.SerializeAsString();
   ASSERT_EQ(length, static_cast<int64_t>(payload.size()));
-  ::testing::StrictMock<BoundedSocketSidebandData> sideband(length, payload);
+  BoundedSocketSidebandData sideband(length, payload);
   ::ni::data_monikers::BeginMonikerSidebandStreamResponse actual;
 
   EXPECT_TRUE(ReadSidebandMessage(sideband.token(), &actual));
@@ -260,8 +258,7 @@ TEST_F(SidebandGrpcWriteTests, WriteSidebandMessage_MessageExceedingCapacity_Fai
     threw = true;
   }
 
-  // Pre-fix: WriteSidebandMessage forwards oversized length to WriteLengthPrefixed (or corrupts canaries).
-  // Post-fix: must return <= 0 (or error), never call transport with oversized length, and never write into canaries.
+  // The message must be refused before serialization or any transport call, leaving the canary intact.
   EXPECT_FALSE(threw) << "WriteSidebandMessage forwarded an oversized payload to transport without bounds checking";
   EXPECT_LE(result, 0) << "WriteSidebandMessage reported success for a message exceeding capacity";
   EXPECT_EQ(0, sideband.write_calls);
