@@ -157,6 +157,38 @@ Example configuration for remote access:
 }
 ```
 
+### Sideband Address Support
+
+When moniker streaming with sideband support is enabled, the server also listens on a separate TCP port for sideband socket connections. The `"sideband_address"` and `"sideband_port"` fields set where it listens. The server also sends this address and port to clients in the `connection_url` field of `BeginSidebandStream` responses, so `"sideband_address"` must be an address that clients can reach.
+
+| `"sideband_address"` | Effect |
+|---------|--------|
+| Not specified, `"localhost"`, or `"127.0.0.1"` | Listen on loopback only (local connections) |
+| An IPv4 address or host name, for example `"192.168.1.10"` | Listen on that address only (remote connections to that address) |
+| `"0.0.0.0"` | Listen on all interfaces |
+
+`"sideband_port"` defaults to `50055`. The sideband listener is IPv4 only. `"[::1]"` and `"[::]"` are accepted and listen on loopback and all interfaces, respectively. Use an IPv4 address or host name, because the C++ sideband client cannot parse an IPv6 address in `connection_url`.
+
+If the sideband listener cannot start (for example, the port is in use, `"sideband_address"` does not resolve, or it is an IPv6 address other than `"[::1]"` or `"[::]"`), the server prints an error but keeps running. `BeginSidebandStream` still succeeds, but clients cannot connect to the returned `connection_url`, and later `BeginSidebandStream` calls block until the server restarts.
+
+**Default behavior by version:**
+
+- **Versions < 2.21:** The sideband listener always listened on all interfaces, whatever `"sideband_address"` was set to. If no `"sideband_address"` field was specified, clients were still told to connect to `localhost`.
+- **Versions >= 2.21:** The sideband listener listens only on the address in `"sideband_address"`, and defaults to loopback. To allow remote sideband clients, set `"sideband_address"` to an address of the server machine that clients can reach.
+
+`"0.0.0.0"` makes the port reachable from other machines, but the server also sends that address to clients, and clients cannot connect to it. Use a specific address for remote clients.
+
+Example configuration for remote sideband access:
+```json
+{
+   "port": 31763,
+   "address": "[::]",
+   "sideband_address": "192.168.1.10",
+   "sideband_port": 50055,
+   "security": "..."
+}
+```
+
 ### Licensing behaviour
 
 If you are using gRPC to control a licensed software, e.g. RFmx, the license checkout will happen on the machine running the gRPC server, not in the client side. As the license check-in happens, when the process which requested the license terminates, you need to close the gRPC server application to return the license. 
