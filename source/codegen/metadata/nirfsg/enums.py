@@ -14,7 +14,7 @@ enums = {
             }
         ]
     },
-    'AnalogModulationFmBand': {
+    'AnalogModulationFMBand': {
         'codegen_method': 'public',
         'values': [
             {
@@ -27,7 +27,7 @@ enums = {
             }
         ]
     },
-    'AnalogModulationFmNarrowbandIntegrator': {
+    'AnalogModulationFMNarrowbandIntegrator': {
         'codegen_method': 'public',
         'values': [
             {
@@ -44,7 +44,7 @@ enums = {
             }
         ]
     },
-    'AnalogModulationPmMode': {
+    'AnalogModulationPMMode': {
         'codegen_method': 'public',
         'values': [
             {
@@ -749,7 +749,7 @@ enums = {
             }
         ]
     },
-    'IQOffsetUnits': {
+    'IqOffsetUnits': {
         'codegen_method': 'public',
         'values': [
             {
@@ -762,7 +762,7 @@ enums = {
             }
         ]
     },
-    'IQOutPortTermConfig': {
+    'IqOutPortTermConfig': {
         'codegen_method': 'public',
         'values': [
             {
@@ -1254,18 +1254,6 @@ enums = {
                 'value': 20003
             },
             {
-                'name': 'RF_IN_LO_EXPORT_ENABLED_DISABLE',
-                'value': 0
-            },
-            {
-                'name': 'RF_IN_LO_EXPORT_ENABLED_UNSPECIFIED',
-                'value': -2
-            },
-            {
-                'name': 'RF_IN_LO_EXPORT_ENABLED_ENABLE',
-                'value': 1
-            },
-            {
                 'name': 'RESET_OPTIONS_SKIP_NONE',
                 'value': 0
             },
@@ -1280,6 +1268,18 @@ enums = {
             {
                 'name': 'RESET_OPTIONS_SKIP_SCRIPTS',
                 'value': 2
+            },
+            {
+                'name': 'RF_IN_LO_EXPORT_ENABLED_DISABLE',
+                'value': 0
+            },
+            {
+                'name': 'RF_IN_LO_EXPORT_ENABLED_UNSPECIFIED',
+                'value': -2
+            },
+            {
+                'name': 'RF_IN_LO_EXPORT_ENABLED_ENABLE',
+                'value': 1
             },
             {
                 'name': 'SCRIPT_TRIGGER_TYPE_NONE',
@@ -2045,23 +2045,6 @@ enums = {
             }
         ]
     },
-    'RFInLoExportEnabled': {
-        'codegen_method': 'public',
-        'values': [
-            {
-                'name': 'DISABLE',
-                'value': 0
-            },
-            {
-                'name': 'UNSPECIFIED',
-                'value': -2
-            },
-            {
-                'name': 'ENABLE',
-                'value': 1
-            }
-        ]
-    },
     'RefClockOutputTerm': {
         'codegen_method': 'public',
         'generate-mappings': True,
@@ -2182,6 +2165,23 @@ enums = {
             },
             {
                 'name': 'WAVEFORMS',
+                'value': 1
+            }
+        ]
+    },
+    'RfInLoExportEnabled': {
+        'codegen_method': 'public',
+        'values': [
+            {
+                'name': 'DISABLE',
+                'value': 0
+            },
+            {
+                'name': 'UNSPECIFIED',
+                'value': -2
+            },
+            {
+                'name': 'ENABLE',
                 'value': 1
             }
         ]
@@ -2498,7 +2498,7 @@ enums = {
             }
         ]
     },
-    'YIGMainCoil': {
+    'YigMainCoil': {
         'codegen_method': 'public',
         'values': [
             {

@@ -695,7 +695,7 @@ functions = {
             {
                 'cppName': 'numberOfListAttributes',
                 'determine_size_from': [
-                    'listAttributeIDs'
+                    'listAttributeIds'
                 ],
                 'direction': 'in',
                 'grpc_type': 'sint32',
@@ -706,12 +706,12 @@ functions = {
                 'type': 'ViInt32'
             },
             {
-                'cppName': 'listAttributeIDs',
+                'cppName': 'listAttributeIds',
                 'direction': 'in',
                 'grpc_field_number': '3',
                 'grpc_name': 'list_attribute_ids',
                 'grpc_type': 'repeated NiRFSAAttribute',
-                'name': 'listAttributeIDs',
+                'name': 'listAttributeIds',
                 'size': {
                     'mechanism': 'len',
                     'value': 'numberOfListAttributes'
@@ -1872,12 +1872,12 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'deviceResponseType',
+                'cppName': 'responseType',
                 'direction': 'in',
                 'enum': 'DeviceResponse',
                 'grpc_name': 'response_type',
                 'grpc_type': 'sint32',
-                'name': 'deviceResponseType',
+                'name': 'responseType',
                 'type': 'ViInt32'
             },
             {
@@ -2455,11 +2455,11 @@ functions = {
                 'type': 'ViInt64'
             },
             {
-                'cppName': 'temperature',
+                'cppName': 'temp',
                 'direction': 'out',
                 'grpc_name': 'temp',
                 'grpc_type': 'double',
-                'name': 'temperature',
+                'name': 'temp',
                 'type': 'ViReal64'
             }
         ],
@@ -2655,7 +2655,7 @@ functions = {
                 'grpc_type': 'nidevice_grpc.SessionInitializationBehavior',
                 'name': 'initializationBehavior',
                 'proto_only': True,
-                'type': 'ViInt32'
+                'type': 'int32'
             },
             {
                 'cppName': 'newSessionInitialized',
@@ -2687,11 +2687,11 @@ functions = {
                 'type': 'ViBoolean'
             },
             {
-                'cppName': 'resetDevice',
+                'cppName': 'reset',
                 'direction': 'in',
                 'grpc_name': 'reset',
                 'grpc_type': 'bool',
-                'name': 'resetDevice',
+                'name': 'reset',
                 'type': 'ViBoolean'
             },
             {
@@ -2702,11 +2702,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'newVi',
+                'cppName': 'vi',
                 'direction': 'out',
                 'grpc_name': 'vi',
                 'grpc_type': 'nidevice_grpc.Session',
-                'name': 'newVi',
+                'name': 'vi',
                 'type': 'ViSession'
             },
             {
@@ -2723,7 +2723,7 @@ functions = {
                 'grpc_type': 'nidevice_grpc.SessionInitializationBehavior',
                 'name': 'initializationBehavior',
                 'proto_only': True,
-                'type': 'ViInt32'
+                'type': 'int32'
             },
             {
                 'cppName': 'newSessionInitialized',
@@ -3255,19 +3255,19 @@ functions = {
                 'type': 'ViSession'
             },
             {
-                'cppName': 'selfTestResult',
+                'cppName': 'testResult',
                 'direction': 'out',
                 'grpc_name': 'test_result',
                 'grpc_type': 'sint32',
-                'name': 'selfTestResult',
+                'name': 'testResult',
                 'type': 'ViInt16'
             },
             {
-                'cppName': 'selfTestMessage',
+                'cppName': 'testMessage',
                 'direction': 'out',
                 'grpc_name': 'test_message',
                 'grpc_type': 'string',
-                'name': 'selfTestMessage',
+                'name': 'testMessage',
                 'size': {
                     'mechanism': 'fixed',
                     'value': 2048

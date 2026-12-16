@@ -59,11 +59,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -94,11 +94,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -130,11 +130,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -165,11 +165,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -201,11 +201,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -236,11 +236,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -570,11 +570,11 @@ functions = {
                 'type': 'ViSession'
             },
             {
-                'cppName': 'triggerId',
+                'cppName': 'triggerID',
                 'direction': 'in',
                 'grpc_type': 'string',
                 'mapped-enum': 'DigitalEdgeScriptTriggerIdentifier',
-                'name': 'triggerId',
+                'name': 'triggerID',
                 'type': 'ViConstString'
             },
             {
@@ -636,11 +636,11 @@ functions = {
                 'type': 'ViSession'
             },
             {
-                'cppName': 'triggerId',
+                'cppName': 'triggerID',
                 'direction': 'in',
                 'grpc_type': 'string',
                 'mapped-enum': 'DigitalEdgeScriptTriggerIdentifier',
-                'name': 'triggerId',
+                'name': 'triggerID',
                 'type': 'ViConstString'
             },
             {
@@ -889,11 +889,11 @@ functions = {
                 'type': 'ViSession'
             },
             {
-                'cppName': 'triggerId',
+                'cppName': 'triggerID',
                 'direction': 'in',
                 'grpc_type': 'string',
                 'mapped-enum': 'DigitalEdgeScriptTriggerIdentifier',
-                'name': 'triggerId',
+                'name': 'triggerID',
                 'type': 'ViConstString'
             }
         ],
@@ -931,10 +931,10 @@ functions = {
                 'type': 'ViReal64'
             },
             {
-                'cppName': 'ensurePllLocked',
+                'cppName': 'ensurePLLLocked',
                 'direction': 'in',
                 'grpc_type': 'bool',
-                'name': 'ensurePllLocked',
+                'name': 'ensurePLLLocked',
                 'type': 'ViBoolean'
             },
             {
@@ -1302,11 +1302,11 @@ functions = {
                 'type': 'ViSession'
             },
             {
-                'cppName': 'triggerId',
+                'cppName': 'triggerID',
                 'direction': 'in',
                 'grpc_type': 'string',
                 'mapped-enum': 'DigitalEdgeScriptTriggerIdentifier',
-                'name': 'triggerId',
+                'name': 'triggerID',
                 'type': 'ViConstString'
             }
         ],
@@ -1546,11 +1546,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -1581,11 +1581,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -1616,11 +1616,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -1651,11 +1651,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -1686,11 +1686,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -1721,11 +1721,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -1973,10 +1973,10 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'script',
+                'cppName': 'Script',
                 'direction': 'out',
                 'grpc_type': 'string',
-                'name': 'script',
+                'name': 'Script',
                 'size': {
                     'mechanism': 'ivi-dance-with-a-twist',
                     'value': 'bufferSize',
@@ -2382,7 +2382,7 @@ functions = {
                 'grpc_type': 'nidevice_grpc.SessionInitializationBehavior',
                 'name': 'initializationBehavior',
                 'proto_only': True,
-                'type': 'ViInt32'
+                'type': 'int32'
             },
             {
                 'cppName': 'newSessionInitialized',
@@ -2428,11 +2428,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'newVi',
+                'cppName': 'vi',
                 'direction': 'out',
                 'grpc_name': 'vi',
                 'grpc_type': 'nidevice_grpc.Session',
-                'name': 'newVi',
+                'name': 'vi',
                 'type': 'ViSession'
             },
             {
@@ -2441,8 +2441,7 @@ functions = {
                 'get_last_error': 'deprecated',
                 'grpc_type': 'string',
                 'name': 'errorMessage',
-                'proto_only': True,
-                'type': 'ViString'
+                'type': 'ViChar[]'
             },
             {
                 'cppName': 'initializationBehavior',
@@ -2450,7 +2449,7 @@ functions = {
                 'grpc_type': 'nidevice_grpc.SessionInitializationBehavior',
                 'name': 'initializationBehavior',
                 'proto_only': True,
-                'type': 'ViInt32'
+                'type': 'int32'
             },
             {
                 'cppName': 'newSessionInitialized',
@@ -2984,11 +2983,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -3019,11 +3018,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -3055,11 +3054,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -3090,11 +3089,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -3126,11 +3125,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -3161,11 +3160,11 @@ functions = {
                 'type': 'ViConstString'
             },
             {
-                'cppName': 'attribute',
+                'cppName': 'attributeId',
                 'direction': 'in',
                 'grpc_name': 'attribute_id',
                 'grpc_type': 'NiRFSGAttribute',
-                'name': 'attribute',
+                'name': 'attributeId',
                 'type': 'ViAttr'
             },
             {
@@ -3478,7 +3477,7 @@ functions = {
             {
                 'cppName': 'numberOfSamples',
                 'determine_size_from': [
-                    'waveformDataArray'
+                    'wfmData'
                 ],
                 'direction': 'in',
                 'grpc_type': 'sint32',
@@ -3489,11 +3488,11 @@ functions = {
                 'type': 'ViInt32'
             },
             {
-                'cppName': 'waveformDataArray',
+                'cppName': 'wfmData',
                 'direction': 'in',
                 'grpc_name': 'wfm_data',
                 'grpc_type': 'repeated nidevice_grpc.NIComplexNumberF32',
-                'name': 'waveformDataArray',
+                'name': 'wfmData',
                 'size': {
                     'mechanism': 'len',
                     'value': 'numberOfSamples'
@@ -3530,7 +3529,7 @@ functions = {
             {
                 'cppName': 'numberOfSamples',
                 'determine_size_from': [
-                    'waveformDataArray'
+                    'wfmData'
                 ],
                 'direction': 'in',
                 'grpc_type': 'sint32',
@@ -3541,11 +3540,11 @@ functions = {
                 'type': 'ViInt32'
             },
             {
-                'cppName': 'waveformDataArray',
+                'cppName': 'wfmData',
                 'direction': 'in',
                 'grpc_name': 'wfm_data',
                 'grpc_type': 'repeated nidevice_grpc.NIComplexNumber',
-                'name': 'waveformDataArray',
+                'name': 'wfmData',
                 'size': {
                     'mechanism': 'len',
                     'value': 'numberOfSamples'
@@ -3582,7 +3581,7 @@ functions = {
             {
                 'cppName': 'numberOfSamples',
                 'determine_size_from': [
-                    'waveformDataArray'
+                    'wfmData'
                 ],
                 'direction': 'in',
                 'grpc_type': 'sint32',
@@ -3593,11 +3592,11 @@ functions = {
                 'type': 'ViInt32'
             },
             {
-                'cppName': 'waveformDataArray',
+                'cppName': 'wfmData',
                 'direction': 'in',
                 'grpc_name': 'wfm_data',
                 'grpc_type': 'repeated nidevice_grpc.NIComplexI16',
-                'name': 'waveformDataArray',
+                'name': 'wfmData',
                 'size': {
                     'mechanism': 'len',
                     'value': 'numberOfSamples'

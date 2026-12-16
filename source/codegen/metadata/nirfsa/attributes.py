@@ -670,6 +670,7 @@ attributes = {
     },
     1150080: {
         'codegen_method': 'public',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'DIGITIZER_DITHER_ENABLED',
         'resettable': True,
@@ -677,7 +678,7 @@ attributes = {
     },
     1150081: {
         'codegen_method': 'public',
-        'enum': 'Enabled',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'MECHANICAL_ATTENUATOR_ENABLED',
         'resettable': True,
@@ -883,7 +884,7 @@ attributes = {
     },
     1150112: {
         'codegen_method': 'public',
-        'enum': 'CalIfFilterSelection',
+        'enum': 'CalIFFilterSelection',
         'grpc_type': 'sint32',
         'name': 'CAL_IF_FILTER_SELECTION',
         'resettable': True,
@@ -1026,7 +1027,7 @@ attributes = {
     },
     1150132: {
         'codegen_method': 'public',
-        'enum': 'DownconverterPreselectorEnabled',
+        'enum': 'DownconverterPreselectorEnabledAttr',
         'grpc_type': 'sint32',
         'name': 'DOWNCONVERTER_PRESELECTOR_ENABLED',
         'resettable': True,
@@ -1041,7 +1042,7 @@ attributes = {
     },
     1150135: {
         'codegen_method': 'public',
-        'enum': 'LoYigMainCoilDrive',
+        'enum': 'LoYIGMainCoilDrive',
         'grpc_type': 'sint32',
         'name': 'LO_YIG_MAIN_COIL_DRIVE',
         'resettable': True,
@@ -1078,7 +1079,7 @@ attributes = {
     },
     1150141: {
         'codegen_method': 'public',
-        'enum': 'CalIfAttenTableSelection',
+        'enum': 'CalIFAttenTableSelection',
         'grpc_type': 'sint32',
         'name': 'CAL_IF_ATTENUATION_TABLE_SELECTION',
         'resettable': True,
@@ -1180,6 +1181,7 @@ attributes = {
     },
     1150161: {
         'codegen_method': 'public',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'IF_CONDITIONING_DOWN_CONVERSION_ENABLED',
         'resettable': True,
@@ -1246,6 +1248,7 @@ attributes = {
     },
     1150170: {
         'codegen_method': 'public',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'INPUT_ISOLATION_ENABLED',
         'resettable': True,
@@ -1253,6 +1256,7 @@ attributes = {
     },
     1150172: {
         'codegen_method': 'public',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'CONTIGUOUS_MULTIRECORD',
         'resettable': True,
@@ -1360,6 +1364,7 @@ attributes = {
     },
     1150187: {
         'codegen_method': 'public',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'LO_PLL_FRACTIONAL_MODE_ENABLED',
         'resettable': True,
@@ -1374,6 +1379,7 @@ attributes = {
     },
     1150189: {
         'codegen_method': 'public',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'SYNC_REF_TRIGGER_DELAY_ENABLED',
         'resettable': True,
@@ -1417,6 +1423,7 @@ attributes = {
     },
     1150196: {
         'codegen_method': 'public',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'REF_TRIGGER_OSP_DELAY_ENABLED',
         'resettable': True,
@@ -1452,7 +1459,7 @@ attributes = {
     },
     1150207: {
         'codegen_method': 'public',
-        'enum': 'Enabled',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'LOW_FREQUENCY_BYPASS_ENABLED',
         'resettable': True,
@@ -1489,7 +1496,7 @@ attributes = {
     },
     1150215: {
         'codegen_method': 'public',
-        'enum': 'RfLbSigCondPathSel',
+        'enum': 'RfLBSigCondPathSel',
         'grpc_type': 'sint32',
         'name': 'CAL_RF_LOWBAND_SIGNAL_CONDITIONING_PATH_SELECTION',
         'resettable': True,
@@ -1603,6 +1610,7 @@ attributes = {
     },
     1150235: {
         'codegen_method': 'public',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'LO2_EXPORT_ENABLED',
         'resettable': True,
@@ -1644,6 +1652,7 @@ attributes = {
     },
     1150256: {
         'codegen_method': 'public',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'ALLOW_OUT_OF_SPECIFICATION_USER_SETTINGS',
         'resettable': True,
@@ -1694,7 +1703,7 @@ attributes = {
     },
     1150298: {
         'codegen_method': 'public',
-        'enum': 'Unspecified',
+        'enum': 'UnspecifiedAttr',
         'grpc_type': 'sint32',
         'name': 'RF_OUT_LO_EXPORT_ENABLED',
         'resettable': True,
@@ -1702,6 +1711,7 @@ attributes = {
     },
     1150299: {
         'codegen_method': 'public',
+        'enum': 'EnabledAttr',
         'grpc_type': 'sint32',
         'name': 'LO_OUT_EXPORT_CONFIGURE_FROM_RFSG',
         'resettable': True,

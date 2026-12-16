@@ -27,6 +27,18 @@ config = {
                     'grpc_type': 'double',
                     'name': 'gain',
                     'type': 'ViReal64'
+                },
+                {
+                    'grpc_type': 'double',
+                    'include_in_proto': False,
+                    'name': 'reserved1',
+                    'type': 'ViReal64'
+                },
+                {
+                    'grpc_type': 'double',
+                    'include_in_proto': False,
+                    'name': 'reserved2',
+                    'type': 'ViReal64'
                 }
             ],
             'grpc_name': 'CoefficientInfo',
@@ -63,6 +75,18 @@ config = {
                     'grpc_type': 'double',
                     'name': 'gain',
                     'type': 'ViReal64'
+                },
+                {
+                    'grpc_type': 'double',
+                    'include_in_proto': False,
+                    'name': 'reserved1',
+                    'type': 'ViReal64'
+                },
+                {
+                    'grpc_type': 'double',
+                    'include_in_proto': False,
+                    'name': 'reserved2',
+                    'type': 'ViReal64'
                 }
             ],
             'grpc_name': 'WaveformInfo',
@@ -84,6 +108,36 @@ config = {
                     'grpc_type': 'sint32',
                     'name': 'numberOfSpectralLines',
                     'type': 'ViInt32'
+                },
+                {
+                    'grpc_type': 'double',
+                    'include_in_proto': False,
+                    'name': 'reserved1',
+                    'type': 'ViReal64'
+                },
+                {
+                    'grpc_type': 'double',
+                    'include_in_proto': False,
+                    'name': 'reserved2',
+                    'type': 'ViReal64'
+                },
+                {
+                    'grpc_type': 'double',
+                    'include_in_proto': False,
+                    'name': 'reserved3',
+                    'type': 'ViReal64'
+                },
+                {
+                    'grpc_type': 'double',
+                    'include_in_proto': False,
+                    'name': 'reserved4',
+                    'type': 'ViReal64'
+                },
+                {
+                    'grpc_type': 'double',
+                    'include_in_proto': False,
+                    'name': 'reserved5',
+                    'type': 'ViReal64'
                 }
             ],
             'grpc_name': 'SpectrumInfo',
@@ -110,7 +164,7 @@ config = {
             }
         }
     },
-    'linux_rt_support': True,
+    'linux_rt_support': False,
     'module_name': 'nirfsa',
     'namespace_component': 'nirfsa',
     'service_class_prefix': 'NiRFSA',

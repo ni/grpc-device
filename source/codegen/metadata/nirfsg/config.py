@@ -33,7 +33,7 @@ config = {
             }
         }
     },
-    'linux_rt_support': True,
+    'linux_rt_support': False,
     'module_name': 'nirfsg',
     'namespace_component': 'nirfsg',
     'service_class_prefix': 'NiRFSG',

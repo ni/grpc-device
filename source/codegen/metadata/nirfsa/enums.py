@@ -81,7 +81,7 @@ enums = {
             }
         ]
     },
-    'CalIfAttenTableSelection': {
+    'CalIFAttenTableSelection': {
         'codegen_method': 'public',
         'values': [
             {
@@ -94,7 +94,7 @@ enums = {
             }
         ]
     },
-    'CalIfFilterSelection': {
+    'CalIFFilterSelection': {
         'codegen_method': 'public',
         'values': [
             {
@@ -400,32 +400,32 @@ enums = {
             }
         ]
     },
-    'DownconverterPreselectorEnabled': {
+    'DownconverterPreselectorEnabledAttr': {
         'codegen_method': 'public',
         'values': [
             {
-                'name': 'ATTR_DISABLED',
+                'name': 'DISABLED',
                 'value': 2600
             },
             {
-                'name': 'ATTR_ENABLED_WHEN_IN_SIGNAL_PATH',
+                'name': 'ENABLED_WHEN_IN_SIGNAL_PATH',
                 'value': 2601
             },
             {
-                'name': 'ATTR_ENABLED',
+                'name': 'ENABLED',
                 'value': 2602
             }
         ]
     },
-    'Enabled': {
+    'EnabledAttr': {
         'codegen_method': 'public',
         'values': [
             {
-                'name': 'ATTR_DISABLED',
+                'name': 'DISABLED',
                 'value': 1900
             },
             {
-                'name': 'ATTR_ENABLED',
+                'name': 'ENABLED',
                 'value': 1901
             }
         ]
@@ -744,7 +744,7 @@ enums = {
             }
         ]
     },
-    'LoYigMainCoilDrive': {
+    'LoYIGMainCoilDrive': {
         'codegen_method': 'public',
         'values': [
             {
@@ -1855,7 +1855,7 @@ enums = {
             }
         ]
     },
-    'RfLbSigCondPathSel': {
+    'RfLBSigCondPathSel': {
         'codegen_method': 'public',
         'values': [
             {
@@ -2218,19 +2218,19 @@ enums = {
             }
         ]
     },
-    'Unspecified': {
+    'UnspecifiedAttr': {
         'codegen_method': 'public',
         'values': [
             {
-                'name': 'ATTR_DISABLED',
+                'name': 'DISABLED',
                 'value': 1900
             },
             {
-                'name': 'ATTR_ENABLED',
+                'name': 'ENABLED',
                 'value': 1901
             },
             {
-                'name': 'ATTR_UNSPECIFIED',
+                'name': 'UNSPECIFIED',
                 'value': 1902
             }
         ]

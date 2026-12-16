@@ -225,7 +225,6 @@ attributes = {
     },
     1150008: {
         'codegen_method': 'public',
-        'enum': 'EnableValues',
         'grpc_type': 'sint32',
         'name': 'AUTOMATIC_THERMAL_CORRECTION',
         'resettable': True,
@@ -269,7 +268,6 @@ attributes = {
     },
     1150014: {
         'codegen_method': 'public',
-        'enum': 'EnableValues',
         'grpc_type': 'sint32',
         'name': 'ALLOW_OUT_OF_SPECIFICATION_USER_SETTINGS',
         'resettable': True,
@@ -537,6 +535,7 @@ attributes = {
     },
     1150054: {
         'codegen_method': 'public',
+        'enum': 'TriggerSource',
         'grpc_type': 'string',
         'name': 'DIGITAL_LEVEL_SCRIPT_TRIGGER_SOURCE',
         'resettable': True,
@@ -717,7 +716,7 @@ attributes = {
     },
     1150081: {
         'codegen_method': 'public',
-        'enum': 'IQOffsetUnits',
+        'enum': 'IqOffsetUnits',
         'grpc_type': 'sint32',
         'name': 'IQ_OFFSET_UNITS',
         'resettable': True,
@@ -892,7 +891,7 @@ attributes = {
     },
     1150118: {
         'codegen_method': 'public',
-        'enum': 'YIGMainCoil',
+        'enum': 'YigMainCoil',
         'grpc_type': 'sint32',
         'name': 'YIG_MAIN_COIL_DRIVE',
         'resettable': True,
@@ -964,6 +963,7 @@ attributes = {
     },
     1150133: {
         'codegen_method': 'public',
+        'enum': 'LoopBandwidth',
         'grpc_type': 'sint32',
         'name': 'REF_PLL_BANDWIDTH',
         'resettable': True,
@@ -1043,7 +1043,7 @@ attributes = {
     },
     1150146: {
         'codegen_method': 'public',
-        'enum': 'IQOutPortTermConfig',
+        'enum': 'IqOutPortTermConfig',
         'grpc_type': 'sint32',
         'name': 'IQ_OUT_PORT_TERMINAL_CONFIGURATION',
         'resettable': True,
@@ -1165,7 +1165,7 @@ attributes = {
     },
     1150165: {
         'codegen_method': 'public',
-        'enum': 'AnalogModulationFmNarrowbandIntegrator',
+        'enum': 'AnalogModulationFMNarrowbandIntegrator',
         'grpc_type': 'sint32',
         'name': 'ANALOG_MODULATION_FM_NARROWBAND_INTEGRATOR',
         'resettable': True,
@@ -1259,7 +1259,7 @@ attributes = {
     },
     1150191: {
         'codegen_method': 'public',
-        'enum': 'AnalogModulationFmBand',
+        'enum': 'AnalogModulationFMBand',
         'grpc_type': 'sint32',
         'name': 'ANALOG_MODULATION_FM_BAND',
         'resettable': True,
@@ -1267,7 +1267,7 @@ attributes = {
     },
     1150192: {
         'codegen_method': 'public',
-        'enum': 'AnalogModulationPmMode',
+        'enum': 'AnalogModulationPMMode',
         'grpc_type': 'sint32',
         'name': 'ANALOG_MODULATION_PM_MODE',
         'resettable': True,
@@ -1436,7 +1436,7 @@ attributes = {
     },
     1150243: {
         'codegen_method': 'public',
-        'enum': 'RFInLoExportEnabled',
+        'enum': 'RfInLoExportEnabled',
         'grpc_type': 'sint32',
         'name': 'RF_IN_LO_EXPORT_ENABLED',
         'resettable': True,

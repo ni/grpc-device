@@ -1,5 +1,4 @@
 from .functions import functions
-from .functions_addon import functions_override_metadata
 from .attributes import attributes
 from .enums import enums
 from .enums_addon import enums_validation_suppressions
@@ -12,5 +11,3 @@ metadata = {
     "enums_validation_suppressions": enums_validation_suppressions,
     "config" : config
 }
-
-metadata['functions'].update(functions_override_metadata)
