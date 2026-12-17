@@ -9,7 +9,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+permissions: {}
+
 jobs:
   run_ci:
     name: Run CI
-    uses: ./.github/workflows/ci.yml
+    uses: $/.github/workflows/ci.yml
+    permissions:
+      contents: write
+      checks: write
+      pull-requests: write
+      security-events: write

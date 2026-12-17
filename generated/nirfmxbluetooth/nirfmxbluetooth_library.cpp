@@ -105,6 +105,9 @@ NiRFmxBluetoothLibrary::NiRFmxBluetoothLibrary(std::shared_ptr<nidevice_grpc::Sh
   function_pointers_.Initiate = reinterpret_cast<InitiatePtr>(shared_library_->get_function_pointer("RFmxBT_Initiate"));
   function_pointers_.ModAccCfgAveraging = reinterpret_cast<ModAccCfgAveragingPtr>(shared_library_->get_function_pointer("RFmxBT_ModAccCfgAveraging"));
   function_pointers_.ModAccCfgBurstSynchronizationType = reinterpret_cast<ModAccCfgBurstSynchronizationTypePtr>(shared_library_->get_function_pointer("RFmxBT_ModAccCfgBurstSynchronizationType"));
+  function_pointers_.ModAccCfgReferenceWaveform = reinterpret_cast<ModAccCfgReferenceWaveformPtr>(shared_library_->get_function_pointer("RFmxBT_ModAccCfgReferenceWaveform"));
+  function_pointers_.ModAccCfgReferenceWaveformInterleavedIQ = reinterpret_cast<ModAccCfgReferenceWaveformInterleavedIQPtr>(shared_library_->get_function_pointer("RFmxBT_ModAccCfgReferenceWaveform"));
+  function_pointers_.ModAccCfgReferenceWaveformSplit = reinterpret_cast<ModAccCfgReferenceWaveformSplitPtr>(shared_library_->get_function_pointer("RFmxBT_ModAccCfgReferenceWaveformSplit"));
   function_pointers_.ModAccFetchCSDetrendedPhaseTrace = reinterpret_cast<ModAccFetchCSDetrendedPhaseTracePtr>(shared_library_->get_function_pointer("RFmxBT_ModAccFetchCSDetrendedPhaseTrace"));
   function_pointers_.ModAccFetchCSToneTrace = reinterpret_cast<ModAccFetchCSToneTracePtr>(shared_library_->get_function_pointer("RFmxBT_ModAccFetchCSToneTrace"));
   function_pointers_.ModAccFetchConstellationTrace = reinterpret_cast<ModAccFetchConstellationTracePtr>(shared_library_->get_function_pointer("RFmxBT_ModAccFetchConstellationTrace"));
@@ -806,6 +809,30 @@ int32 NiRFmxBluetoothLibrary::ModAccCfgBurstSynchronizationType(niRFmxInstrHandl
     throw nidevice_grpc::LibraryLoadException("Could not find RFmxBT_ModAccCfgBurstSynchronizationType.");
   }
   return function_pointers_.ModAccCfgBurstSynchronizationType(instrumentHandle, selectorString, burstSynchronizationType);
+}
+
+int32 NiRFmxBluetoothLibrary::ModAccCfgReferenceWaveform(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 x0, float64 dx, NIComplexSingle referenceWaveform[], int32 arraySize)
+{
+  if (!function_pointers_.ModAccCfgReferenceWaveform) {
+    throw nidevice_grpc::LibraryLoadException("Could not find RFmxBT_ModAccCfgReferenceWaveform.");
+  }
+  return function_pointers_.ModAccCfgReferenceWaveform(instrumentHandle, selectorString, x0, dx, referenceWaveform, arraySize);
+}
+
+int32 NiRFmxBluetoothLibrary::ModAccCfgReferenceWaveformInterleavedIQ(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 x0, float64 dx, float32 referenceWaveform[], int32 arraySize)
+{
+  if (!function_pointers_.ModAccCfgReferenceWaveformInterleavedIQ) {
+    throw nidevice_grpc::LibraryLoadException("Could not find RFmxBT_ModAccCfgReferenceWaveform.");
+  }
+  return function_pointers_.ModAccCfgReferenceWaveformInterleavedIQ(instrumentHandle, selectorString, x0, dx, reinterpret_cast<NIComplexSingle*>(referenceWaveform), arraySize/2);
+}
+
+int32 NiRFmxBluetoothLibrary::ModAccCfgReferenceWaveformSplit(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 x0, float64 dx, float32 referenceWaveformI[], float32 referenceWaveformQ[], int32 arraySize)
+{
+  if (!function_pointers_.ModAccCfgReferenceWaveformSplit) {
+    throw nidevice_grpc::LibraryLoadException("Could not find RFmxBT_ModAccCfgReferenceWaveformSplit.");
+  }
+  return function_pointers_.ModAccCfgReferenceWaveformSplit(instrumentHandle, selectorString, x0, dx, referenceWaveformI, referenceWaveformQ, arraySize);
 }
 
 int32 NiRFmxBluetoothLibrary::ModAccFetchCSDetrendedPhaseTrace(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, float64* x0, float64* dx, float32 csDetrendedPhase[], int32 arraySize, int32* actualArraySize)

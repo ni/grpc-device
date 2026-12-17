@@ -634,19 +634,6 @@ enums = {
             }
         ]
     },
-    'ModAccMeasurementSlotType': {
-        'enum-value-prefix': 'MODACC_MEASUREMENT_SLOT_TYPE',
-        'values': [
-            {
-                'name': 'TRAFFIC',
-                'value': 0
-            },
-            {
-                'name': 'PILOT',
-                'value': 1
-            }
-        ]
-    },
     'ModAccRrcFilterEnabled': {
         'enum-value-prefix': 'MODACC_RRC_FILTER_ENABLED',
         'values': [
@@ -839,7 +826,7 @@ enums = {
             }
         ]
     },
-    'PvtRRCFilterEnabled': {
+    'PvtRrcFilterEnabled': {
         'values': [
             {
                 'name': 'FALSE',

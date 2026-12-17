@@ -10866,6 +10866,37 @@ functions = {
         ],
         'returns': 'int32'
     },
+    'LockMeasurementResults': {
+        'parameters': [
+            {
+                'direction': 'in',
+                'grpc_name': 'instrument',
+                'name': 'instrumentHandle',
+                'type': 'niRFmxInstrHandle'
+            },
+            {
+                'direction': 'in',
+                'name': 'selectorString',
+                'type': 'char[]'
+            },
+            {
+                'direction': 'in',
+                'name': 'timeout',
+                'type': 'float64'
+            },
+            {
+                'direction': 'out',
+                'name': 'totalAveragingCount',
+                'type': 'int32'
+            },
+            {
+                'direction': 'out',
+                'name': 'completedAveragingCount',
+                'type': 'int32'
+            }
+        ],
+        'returns': 'int32'
+    },
     'MarkerCfgBandSpan': {
         'parameters': [
             {
@@ -18317,6 +18348,22 @@ functions = {
                 'direction': 'out',
                 'name': 'minimumPower',
                 'type': 'float64'
+            }
+        ],
+        'returns': 'int32'
+    },
+    'UnlockMeasurementResults': {
+        'parameters': [
+            {
+                'direction': 'in',
+                'grpc_name': 'instrument',
+                'name': 'instrumentHandle',
+                'type': 'niRFmxInstrHandle'
+            },
+            {
+                'direction': 'in',
+                'name': 'selectorString',
+                'type': 'char[]'
             }
         ],
         'returns': 'int32'

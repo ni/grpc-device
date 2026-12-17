@@ -712,9 +712,10 @@
 #define NIRFSG_VAL_PORT2_TOWARDS_DUT            24001
 
 /*- Values for NIRFSG_ATTR_DEEMBEDDING_TYPE attribute -*/
-#define NIRFSG_VAL_DEEMBEDDING_TYPE_NONE        25000
-#define NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR      25001
-#define NIRFSG_VAL_DEEMBEDDING_TYPE_VECTOR      25002
+#define NIRFSG_VAL_DEEMBEDDING_TYPE_NONE                         25000
+#define NIRFSG_VAL_DEEMBEDDING_TYPE_SCALAR                       25001
+#define NIRFSG_VAL_DEEMBEDDING_TYPE_VECTOR                       25002
+#define NIRFSG_VAL_DEEMBEDDING_TYPE_AMPLITUDE_FLATNESS           25003
 
 /*- Values for niRFSG_ConfigureDeembeddingTableInterpolationLinear -*/
 #define NIRFSG_VAL_LINEAR_INTERPOLATION_FORMAT_REAL_AND_IMAGINARY      26000
@@ -1535,6 +1536,14 @@ ViStatus _VI_FUNC niRFSG_DeleteDeembeddingTable(
 
 ViStatus _VI_FUNC niRFSG_DeleteAllDeembeddingTables(
    ViSession vi);
+
+ViStatus _VI_FUNC niRFSG_EnableCalibrationPlane(
+   ViSession vi,
+   ViConstString channelName);
+
+ViStatus _VI_FUNC niRFSG_DisableCalibrationPlane(
+   ViSession vi,
+   ViConstString channelName);
 
 ViStatus _VI_FUNC niRFSG_ConfigureDeembeddingTableInterpolationNearest
 (

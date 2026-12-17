@@ -12,27 +12,28 @@ Indicates the most recent driver version used to test builds of the current sour
 |NI Driver|Version Tested (Windows)|Version Tested (Linux) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Version Tested (Linux RT)|
 | :------------------------ | :------------ | :------------ | :------------ |
 | FPGA Interface            | 2024 Q2       | 2024 Q2       | 2024 Q2       |
-| NI-DAQmx                  | 2026 Q1       | 2026 Q1       | 2026 Q1       |
+| NI-DAQmx                  | 2026 Q4       | 2026 Q4       | 2026 Q4       |
 | NI-DCPower                | 2023 Q1       | 2023 Q1       | 2023 Q1       |
 | NI-Digital Pattern Driver | 2023 Q1       | Not Supported | Not Supported |
 | NI-DMM                    | 2025 Q4       | 2025 Q4       | 2025 Q4       |
 | NI-FGEN                   | 2023 Q1       | 2023 Q1       | 2023 Q1       |
-| NI-RFmx Bluetooth         | 2026 Q3       | Not Supported | Not Supported |
+| NI-RFmx Bluetooth         | 2027 Q1       | Not Supported | Not Supported |
 | NI-RFmx BluetoothGen      | 2026 Q3       | Not Supported | Not Supported |
-| NI-RFmx CDMA2k            | 2025 Q1       | Not Supported | Not Supported |
-| NI-RFmx Demod             | 2026 Q3       | Not Supported | Not Supported |
-| NI-RFmx GSM               | 2025 Q1       | Not Supported | Not Supported |
-| NI-RFmx LTE               | 2026 Q3       | Not Supported | Not Supported |
+| NI-RFmx CDMA2k            | 2027 Q1       | Not Supported | Not Supported |
+| NI-RFmx Demod             | 2027 Q1       | Not Supported | Not Supported |
+| NI-RFmx EVDO              | 2027 Q1       | Not Supported | Not Supported |
+| NI-RFmx GSM               | 2026 Q4       | Not Supported | Not Supported |
+| NI-RFmx LTE               | 2026 Q4       | Not Supported | Not Supported |
 | NI-RFmx Pulse             | 2026 Q3       | Not Supported | Not Supported |
-| NI-RFmx NR                | 2026 Q3       | Not Supported | Not Supported |
-| NI-RFmx SpecAn            | 2025 Q4       | Not Supported | Not Supported |
-| NI-RFmx TD-SCDMA          | 2025 Q1       | Not Supported | Not Supported |
-| NI-RFmx VNA               | 2026 Q3       | Not Supported | Not Supported |
-| NI-RFmx WCDMA             | 2025 Q1       | Not Supported | Not Supported |
-| NI-RFmx WLAN              | 2026 Q3       | Not Supported | Not Supported |
+| NI-RFmx NR                | 2027 Q1       | Not Supported | Not Supported |
+| NI-RFmx SpecAn            | 2027 Q1       | Not Supported | Not Supported |
+| NI-RFmx TD-SCDMA          | 2027 Q1       | Not Supported | Not Supported |
+| NI-RFmx VNA               | 2026 Q4       | Not Supported | Not Supported |
+| NI-RFmx WCDMA             | 2027 Q1       | Not Supported | Not Supported |
+| NI-RFmx WLAN              | 2027 Q1       | Not Supported | Not Supported |
 | NI-RFmx WLANGen           | 2026 Q2       | Not Supported | Not Supported |
-| NI-RFSA                   | 2026 Q2       | 2026 Q2       | 2026 Q2       |
-| NI-RFSG                   | 2025 Q3       | 2025 Q3       | 2025 Q3       |
+| NI-RFSA                   | 2026 Q4       | 2026 Q4       | 2026 Q4       |
+| NI-RFSG                   | 2026 Q4       | 2026 Q4       | 2026 Q4       |
 | NI-SCOPE                  | 2023 Q2       | 2023 Q2       | 2023 Q2       |
 | NI-SWITCH                 | 2023 Q1       | 2023 Q1       | 2023 Q1       |
 | NI-TClk                   | 2023 Q1       | 2023 Q1       | 2023 Q1       |
@@ -156,6 +157,38 @@ Example configuration for remote access:
 }
 ```
 
+### Sideband Address Support
+
+When moniker streaming with sideband support is enabled, the server also listens on a separate TCP port for sideband socket connections. The `"sideband_address"` and `"sideband_port"` fields set where it listens. The server also sends this address and port to clients in the `connection_url` field of `BeginSidebandStream` responses, so `"sideband_address"` must be an address that clients can reach.
+
+| `"sideband_address"` | Effect |
+|---------|--------|
+| Not specified, `"localhost"`, or `"127.0.0.1"` | Listen on loopback only (local connections) |
+| An IPv4 address or host name, for example `"192.168.1.10"` | Listen on that address only (remote connections to that address) |
+| `"0.0.0.0"` | Listen on all interfaces |
+
+`"sideband_port"` defaults to `50055`. The sideband listener is IPv4 only. `"[::1]"` and `"[::]"` are accepted and listen on loopback and all interfaces, respectively. Use an IPv4 address or host name, because the C++ sideband client cannot parse an IPv6 address in `connection_url`.
+
+If the sideband listener cannot start (for example, the port is in use, `"sideband_address"` does not resolve, or it is an IPv6 address other than `"[::1]"` or `"[::]"`), the server prints an error but keeps running. `BeginSidebandStream` still succeeds, but clients cannot connect to the returned `connection_url`, and later `BeginSidebandStream` calls block until the server restarts.
+
+**Default behavior by version:**
+
+- **Versions < 2.21:** The sideband listener always listened on all interfaces, whatever `"sideband_address"` was set to. If no `"sideband_address"` field was specified, clients were still told to connect to `localhost`.
+- **Versions >= 2.21:** The sideband listener listens only on the address in `"sideband_address"`, and defaults to loopback. To allow remote sideband clients, set `"sideband_address"` to an address of the server machine that clients can reach.
+
+`"0.0.0.0"` makes the port reachable from other machines, but the server also sends that address to clients, and clients cannot connect to it. Use a specific address for remote clients.
+
+Example configuration for remote sideband access:
+```json
+{
+   "port": 31763,
+   "address": "[::]",
+   "sideband_address": "192.168.1.10",
+   "sideband_port": 50055,
+   "security": "..."
+}
+```
+
 ### Licensing behaviour
 
 If you are using gRPC to control a licensed software, e.g. RFmx, the license checkout will happen on the machine running the gRPC server, not in the client side. As the license check-in happens, when the process which requested the license terminates, you need to close the gRPC server application to return the license. 
@@ -191,3 +224,17 @@ With this setting the server reads TLS configuration at startup from the per-ser
 If `"security": "ni-tls-config"` is configured but the `ni-tls-config` library is not installed, the server logs an error and exits instead of starting insecurely.
 
 Once `ni-tls-config` is enabled, use NI Hardware Configuration Utility on each client machine to configure the desired security settings.
+
+### Audit Logging
+
+The server logs audit messages to the Windows Event Log and Linux Syslog. On Windows, events are logged from the `ni-grpc-device-server` source. These events will be automatically placed under the default Application log (seen under the Windows folder in the Event Viewer app). It is recommended to add the following registry key to properly register it as a source:
+
+`HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\EventLog\National Instruments\ni-grpc-device-server`
+
+Then add the following values:
+  - `EventMessageFile (REG_EXPAND_SZ): %systemroot%\System32\mscoree.dll`
+  - `TypesSupported (REG_DWORD): 7`
+
+This recommendation is taken directly from [spdlog's documentation](https://github.com/gabime/spdlog/blob/v1.x/include/spdlog/sinks/win_eventlog_sink.h).
+
+NI's official installer for `grpc-device` automatically sets this registry key. This installer is included with installations of InstrumentStudio, several MI drivers, and more.

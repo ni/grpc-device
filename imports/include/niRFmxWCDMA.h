@@ -2,7 +2,7 @@
 /****************************************************************************************************
 *          National Instruments RFmx WCDMA
 *----------------------------------------------------------------------------------------------------
-*   Copyright(c) National Instruments 2021.  All Rights Reserved.
+*   Copyright(c) National Instruments 2027.  All Rights Reserved.
 *----------------------------------------------------------------------------------------------------
 *
 * Title:    niRFmxWCDMA.h
@@ -19,6 +19,38 @@
 
 #include "niRFmxInstr.h"
 
+#define RFMXWCDMA_ATTR_SELECTED_PORTS                                                 0x00500ffd
+#define RFMXWCDMA_ATTR_CENTER_FREQUENCY                                               0x00500001
+#define RFMXWCDMA_ATTR_REFERENCE_LEVEL                                                0x00500002
+#define RFMXWCDMA_ATTR_EXTERNAL_ATTENUATION                                           0x00500003
+#define RFMXWCDMA_ATTR_REFERENCE_LEVEL_HEADROOM                                       0x00500ffc
+#define RFMXWCDMA_ATTR_TRIGGER_TYPE                                                   0x00500004
+#define RFMXWCDMA_ATTR_DIGITAL_EDGE_TRIGGER_SOURCE                                    0x00500005
+#define RFMXWCDMA_ATTR_DIGITAL_EDGE_TRIGGER_EDGE                                      0x00500006
+#define RFMXWCDMA_ATTR_IQ_POWER_EDGE_TRIGGER_SOURCE                                   0x00500007
+#define RFMXWCDMA_ATTR_IQ_POWER_EDGE_TRIGGER_LEVEL                                    0x00500008
+#define RFMXWCDMA_ATTR_IQ_POWER_EDGE_TRIGGER_LEVEL_TYPE                               0x00500fff
+#define RFMXWCDMA_ATTR_IQ_POWER_EDGE_TRIGGER_SLOPE                                    0x00500009
+#define RFMXWCDMA_ATTR_TRIGGER_DELAY                                                  0x0050000a
+#define RFMXWCDMA_ATTR_TRIGGER_MINIMUM_QUIET_TIME_MODE                                0x0050000b
+#define RFMXWCDMA_ATTR_TRIGGER_MINIMUM_QUIET_TIME_DURATION                            0x0050000c
+#define RFMXWCDMA_ATTR_LINK_DIRECTION                                                 0x0050000d
+#define RFMXWCDMA_ATTR_BAND                                                           0x00500020
+#define RFMXWCDMA_ATTR_NUMBER_OF_CARRIERS                                             0x0050000e
+#define RFMXWCDMA_ATTR_CARRIER_FREQUENCY                                              0x0050000f
+#define RFMXWCDMA_ATTR_CHANNEL_CONFIGURATION_MODE                                     0x00500010
+#define RFMXWCDMA_ATTR_NUMBER_OF_CHANNELS                                             0x00500014
+#define RFMXWCDMA_ATTR_SPREADING_FACTOR                                               0x00500015
+#define RFMXWCDMA_ATTR_SPREADING_CODE                                                 0x00500016
+#define RFMXWCDMA_ATTR_MODULATION_TYPE                                                0x00500017
+#define RFMXWCDMA_ATTR_BRANCH                                                         0x00500018
+#define RFMXWCDMA_ATTR_UPLINK_TEST_MODEL                                              0x00500019
+#define RFMXWCDMA_ATTR_DOWNLINK_TEST_MODEL                                            0x0050001a
+#define RFMXWCDMA_ATTR_UPLINK_SCRAMBLING_TYPE                                         0x0050001b
+#define RFMXWCDMA_ATTR_UPLINK_SCRAMBLING_CODE                                         0x0050001c
+#define RFMXWCDMA_ATTR_DOWNLINK_SCRAMBLING_TYPE                                       0x0050001d
+#define RFMXWCDMA_ATTR_DOWNLINK_SCRAMBLING_PRIMARY_CODE                               0x0050001e
+#define RFMXWCDMA_ATTR_DOWNLINK_SCRAMBLING_SECONDARY_CODE                             0x0050001f
 #define RFMXWCDMA_ATTR_MODACC_MEASUREMENT_ENABLED                                     0x00511000
 #define RFMXWCDMA_ATTR_MODACC_SYNCHRONIZATION_MODE                                    0x00511002
 #define RFMXWCDMA_ATTR_MODACC_MEASUREMENT_OFFSET                                      0x00511003
@@ -61,6 +93,7 @@
 #define RFMXWCDMA_ATTR_MODACC_RESULTS_DETECTED_SPREADING_CODE                         0x00511027
 #define RFMXWCDMA_ATTR_MODACC_RESULTS_DETECTED_MODULATION_TYPE                        0x00511028
 #define RFMXWCDMA_ATTR_MODACC_RESULTS_DETECTED_BRANCH                                 0x00511029
+#define RFMXWCDMA_ATTR_MODACC_RESULTS_MULTI_CARRIER_IQ_ORIGIN_OFFSET                  0x0051102f
 #define RFMXWCDMA_ATTR_ACP_MEASUREMENT_ENABLED                                        0x00501000
 #define RFMXWCDMA_ATTR_ACP_CARRIER_INTEGRATION_BANDWIDTH                              0x00501005
 #define RFMXWCDMA_ATTR_ACP_NUMBER_OF_OFFSETS                                          0x00501008
@@ -78,9 +111,13 @@
 #define RFMXWCDMA_ATTR_ACP_AVERAGING_ENABLED                                          0x00501016
 #define RFMXWCDMA_ATTR_ACP_AVERAGING_COUNT                                            0x00501015
 #define RFMXWCDMA_ATTR_ACP_AVERAGING_TYPE                                             0x00501018
+#define RFMXWCDMA_ATTR_ACP_FFT_OVERLAP_MODE                                           0x0050103a
+#define RFMXWCDMA_ATTR_ACP_FFT_OVERLAP                                                0x0050103b
 #define RFMXWCDMA_ATTR_ACP_IF_OUTPUT_POWER_OFFSET_AUTO                                0x00501034
 #define RFMXWCDMA_ATTR_ACP_NEAR_IF_OUTPUT_POWER_OFFSET                                0x00501035
 #define RFMXWCDMA_ATTR_ACP_FAR_IF_OUTPUT_POWER_OFFSET                                 0x00501036
+#define RFMXWCDMA_ATTR_ACP_SEQUENTIAL_FFT_SIZE                                        0x00501039
+#define RFMXWCDMA_ATTR_ACP_AMPLITUDE_CORRECTION_TYPE                                  0x00501038
 #define RFMXWCDMA_ATTR_ACP_ALL_TRACES_ENABLED                                         0x00501021
 #define RFMXWCDMA_ATTR_ACP_NUMBER_OF_ANALYSIS_THREADS                                 0x00501014
 #define RFMXWCDMA_ATTR_ACP_RESULTS_TOTAL_CARRIER_POWER                                0x00501022
@@ -100,6 +137,7 @@
 #define RFMXWCDMA_ATTR_CHP_AVERAGING_ENABLED                                          0x00503007
 #define RFMXWCDMA_ATTR_CHP_AVERAGING_COUNT                                            0x00503006
 #define RFMXWCDMA_ATTR_CHP_AVERAGING_TYPE                                             0x00503009
+#define RFMXWCDMA_ATTR_CHP_AMPLITUDE_CORRECTION_TYPE                                  0x0050301b
 #define RFMXWCDMA_ATTR_CHP_ALL_TRACES_ENABLED                                         0x00503014
 #define RFMXWCDMA_ATTR_CHP_NUMBER_OF_ANALYSIS_THREADS                                 0x00503003
 #define RFMXWCDMA_ATTR_CHP_RESULTS_TOTAL_CARRIER_POWER                                0x00503018
@@ -115,6 +153,7 @@
 #define RFMXWCDMA_ATTR_OBW_AVERAGING_ENABLED                                          0x00506007
 #define RFMXWCDMA_ATTR_OBW_AVERAGING_COUNT                                            0x00506006
 #define RFMXWCDMA_ATTR_OBW_AVERAGING_TYPE                                             0x00506009
+#define RFMXWCDMA_ATTR_OBW_AMPLITUDE_CORRECTION_TYPE                                  0x0050601a
 #define RFMXWCDMA_ATTR_OBW_ALL_TRACES_ENABLED                                         0x00506012
 #define RFMXWCDMA_ATTR_OBW_NUMBER_OF_ANALYSIS_THREADS                                 0x00506003
 #define RFMXWCDMA_ATTR_OBW_RESULTS_OCCUPIED_BANDWIDTH                                 0x00506013
@@ -134,6 +173,7 @@
 #define RFMXWCDMA_ATTR_SEM_AVERAGING_ENABLED                                          0x0050801f
 #define RFMXWCDMA_ATTR_SEM_AVERAGING_COUNT                                            0x0050801e
 #define RFMXWCDMA_ATTR_SEM_AVERAGING_TYPE                                             0x00508021
+#define RFMXWCDMA_ATTR_SEM_AMPLITUDE_CORRECTION_TYPE                                  0x0050804c
 #define RFMXWCDMA_ATTR_SEM_ALL_TRACES_ENABLED                                         0x00508027
 #define RFMXWCDMA_ATTR_SEM_NUMBER_OF_ANALYSIS_THREADS                                 0x0050801d
 #define RFMXWCDMA_ATTR_SEM_RESULTS_TOTAL_CARRIER_POWER                                0x00508028
@@ -197,39 +237,6 @@
 #define RFMXWCDMA_ATTR_SLOTPHASE_RESULTS_DISCONTINUITY_COUNT_GREATER_THAN_LIMIT1      0x0051400f
 #define RFMXWCDMA_ATTR_SLOTPHASE_RESULTS_DISCONTINUITY_COUNT_GREATER_THAN_LIMIT2      0x00514010
 #define RFMXWCDMA_ATTR_SLOTPHASE_RESULTS_DISCONTINUITY_MINIMUM_DISTANCE               0x00514011
-#define RFMXWCDMA_ATTR_LIMITED_CONFIGURATION_CHANGE                                   0x0050d003
-#define RFMXWCDMA_ATTR_RESULT_FETCH_TIMEOUT                                           0x0050c000
-#define RFMXWCDMA_ATTR_CENTER_FREQUENCY                                               0x00500001
-#define RFMXWCDMA_ATTR_REFERENCE_LEVEL                                                0x00500002
-#define RFMXWCDMA_ATTR_EXTERNAL_ATTENUATION                                           0x00500003
-#define RFMXWCDMA_ATTR_TRIGGER_TYPE                                                   0x00500004
-#define RFMXWCDMA_ATTR_DIGITAL_EDGE_TRIGGER_SOURCE                                    0x00500005
-#define RFMXWCDMA_ATTR_DIGITAL_EDGE_TRIGGER_EDGE                                      0x00500006
-#define RFMXWCDMA_ATTR_IQ_POWER_EDGE_TRIGGER_SOURCE                                   0x00500007
-#define RFMXWCDMA_ATTR_IQ_POWER_EDGE_TRIGGER_LEVEL                                    0x00500008
-#define RFMXWCDMA_ATTR_IQ_POWER_EDGE_TRIGGER_LEVEL_TYPE                               0x00500fff
-#define RFMXWCDMA_ATTR_IQ_POWER_EDGE_TRIGGER_SLOPE                                    0x00500009
-#define RFMXWCDMA_ATTR_TRIGGER_DELAY                                                  0x0050000a
-#define RFMXWCDMA_ATTR_TRIGGER_MINIMUM_QUIET_TIME_MODE                                0x0050000b
-#define RFMXWCDMA_ATTR_TRIGGER_MINIMUM_QUIET_TIME_DURATION                            0x0050000c
-#define RFMXWCDMA_ATTR_LINK_DIRECTION                                                 0x0050000d
-#define RFMXWCDMA_ATTR_BAND                                                           0x00500020
-#define RFMXWCDMA_ATTR_NUMBER_OF_CARRIERS                                             0x0050000e
-#define RFMXWCDMA_ATTR_CARRIER_FREQUENCY                                              0x0050000f
-#define RFMXWCDMA_ATTR_CHANNEL_CONFIGURATION_MODE                                     0x00500010
-#define RFMXWCDMA_ATTR_NUMBER_OF_CHANNELS                                             0x00500014
-#define RFMXWCDMA_ATTR_SPREADING_FACTOR                                               0x00500015
-#define RFMXWCDMA_ATTR_SPREADING_CODE                                                 0x00500016
-#define RFMXWCDMA_ATTR_MODULATION_TYPE                                                0x00500017
-#define RFMXWCDMA_ATTR_BRANCH                                                         0x00500018
-#define RFMXWCDMA_ATTR_UPLINK_TEST_MODEL                                              0x00500019
-#define RFMXWCDMA_ATTR_DOWNLINK_TEST_MODEL                                            0x0050001a
-#define RFMXWCDMA_ATTR_UPLINK_SCRAMBLING_TYPE                                         0x0050001b
-#define RFMXWCDMA_ATTR_UPLINK_SCRAMBLING_CODE                                         0x0050001c
-#define RFMXWCDMA_ATTR_DOWNLINK_SCRAMBLING_TYPE                                       0x0050001d
-#define RFMXWCDMA_ATTR_DOWNLINK_SCRAMBLING_PRIMARY_CODE                               0x0050001e
-#define RFMXWCDMA_ATTR_DOWNLINK_SCRAMBLING_SECONDARY_CODE                             0x0050001f
-#define RFMXWCDMA_ATTR_AUTO_LEVEL_INITIAL_REFERENCE_LEVEL                             0x0050d000
 #define RFMXWCDMA_ATTR_CDA_MEASUREMENT_ENABLED                                        0x00515000
 #define RFMXWCDMA_ATTR_CDA_SYNCHRONIZATION_MODE                                       0x00515002
 #define RFMXWCDMA_ATTR_CDA_MEASUREMENT_OFFSET                                         0x00515003
@@ -265,17 +272,10 @@
 #define RFMXWCDMA_ATTR_SLOTPOWER_MEASUREMENT_LENGTH                                   0x00516003
 #define RFMXWCDMA_ATTR_SLOTPOWER_SPECTRUM_INVERTED                                    0x00516004
 #define RFMXWCDMA_ATTR_SLOTPOWER_RRC_FILTER_ENABLED                                   0x00516005
-#define RFMXWCDMA_ATTR_MODACC_RESULTS_MULTI_CARRIER_IQ_ORIGIN_OFFSET                  0x0051102f
-#define RFMXWCDMA_ATTR_ACP_AMPLITUDE_CORRECTION_TYPE                                  0x00501038
-#define RFMXWCDMA_ATTR_ACP_SEQUENTIAL_FFT_SIZE                                        0x00501039
-#define RFMXWCDMA_ATTR_CHP_AMPLITUDE_CORRECTION_TYPE                                  0x0050301b
-#define RFMXWCDMA_ATTR_OBW_AMPLITUDE_CORRECTION_TYPE                                  0x0050601a
-#define RFMXWCDMA_ATTR_SEM_AMPLITUDE_CORRECTION_TYPE                                  0x0050804c
+#define RFMXWCDMA_ATTR_AUTO_LEVEL_INITIAL_REFERENCE_LEVEL                             0x0050d000
 #define RFMXWCDMA_ATTR_TRANSMITTER_ARCHITECTURE                                       0x0050d001
-#define RFMXWCDMA_ATTR_SELECTED_PORTS                                                 0x00500ffd
-#define RFMXWCDMA_ATTR_REFERENCE_LEVEL_HEADROOM                                       0x00500ffc
-#define RFMXWCDMA_ATTR_ACP_FFT_OVERLAP_MODE                                           0x0050103a
-#define RFMXWCDMA_ATTR_ACP_FFT_OVERLAP                                                0x0050103b
+#define RFMXWCDMA_ATTR_LIMITED_CONFIGURATION_CHANGE                                   0x0050d003
+#define RFMXWCDMA_ATTR_RESULT_FETCH_TIMEOUT                                           0x0050c000
 
 // Values for RFMXWCDMA_ATTR_TRIGGER_TYPE
 #define RFMXWCDMA_VAL_TRIGGER_TYPE_NONE                                                              0
@@ -322,6 +322,10 @@
 // Values for RFMXWCDMA_ATTR_TRIGGER_MINIMUM_QUIET_TIME_MODE
 #define RFMXWCDMA_VAL_TRIGGER_MINIMUM_QUIET_TIME_MODE_MANUAL                                         0
 #define RFMXWCDMA_VAL_TRIGGER_MINIMUM_QUIET_TIME_MODE_AUTO                                           1
+
+// Values for RFMXWCDMA_ATTR_LINK_DIRECTION
+#define RFMXWCDMA_VAL_LINK_DIRECTION_DOWNLINK                                                        0
+#define RFMXWCDMA_VAL_LINK_DIRECTION_UPLINK                                                          1
 
 // Values for RFMXWCDMA_ATTR_CHANNEL_CONFIGURATION_MODE
 #define RFMXWCDMA_VAL_CHANNEL_CONFIGURATION_MODE_AUTO_DETECT                                         0
@@ -491,9 +495,17 @@
 #define RFMXWCDMA_VAL_ACP_AVERAGING_TYPE_MAX                                                         3
 #define RFMXWCDMA_VAL_ACP_AVERAGING_TYPE_MIN                                                         4
 
+// Values for RFMXWCDMA_ATTR_ACP_FFT_OVERLAP_MODE
+#define RFMXWCDMA_VAL_ACP_FFT_OVERLAP_MODE_DISABLED                                                  0
+#define RFMXWCDMA_VAL_ACP_FFT_OVERLAP_MODE_AUTOMATIC                                                 1
+
 // Values for RFMXWCDMA_ATTR_ACP_IF_OUTPUT_POWER_OFFSET_AUTO
 #define RFMXWCDMA_VAL_ACP_IF_OUTPUT_POWER_OFFSET_AUTO_FALSE                                          0
 #define RFMXWCDMA_VAL_ACP_IF_OUTPUT_POWER_OFFSET_AUTO_TRUE                                           1
+
+// Values for RFMXWCDMA_ATTR_ACP_AMPLITUDE_CORRECTION_TYPE
+#define RFMXWCDMA_VAL_ACP_AMPLITUDE_CORRECTION_TYPE_RF_CENTER_FREQUENCY                              0
+#define RFMXWCDMA_VAL_ACP_AMPLITUDE_CORRECTION_TYPE_SPECTRUM_FREQUENCY_BIN                           1
 
 // Values for RFMXWCDMA_ATTR_CHP_RBW_FILTER_AUTO_BANDWIDTH
 #define RFMXWCDMA_VAL_CHP_RBW_AUTO_FALSE                                                             0
@@ -519,6 +531,10 @@
 #define RFMXWCDMA_VAL_CHP_AVERAGING_TYPE_MAX                                                         3
 #define RFMXWCDMA_VAL_CHP_AVERAGING_TYPE_MIN                                                         4
 
+// Values for RFMXWCDMA_ATTR_CHP_AMPLITUDE_CORRECTION_TYPE
+#define RFMXWCDMA_VAL_CHP_AMPLITUDE_CORRECTION_TYPE_RF_CENTER_FREQUENCY                              0
+#define RFMXWCDMA_VAL_CHP_AMPLITUDE_CORRECTION_TYPE_SPECTRUM_FREQUENCY_BIN                           1
+
 // Values for RFMXWCDMA_ATTR_OBW_RBW_FILTER_AUTO_BANDWIDTH
 #define RFMXWCDMA_VAL_OBW_RBW_AUTO_FALSE                                                             0
 #define RFMXWCDMA_VAL_OBW_RBW_AUTO_TRUE                                                              1
@@ -543,6 +559,10 @@
 #define RFMXWCDMA_VAL_OBW_AVERAGING_TYPE_MAX                                                         3
 #define RFMXWCDMA_VAL_OBW_AVERAGING_TYPE_MIN                                                         4
 
+// Values for RFMXWCDMA_ATTR_OBW_AMPLITUDE_CORRECTION_TYPE
+#define RFMXWCDMA_VAL_OBW_AMPLITUDE_CORRECTION_TYPE_RF_CENTER_FREQUENCY                              0
+#define RFMXWCDMA_VAL_OBW_AMPLITUDE_CORRECTION_TYPE_SPECTRUM_FREQUENCY_BIN                           1
+
 // Values for RFMXWCDMA_ATTR_SEM_OFFSET_RBW_FILTER_TYPE
 #define RFMXWCDMA_VAL_SEM_OFFSET_RBW_FILTER_TYPE_FFT_BASED                                           0
 #define RFMXWCDMA_VAL_SEM_OFFSET_RBW_FILTER_TYPE_GAUSSIAN                                            1
@@ -564,6 +584,10 @@
 #define RFMXWCDMA_VAL_SEM_AVERAGING_TYPE_SCALAR                                                      2
 #define RFMXWCDMA_VAL_SEM_AVERAGING_TYPE_MAX                                                         3
 #define RFMXWCDMA_VAL_SEM_AVERAGING_TYPE_MIN                                                         4
+
+// Values for RFMXWCDMA_ATTR_SEM_AMPLITUDE_CORRECTION_TYPE
+#define RFMXWCDMA_VAL_SEM_AMPLITUDE_CORRECTION_TYPE_RF_CENTER_FREQUENCY                              0
+#define RFMXWCDMA_VAL_SEM_AMPLITUDE_CORRECTION_TYPE_SPECTRUM_FREQUENCY_BIN                           1
 
 // Values for RFMXWCDMA_ATTR_SEM_RESULTS_MEASUREMENT_STATUS
 #define RFMXWCDMA_VAL_SEM_MEASUREMENT_STATUS_FAIL                                                    0
@@ -609,47 +633,6 @@
 #define RFMXWCDMA_VAL_SLOTPHASE_RRC_FILTER_ENABLED_FALSE                                             0
 #define RFMXWCDMA_VAL_SLOTPHASE_RRC_FILTER_ENABLED_TRUE                                              1
 
-// Values for RFMXWCDMA_ATTR_LIMITED_CONFIGURATION_CHANGE
-#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_DISABLED                                          0
-#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_NO_CHANGE                                         1
-#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_FREQUENCY                                         2
-#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_REFERENCE_LEVEL                                   3
-#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_FREQUENCY_AND_REFERENCE_LEVEL                     4
-#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_SELECTED_PORTS_FREQUENCY_AND_REFERENCE_LEVEL      5
-
-// Values for Boolean
-#define RFMXWCDMA_VAL_FALSE                                                                          0
-#define RFMXWCDMA_VAL_TRUE                                                                           1
-
-// Values for MeasurementTypes
-#define RFMXWCDMA_VAL_MODACC                                                                         1 << 0
-#define RFMXWCDMA_VAL_ACP                                                                            1 << 1
-#define RFMXWCDMA_VAL_CHP                                                                            1 << 2
-#define RFMXWCDMA_VAL_OBW                                                                            1 << 3
-#define RFMXWCDMA_VAL_SEM                                                                            1 << 4
-#define RFMXWCDMA_VAL_QEVM                                                                           1 << 5
-#define RFMXWCDMA_VAL_SLOTPHASE                                                                      1 << 6
-#define RFMXWCDMA_VAL_CDA                                                                            1 << 7
-#define RFMXWCDMA_VAL_SLOTPOWER                                                                      1 << 8
-
-// Values for FrequencyReferenceSource
-#define RFMXWCDMA_VAL_ONBOARD_CLOCK_STR                                                              "OnboardClock"
-#define RFMXWCDMA_VAL_REF_IN_STR                                                                     "RefIn"
-#define RFMXWCDMA_VAL_PXI_CLK_STR                                                                    "PXI_Clk"
-#define RFMXWCDMA_VAL_CLK_IN_STR                                                                     "ClkIn"
-
-// Values for RFMXWCDMA_ATTR_LINK_DIRECTION
-#define RFMXWCDMA_VAL_LINK_DIRECTION_DOWNLINK                                                        0
-#define RFMXWCDMA_VAL_LINK_DIRECTION_UPLINK                                                          1
-
-// Values for RFAttenuationAuto
-#define RFMXWCDMA_VAL_RF_ATTENUATION_AUTO_FALSE                                                      0
-#define RFMXWCDMA_VAL_RF_ATTENUATION_AUTO_TRUE                                                       1
-
-// Values for MechanicalAttenuationAuto
-#define RFMXWCDMA_VAL_MECHANICAL_ATTENUATION_AUTO_FALSE                                              0
-#define RFMXWCDMA_VAL_MECHANICAL_ATTENUATION_AUTO_TRUE                                               1
-
 // Values for RFMXWCDMA_ATTR_CDA_SYNCHRONIZATION_MODE
 #define RFMXWCDMA_VAL_CDA_SYNCHRONIZATION_MODE_FRAME                                                 0
 #define RFMXWCDMA_VAL_CDA_SYNCHRONIZATION_MODE_SLOT                                                  1
@@ -691,29 +674,46 @@
 #define RFMXWCDMA_VAL_SLOTPOWER_RRC_FILTER_ENABLED_FALSE                                             0
 #define RFMXWCDMA_VAL_SLOTPOWER_RRC_FILTER_ENABLED_TRUE                                              1
 
-// Values for RFMXWCDMA_ATTR_ACP_AMPLITUDE_CORRECTION_TYPE
-#define RFMXWCDMA_VAL_ACP_AMPLITUDE_CORRECTION_TYPE_RF_CENTER_FREQUENCY                              0
-#define RFMXWCDMA_VAL_ACP_AMPLITUDE_CORRECTION_TYPE_SPECTRUM_FREQUENCY_BIN                           1
-
-// Values for RFMXWCDMA_ATTR_CHP_AMPLITUDE_CORRECTION_TYPE
-#define RFMXWCDMA_VAL_CHP_AMPLITUDE_CORRECTION_TYPE_RF_CENTER_FREQUENCY                              0
-#define RFMXWCDMA_VAL_CHP_AMPLITUDE_CORRECTION_TYPE_SPECTRUM_FREQUENCY_BIN                           1
-
-// Values for RFMXWCDMA_ATTR_OBW_AMPLITUDE_CORRECTION_TYPE
-#define RFMXWCDMA_VAL_OBW_AMPLITUDE_CORRECTION_TYPE_RF_CENTER_FREQUENCY                              0
-#define RFMXWCDMA_VAL_OBW_AMPLITUDE_CORRECTION_TYPE_SPECTRUM_FREQUENCY_BIN                           1
-
-// Values for RFMXWCDMA_ATTR_SEM_AMPLITUDE_CORRECTION_TYPE
-#define RFMXWCDMA_VAL_SEM_AMPLITUDE_CORRECTION_TYPE_RF_CENTER_FREQUENCY                              0
-#define RFMXWCDMA_VAL_SEM_AMPLITUDE_CORRECTION_TYPE_SPECTRUM_FREQUENCY_BIN                           1
-
 // Values for RFMXWCDMA_ATTR_TRANSMITTER_ARCHITECTURE
 #define RFMXWCDMA_VAL_TRANSMITTER_ARCHITECTURE_LO_PER_CARRIER                                        0
 #define RFMXWCDMA_VAL_TRANSMITTER_ARCHITECTURE_LO_PER_BAND                                           1
 
-// Values for RFMXWCDMA_ATTR_ACP_FFT_OVERLAP_MODE
-#define RFMXWCDMA_VAL_ACP_FFT_OVERLAP_MODE_DISABLED                                                  0
-#define RFMXWCDMA_VAL_ACP_FFT_OVERLAP_MODE_AUTOMATIC                                                 1
+// Values for RFMXWCDMA_ATTR_LIMITED_CONFIGURATION_CHANGE
+#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_DISABLED                                          0
+#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_NO_CHANGE                                         1
+#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_FREQUENCY                                         2
+#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_REFERENCE_LEVEL                                   3
+#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_FREQUENCY_AND_REFERENCE_LEVEL                     4
+#define RFMXWCDMA_VAL_LIMITED_CONFIGURATION_CHANGE_SELECTED_PORTS_FREQUENCY_AND_REFERENCE_LEVEL      5
+
+// Values for MeasurementTypes
+#define RFMXWCDMA_VAL_MODACC                                                                         1<<0
+#define RFMXWCDMA_VAL_ACP                                                                            1<<1
+#define RFMXWCDMA_VAL_CHP                                                                            1<<2
+#define RFMXWCDMA_VAL_OBW                                                                            1<<3
+#define RFMXWCDMA_VAL_SEM                                                                            1<<4
+#define RFMXWCDMA_VAL_QEVM                                                                           1<<5
+#define RFMXWCDMA_VAL_SLOTPHASE                                                                      1<<6
+#define RFMXWCDMA_VAL_CDA                                                                            1<<7
+#define RFMXWCDMA_VAL_SLOTPOWER                                                                      1<<8
+
+// Values for Boolean
+#define RFMXWCDMA_VAL_FALSE                                                                          0
+#define RFMXWCDMA_VAL_TRUE                                                                           1
+
+// Values for RFAttenuationAuto
+#define RFMXWCDMA_VAL_RF_ATTENUATION_AUTO_FALSE                                                      0
+#define RFMXWCDMA_VAL_RF_ATTENUATION_AUTO_TRUE                                                       1
+
+// Values for MechanicalAttenuationAuto
+#define RFMXWCDMA_VAL_MECHANICAL_ATTENUATION_AUTO_FALSE                                              0
+#define RFMXWCDMA_VAL_MECHANICAL_ATTENUATION_AUTO_TRUE                                               1
+
+// Values for FrequencyReferenceSource
+#define RFMXWCDMA_VAL_ONBOARD_CLOCK_STR                                                              "OnboardClock"
+#define RFMXWCDMA_VAL_REF_IN_STR                                                                     "RefIn"
+#define RFMXWCDMA_VAL_PXI_CLK_STR                                                                    "PXI_Clk"
+#define RFMXWCDMA_VAL_CLK_IN_STR                                                                     "ClkIn"
 
 /* ---------------- RFmxWCDMA APIs ------------------ */
 
@@ -795,13 +795,6 @@ int32 __stdcall RFmxWCDMA_BuildSignalString(
    char selectorString[]
 );
 
-int32 __stdcall RFmxWCDMA_BuildCarrierString(
-   char selectorString[],
-   int32 carrierNumber,
-   int32 selectorStringOutLength,
-   char selectorStringOut[]
-);
-
 int32 __stdcall RFmxWCDMA_BuildChannelString(
    char selectorString[],
    int32 channelNumber,
@@ -812,6 +805,13 @@ int32 __stdcall RFmxWCDMA_BuildChannelString(
 int32 __stdcall RFmxWCDMA_BuildOffsetString(
    char selectorString[],
    int32 offsetNumber,
+   int32 selectorStringOutLength,
+   char selectorStringOut[]
+);
+
+int32 __stdcall RFmxWCDMA_BuildCarrierString(
+   char selectorString[],
+   int32 carrierNumber,
    int32 selectorStringOutLength,
    char selectorStringOut[]
 );
@@ -1128,6 +1128,25 @@ int32 __stdcall RFmxWCDMA_GetAttributeString(
    char attrVal[]
 );
 
+int32 __stdcall RFmxWCDMA_ModAccCfgReferenceWaveform(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 x0,
+   float64 dx,
+   NIComplexSingle referenceWaveform[],
+   int32 arraySize
+);
+
+int32 __stdcall RFmxWCDMA_ModAccCfgReferenceWaveformSplit(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 x0,
+   float64 dx,
+   float32 referenceWaveformI[],
+   float32 referenceWaveformQ[],
+   int32 arraySize
+);
+
 int32 __stdcall RFmxWCDMA_AutoLevel(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -1235,25 +1254,6 @@ int32 __stdcall RFmxWCDMA_CloneSignalConfiguration(
 int32 __stdcall RFmxWCDMA_DeleteSignalConfiguration(
    niRFmxInstrHandle instrumentHandle,
    char signalName[]
-);
-
-int32 __stdcall RFmxWCDMA_ModAccCfgReferenceWaveform(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 x0,
-   float64 dx,
-   NIComplexSingle referenceWaveform[],
-   int32 arraySize
-);
-
-int32 __stdcall RFmxWCDMA_ModAccCfgReferenceWaveformSplit(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 x0,
-   float64 dx,
-   float32 referenceWaveformI[],
-   float32 referenceWaveformQ[],
-   int32 arraySize
 );
 
 int32 __stdcall RFmxWCDMA_CfgNumberOfCarriers(
@@ -1373,27 +1373,12 @@ int32 __stdcall RFmxWCDMA_CfgNumberOfChannelsArray(
    int32 numberOfElements
 );
 
-int32 __stdcall RFmxWCDMA_OBWCfgAveraging(
+int32 __stdcall RFmxWCDMA_ModAccCfgSynchronizationModeAndInterval(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
-   int32 averagingEnabled,
-   int32 averagingCount,
-   int32 averagingType
-);
-
-int32 __stdcall RFmxWCDMA_OBWCfgRBWFilter(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 RBWAuto,
-   float64 RBW,
-   int32 RBWFilterType
-);
-
-int32 __stdcall RFmxWCDMA_OBWCfgSweepTime(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 sweepTimeAuto,
-   float64 sweepTimeInterval
+   int32 synchronizationMode,
+   int32 measurementOffset,
+   int32 measurementLength
 );
 
 int32 __stdcall RFmxWCDMA_ACPCfgAveraging(
@@ -1444,50 +1429,6 @@ int32 __stdcall RFmxWCDMA_ACPCfgSweepTime(
    float64 sweepTimeInterval
 );
 
-int32 __stdcall RFmxWCDMA_SlotPhaseCfgSynchronizationModeAndInterval(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 synchronizationMode,
-   int32 measurementOffset,
-   int32 measurementLength
-);
-
-int32 __stdcall RFmxWCDMA_QEVMCfgAveraging(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 averagingEnabled,
-   int32 averagingCount
-);
-
-int32 __stdcall RFmxWCDMA_QEVMCfgMeasurementLength(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 measurementLength
-);
-
-int32 __stdcall RFmxWCDMA_SEMCfgAveraging(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 averagingEnabled,
-   int32 averagingCount,
-   int32 averagingType
-);
-
-int32 __stdcall RFmxWCDMA_SEMCfgSweepTime(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 sweepTimeAuto,
-   float64 sweepTimeInterval
-);
-
-int32 __stdcall RFmxWCDMA_ModAccCfgSynchronizationModeAndInterval(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 synchronizationMode,
-   int32 measurementOffset,
-   int32 measurementLength
-);
-
 int32 __stdcall RFmxWCDMA_CHPCfgAveraging(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -1509,6 +1450,65 @@ int32 __stdcall RFmxWCDMA_CHPCfgSweepTime(
    char selectorString[],
    int32 sweepTimeAuto,
    float64 sweepTimeInterval
+);
+
+int32 __stdcall RFmxWCDMA_OBWCfgAveraging(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 averagingEnabled,
+   int32 averagingCount,
+   int32 averagingType
+);
+
+int32 __stdcall RFmxWCDMA_OBWCfgRBWFilter(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 RBWAuto,
+   float64 RBW,
+   int32 RBWFilterType
+);
+
+int32 __stdcall RFmxWCDMA_OBWCfgSweepTime(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 sweepTimeAuto,
+   float64 sweepTimeInterval
+);
+
+int32 __stdcall RFmxWCDMA_SEMCfgAveraging(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 averagingEnabled,
+   int32 averagingCount,
+   int32 averagingType
+);
+
+int32 __stdcall RFmxWCDMA_SEMCfgSweepTime(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 sweepTimeAuto,
+   float64 sweepTimeInterval
+);
+
+int32 __stdcall RFmxWCDMA_QEVMCfgAveraging(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 averagingEnabled,
+   int32 averagingCount
+);
+
+int32 __stdcall RFmxWCDMA_QEVMCfgMeasurementLength(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 measurementLength
+);
+
+int32 __stdcall RFmxWCDMA_SlotPhaseCfgSynchronizationModeAndInterval(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 synchronizationMode,
+   int32 measurementOffset,
+   int32 measurementLength
 );
 
 int32 __stdcall RFmxWCDMA_CDACfgSynchronizationModeAndInterval(
@@ -1616,27 +1616,6 @@ int32 __stdcall RFmxWCDMA_GetAllNamedResultNames(
    int32 resultNamesBufferSize,
    int32* actualResultNamesSize,
    int32* defaultResultExists
-);
-
-int32 __stdcall RFmxWCDMA_OBWFetchSpectrum(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* x0,
-   float64* dx,
-   float32 spectrum[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxWCDMA_OBWFetchMeasurement(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* occupiedBandwidth,
-   float64* absolutePower,
-   float64* startFrequency,
-   float64* stopFrequency
 );
 
 int32 __stdcall RFmxWCDMA_ModAccFetchDetectedChannelArray(
@@ -1882,45 +1861,143 @@ int32 __stdcall RFmxWCDMA_ModAccFetchMulticarrierIQImpairments(
    float64* multicarrierIQQuadratureError
 );
 
-int32 __stdcall RFmxWCDMA_SlotPhaseFetchPhaseDiscontinuities(
+int32 __stdcall RFmxWCDMA_ACPFetchCarrierMeasurementArray(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   float64 slotPhaseDiscontinuity[],
+   float64 absolutePower[],
+   float64 relativePower[],
    int32 arraySize,
    int32* actualArraySize
 );
 
-int32 __stdcall RFmxWCDMA_SlotPhaseFetchChipPhaseErrorTrace(
+int32 __stdcall RFmxWCDMA_ACPFetchOffsetMeasurementArray(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64 lowerRelativePower[],
+   float64 upperRelativePower[],
+   float64 lowerAbsolutePower[],
+   float64 upperAbsolutePower[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxWCDMA_ACPFetchSpectrum(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
    float64* x0,
    float64* dx,
-   float32 chipPhaseError[],
+   float32 spectrum[],
    int32 arraySize,
    int32* actualArraySize
 );
 
-int32 __stdcall RFmxWCDMA_SlotPhaseFetchChipPhaseErrorLinearFitTrace(
+int32 __stdcall RFmxWCDMA_ACPFetchRelativePowersTrace(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   int32 traceIndex,
+   float64* x0,
+   float64* dx,
+   float32 relativePowersTrace[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxWCDMA_ACPFetchAbsolutePowersTrace(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   int32 traceIndex,
+   float64* x0,
+   float64* dx,
+   float32 absolutePowersTrace[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxWCDMA_ACPFetchCarrierMeasurement(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* absolutePower,
+   float64* relativePower
+);
+
+int32 __stdcall RFmxWCDMA_ACPFetchOffsetMeasurement(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* lowerRelativePower,
+   float64* upperRelativePower,
+   float64* lowerAbsolutePower,
+   float64* upperAbsolutePower
+);
+
+int32 __stdcall RFmxWCDMA_ACPFetchTotalCarrierPower(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* totalCarrierPower
+);
+
+int32 __stdcall RFmxWCDMA_CHPFetchCarrierMeasurementArray(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64 absolutePower[],
+   float64 relativePower[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxWCDMA_CHPFetchSpectrum(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
    float64* x0,
    float64* dx,
-   float32 chipPhaseErrorLinearFit[],
+   float32 spectrum[],
    int32 arraySize,
    int32* actualArraySize
 );
 
-int32 __stdcall RFmxWCDMA_SlotPhaseFetchMeasurement(
+int32 __stdcall RFmxWCDMA_CHPFetchCarrierMeasurement(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   float64* maximumPhaseDiscontinuity,
-   int32* discontinuityCountGreaterThanLimit1,
-   int32* discontinuityCountGreaterThanLimit2,
-   int32* discontinuityMinimumDistance
+   float64* absolutePower,
+   float64* relativePower
+);
+
+int32 __stdcall RFmxWCDMA_CHPFetchTotalCarrierPower(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* totalCarrierPower
+);
+
+int32 __stdcall RFmxWCDMA_OBWFetchSpectrum(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* x0,
+   float64* dx,
+   float32 spectrum[],
+   int32 arraySize,
+   int32* actualArraySize
+);
+
+int32 __stdcall RFmxWCDMA_OBWFetchMeasurement(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 timeout,
+   float64* occupiedBandwidth,
+   float64* absolutePower,
+   float64* startFrequency,
+   float64* stopFrequency
 );
 
 int32 __stdcall RFmxWCDMA_SEMFetchCarrierMeasurementArray(
@@ -2140,122 +2217,45 @@ int32 __stdcall RFmxWCDMA_QEVMFetchIQImpairments(
    float64* maximumIQQuadratureError
 );
 
-int32 __stdcall RFmxWCDMA_ACPFetchCarrierMeasurementArray(
+int32 __stdcall RFmxWCDMA_SlotPhaseFetchPhaseDiscontinuities(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   float64 absolutePower[],
-   float64 relativePower[],
+   float64 slotPhaseDiscontinuity[],
    int32 arraySize,
    int32* actualArraySize
 );
 
-int32 __stdcall RFmxWCDMA_ACPFetchOffsetMeasurementArray(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64 lowerRelativePower[],
-   float64 upperRelativePower[],
-   float64 lowerAbsolutePower[],
-   float64 upperAbsolutePower[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxWCDMA_ACPFetchSpectrum(
+int32 __stdcall RFmxWCDMA_SlotPhaseFetchChipPhaseErrorTrace(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
    float64* x0,
    float64* dx,
-   float32 spectrum[],
+   float32 chipPhaseError[],
    int32 arraySize,
    int32* actualArraySize
 );
 
-int32 __stdcall RFmxWCDMA_ACPFetchRelativePowersTrace(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   int32 traceIndex,
-   float64* x0,
-   float64* dx,
-   float32 relativePowersTrace[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxWCDMA_ACPFetchAbsolutePowersTrace(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   int32 traceIndex,
-   float64* x0,
-   float64* dx,
-   float32 absolutePowersTrace[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxWCDMA_ACPFetchCarrierMeasurement(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* absolutePower,
-   float64* relativePower
-);
-
-int32 __stdcall RFmxWCDMA_ACPFetchOffsetMeasurement(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* lowerRelativePower,
-   float64* upperRelativePower,
-   float64* lowerAbsolutePower,
-   float64* upperAbsolutePower
-);
-
-int32 __stdcall RFmxWCDMA_ACPFetchTotalCarrierPower(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* totalCarrierPower
-);
-
-int32 __stdcall RFmxWCDMA_CHPFetchCarrierMeasurementArray(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64 absolutePower[],
-   float64 relativePower[],
-   int32 arraySize,
-   int32* actualArraySize
-);
-
-int32 __stdcall RFmxWCDMA_CHPFetchSpectrum(
+int32 __stdcall RFmxWCDMA_SlotPhaseFetchChipPhaseErrorLinearFitTrace(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
    float64* x0,
    float64* dx,
-   float32 spectrum[],
+   float32 chipPhaseErrorLinearFit[],
    int32 arraySize,
    int32* actualArraySize
 );
 
-int32 __stdcall RFmxWCDMA_CHPFetchCarrierMeasurement(
+int32 __stdcall RFmxWCDMA_SlotPhaseFetchMeasurement(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 timeout,
-   float64* absolutePower,
-   float64* relativePower
-);
-
-int32 __stdcall RFmxWCDMA_CHPFetchTotalCarrierPower(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 timeout,
-   float64* totalCarrierPower
+   float64* maximumPhaseDiscontinuity,
+   int32* discontinuityCountGreaterThanLimit1,
+   int32* discontinuityCountGreaterThanLimit2,
+   int32* discontinuityMinimumDistance
 );
 
 int32 __stdcall RFmxWCDMA_CDAFetchSymbolEVMTrace(
@@ -2355,6 +2355,428 @@ int32 __stdcall RFmxWCDMA_SlotPowerFetchPowers(
    float64 slotPowerDelta[],
    int32 arraySize,
    int32* actualArraySize
+);
+
+int32 __stdcall RFmxWCDMA_GetSelectedPorts(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 arraySize,
+   char attrVal[]
+);
+
+int32 __stdcall RFmxWCDMA_SetSelectedPorts(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   char attrVal[]
+);
+
+int32 __stdcall RFmxWCDMA_GetCenterFrequency(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetCenterFrequency(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetReferenceLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetReferenceLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetExternalAttenuation(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetExternalAttenuation(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetReferenceLevelHeadroom(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetReferenceLevelHeadroom(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetTriggerType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetTriggerType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetDigitalEdgeTriggerEdge(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetDigitalEdgeTriggerEdge(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetIQPowerEdgeTriggerSource(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 arraySize,
+   char attrVal[]
+);
+
+int32 __stdcall RFmxWCDMA_SetIQPowerEdgeTriggerSource(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   char attrVal[]
+);
+
+int32 __stdcall RFmxWCDMA_GetIQPowerEdgeTriggerLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetIQPowerEdgeTriggerLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetIQPowerEdgeTriggerLevelType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetIQPowerEdgeTriggerLevelType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetIQPowerEdgeTriggerSlope(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetIQPowerEdgeTriggerSlope(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetTriggerDelay(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetTriggerDelay(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetTriggerMinimumQuietTimeMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetTriggerMinimumQuietTimeMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetTriggerMinimumQuietTimeDuration(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetTriggerMinimumQuietTimeDuration(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetLinkDirection(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetLinkDirection(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetBand(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetBand(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetNumberOfCarriers(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetNumberOfCarriers(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetCarrierFrequency(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetCarrierFrequency(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetChannelConfigurationMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetChannelConfigurationMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetNumberOfChannels(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetNumberOfChannels(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetSpreadingFactor(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetSpreadingFactor(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetSpreadingCode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetSpreadingCode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetModulationType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetModulationType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetBranch(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetBranch(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetUplinkTestModel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetUplinkTestModel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetDownlinkTestModel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetDownlinkTestModel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetUplinkScramblingType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetUplinkScramblingType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetUplinkScramblingCode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetUplinkScramblingCode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetDownlinkScramblingType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetDownlinkScramblingType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetDownlinkScramblingPrimaryCode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetDownlinkScramblingPrimaryCode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetDownlinkScramblingSecondaryCode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetDownlinkScramblingSecondaryCode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetAutoLevelInitialReferenceLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetAutoLevelInitialReferenceLevel(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetTransmitterArchitecture(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetTransmitterArchitecture(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetLimitedConfigurationChange(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetLimitedConfigurationChange(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_GetResultFetchTimeout(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SetResultFetchTimeout(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 attrVal
 );
 
 int32 __stdcall RFmxWCDMA_ModAccGetMeasurementEnabled(
@@ -2879,6 +3301,24 @@ int32 __stdcall RFmxWCDMA_ACPSetAveragingType(
    int32 attrVal
 );
 
+int32 __stdcall RFmxWCDMA_ACPGetFFTOverlapMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_ACPSetFFTOverlapMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_ACPGetFFTOverlap(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
 int32 __stdcall RFmxWCDMA_ACPGetIFOutputPowerOffsetAuto(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -2913,6 +3353,30 @@ int32 __stdcall RFmxWCDMA_ACPSetFarIFOutputPowerOffset(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_ACPGetSequentialFFTSize(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_ACPSetSequentialFFTSize(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_ACPGetAmplitudeCorrectionType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_ACPSetAmplitudeCorrectionType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
 );
 
 int32 __stdcall RFmxWCDMA_ACPGetAllTracesEnabled(
@@ -2976,48 +3440,6 @@ int32 __stdcall RFmxWCDMA_ACPGetResultsUpperOffsetAbsolutePower(
 );
 
 int32 __stdcall RFmxWCDMA_ACPGetResultsUpperOffsetRelativePower(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_ACPGetAmplitudeCorrectionType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_ACPSetAmplitudeCorrectionType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_ACPGetSequentialFFTSize(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_ACPSetSequentialFFTSize(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_ACPGetFFTOverlapMode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_ACPSetFFTOverlapMode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_ACPGetFFTOverlap(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 *attrVal
@@ -3137,6 +3559,18 @@ int32 __stdcall RFmxWCDMA_CHPSetAveragingType(
    int32 attrVal
 );
 
+int32 __stdcall RFmxWCDMA_CHPGetAmplitudeCorrectionType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_CHPSetAmplitudeCorrectionType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
 int32 __stdcall RFmxWCDMA_CHPGetAllTracesEnabled(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -3177,18 +3611,6 @@ int32 __stdcall RFmxWCDMA_CHPGetResultsCarrierRelativePower(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_CHPGetAmplitudeCorrectionType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_CHPSetAmplitudeCorrectionType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
 );
 
 int32 __stdcall RFmxWCDMA_OBWGetMeasurementEnabled(
@@ -3305,6 +3727,18 @@ int32 __stdcall RFmxWCDMA_OBWSetAveragingType(
    int32 attrVal
 );
 
+int32 __stdcall RFmxWCDMA_OBWGetAmplitudeCorrectionType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_OBWSetAmplitudeCorrectionType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
 int32 __stdcall RFmxWCDMA_OBWGetAllTracesEnabled(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -3351,18 +3785,6 @@ int32 __stdcall RFmxWCDMA_OBWGetResultsStopFrequency(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_OBWGetAmplitudeCorrectionType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_OBWSetAmplitudeCorrectionType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
 );
 
 int32 __stdcall RFmxWCDMA_SEMGetMeasurementEnabled(
@@ -3474,6 +3896,18 @@ int32 __stdcall RFmxWCDMA_SEMGetAveragingType(
 );
 
 int32 __stdcall RFmxWCDMA_SEMSetAveragingType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SEMGetAmplitudeCorrectionType(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxWCDMA_SEMSetAmplitudeCorrectionType(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 attrVal
@@ -3657,18 +4091,6 @@ int32 __stdcall RFmxWCDMA_SEMGetResultsUpperOffsetMarginFrequency(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SEMGetAmplitudeCorrectionType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SEMSetAmplitudeCorrectionType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
 );
 
 int32 __stdcall RFmxWCDMA_QEVMGetMeasurementEnabled(
@@ -3981,428 +4403,6 @@ int32 __stdcall RFmxWCDMA_SlotPhaseGetResultsDiscontinuityMinimumDistance(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetLimitedConfigurationChange(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetLimitedConfigurationChange(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetResultFetchTimeout(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetResultFetchTimeout(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetCenterFrequency(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetCenterFrequency(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetReferenceLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetReferenceLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetExternalAttenuation(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetExternalAttenuation(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetTriggerType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetTriggerType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetDigitalEdgeTriggerEdge(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetDigitalEdgeTriggerEdge(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetIQPowerEdgeTriggerSource(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 arraySize,
-   char attrVal[]
-);
-
-int32 __stdcall RFmxWCDMA_SetIQPowerEdgeTriggerSource(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   char attrVal[]
-);
-
-int32 __stdcall RFmxWCDMA_GetIQPowerEdgeTriggerLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetIQPowerEdgeTriggerLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetIQPowerEdgeTriggerLevelType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetIQPowerEdgeTriggerLevelType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetIQPowerEdgeTriggerSlope(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetIQPowerEdgeTriggerSlope(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetTriggerDelay(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetTriggerDelay(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetTriggerMinimumQuietTimeMode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetTriggerMinimumQuietTimeMode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetTriggerMinimumQuietTimeDuration(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetTriggerMinimumQuietTimeDuration(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetLinkDirection(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetLinkDirection(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetBand(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetBand(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetNumberOfCarriers(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetNumberOfCarriers(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetCarrierFrequency(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetCarrierFrequency(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetChannelConfigurationMode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetChannelConfigurationMode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetNumberOfChannels(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetNumberOfChannels(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetSpreadingFactor(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetSpreadingFactor(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetSpreadingCode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetSpreadingCode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetModulationType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetModulationType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetBranch(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetBranch(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetUplinkTestModel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetUplinkTestModel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetDownlinkTestModel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetDownlinkTestModel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetUplinkScramblingType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetUplinkScramblingType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetUplinkScramblingCode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetUplinkScramblingCode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetDownlinkScramblingType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetDownlinkScramblingType(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetDownlinkScramblingPrimaryCode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetDownlinkScramblingPrimaryCode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetDownlinkScramblingSecondaryCode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetDownlinkScramblingSecondaryCode(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetAutoLevelInitialReferenceLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetAutoLevelInitialReferenceLevel(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetTransmitterArchitecture(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetTransmitterArchitecture(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 attrVal
-);
-
-int32 __stdcall RFmxWCDMA_GetSelectedPorts(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   int32 arraySize,
-   char attrVal[]
-);
-
-int32 __stdcall RFmxWCDMA_SetSelectedPorts(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   char attrVal[]
-);
-
-int32 __stdcall RFmxWCDMA_GetReferenceLevelHeadroom(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 *attrVal
-);
-
-int32 __stdcall RFmxWCDMA_SetReferenceLevelHeadroom(
-   niRFmxInstrHandle instrumentHandle,
-   char selectorString[],
-   float64 attrVal
 );
 
 int32 __stdcall RFmxWCDMA_CDAGetMeasurementEnabled(

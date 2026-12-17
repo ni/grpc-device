@@ -2,7 +2,7 @@
 /****************************************************************************************************
 *          National Instruments RFmx BT
 *----------------------------------------------------------------------------------------------------
-*   Copyright(c) National Instruments 2024.  All Rights Reserved.
+*   Copyright(c) National Instruments 2027.  All Rights Reserved.
 *----------------------------------------------------------------------------------------------------
 *
 * Title:    niRFmxBT.h
@@ -64,6 +64,7 @@
 #define RFMXBT_ATTR_DETECTED_PAYLOAD_LENGTH                                                        0x00b0002b
 #define RFMXBT_ATTR_DETECTED_PACKET_FORMAT                                                         0x00b00043
 #define RFMXBT_ATTR_MODACC_MEASUREMENT_ENABLED                                                     0x00b04000
+#define RFMXBT_ATTR_MODACC_EVM_REFERENCE_SYMBOLS_MODE                                              0x00b04044
 #define RFMXBT_ATTR_MODACC_BURST_SYNCHRONIZATION_TYPE                                              0x00b0402b
 #define RFMXBT_ATTR_MODACC_IQ_ORIGIN_OFFSET_CORRECTION_ENABLED                                     0x00b04003
 #define RFMXBT_ATTR_MODACC_IQ_MISMATCH_CORRECTION_ENABLED                                          0x00b0403d
@@ -119,6 +120,7 @@
 #define RFMXBT_ATTR_MODACC_RESULTS_PREAMBLE_START_TIME_MEAN                                        0x00b04033
 #define RFMXBT_ATTR_MODACC_RESULTS_FRACTIONAL_TIME_OFFSET_MEAN                                     0x00b04039
 #define RFMXBT_ATTR_ACP_MEASUREMENT_ENABLED                                                        0x00b05000
+#define RFMXBT_ATTR_ACP_SPECIFICATION_RELEASE                                                      0x00b05017
 #define RFMXBT_ATTR_ACP_OFFSET_CHANNEL_MODE                                                        0x00b05002
 #define RFMXBT_ATTR_ACP_NUMBER_OF_OFFSETS                                                          0x00b05003
 #define RFMXBT_ATTR_ACP_OFFSET_FREQUENCY                                                           0x00b05004
@@ -182,6 +184,7 @@
 #define RFMXBT_ATTR_TXP_RESULTS_LE_CTE_TRANSMIT_SLOT_AVERAGE_POWER_MEAN                            0x00b01016
 #define RFMXBT_ATTR_TXP_RESULTS_LE_CTE_TRANSMIT_SLOT_PEAK_ABSOLUTE_POWER_DEVIATION_MAXIMUM         0x00b01017
 #define RFMXBT_ATTR_TXP_RESULTS_LE_CS_PHASE_MEASUREMENT_PERIOD_AVERAGE_POWER_MEAN                  0x00b01018
+#define RFMXBT_ATTR_TXP_RESULTS_RAMP_UP_TIME_MEAN                                                  0x00b01019
 #define RFMXBT_ATTR_POWERRAMP_MEASUREMENT_ENABLED                                                  0x00b0e000
 #define RFMXBT_ATTR_POWERRAMP_BURST_SYNCHRONIZATION_TYPE                                           0x00b0e002
 #define RFMXBT_ATTR_POWERRAMP_AVERAGING_ENABLED                                                    0x00b0e005
@@ -313,6 +316,10 @@
 #define RFMXBT_VAL_FREQUENCY_BAND_5_GHZ_4                                                         3
 #define RFMXBT_VAL_FREQUENCY_BAND_5_GHZ_3_4                                                       4
 
+// Values for RFMXBT_ATTR_MODACC_EVM_REFERENCE_SYMBOLS_MODE
+#define RFMXBT_VAL_MODACC_EVM_REFERENCE_SYMBOLS_MODE_ACQUIRED_WAVEFORM                            0
+#define RFMXBT_VAL_MODACC_EVM_REFERENCE_SYMBOLS_MODE_REFERENCE_WAVEFORM                           1
+
 // Values for RFMXBT_ATTR_MODACC_BURST_SYNCHRONIZATION_TYPE
 #define RFMXBT_VAL_MODACC_BURST_SYNCHRONIZATION_TYPE_NONE                                         0
 #define RFMXBT_VAL_MODACC_BURST_SYNCHRONIZATION_TYPE_PREAMBLE                                     1
@@ -333,6 +340,10 @@
 // Values for RFMXBT_ATTR_MODACC_AVERAGING_ENABLED
 #define RFMXBT_VAL_MODACC_AVERAGING_ENABLED_FALSE                                                 0
 #define RFMXBT_VAL_MODACC_AVERAGING_ENABLED_TRUE                                                  1
+
+// Values for RFMXBT_ATTR_ACP_SPECIFICATION_RELEASE
+#define RFMXBT_VAL_ACP_SPECIFICATION_RELEASE_VERSION1                                             0
+#define RFMXBT_VAL_ACP_SPECIFICATION_RELEASE_VERSION2                                             1
 
 // Values for RFMXBT_ATTR_ACP_OFFSET_CHANNEL_MODE
 #define RFMXBT_VAL_ACP_OFFSET_CHANNEL_MODE_SYMMETRIC                                              0
@@ -828,6 +839,25 @@ int32 __stdcall RFmxBT_GetAttributeString(
    int32 attributeID,
    int32 arraySize,
    char attrVal[]
+);
+
+int32 __stdcall RFmxBT_ModAccCfgReferenceWaveform(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 x0,
+   float64 dx,
+   NIComplexSingle referenceWaveform[],
+   int32 arraySize
+);
+
+int32 __stdcall RFmxBT_ModAccCfgReferenceWaveformSplit(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 x0,
+   float64 dx,
+   float32 referenceWaveformI[],
+   float32 referenceWaveformQ[],
+   int32 arraySize
 );
 
 int32 __stdcall RFmxBT_AnalyzeIQ1Waveform(
@@ -2098,6 +2128,18 @@ int32 __stdcall RFmxBT_ModAccSetMeasurementEnabled(
    int32 attrVal
 );
 
+int32 __stdcall RFmxBT_ModAccGetEvmReferenceSymbolsMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxBT_ModAccSetEvmReferenceSymbolsMode(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
 int32 __stdcall RFmxBT_ModAccGetBurstSynchronizationType(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
@@ -2477,6 +2519,18 @@ int32 __stdcall RFmxBT_ACPGetMeasurementEnabled(
 );
 
 int32 __stdcall RFmxBT_ACPSetMeasurementEnabled(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 attrVal
+);
+
+int32 __stdcall RFmxBT_ACPGetSpecificationRelease(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   int32 *attrVal
+);
+
+int32 __stdcall RFmxBT_ACPSetSpecificationRelease(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    int32 attrVal
@@ -3047,6 +3101,12 @@ int32 __stdcall RFmxBT_TXPGetResultsLECTETransmitSlotPeakAbsolutePowerDeviationM
 );
 
 int32 __stdcall RFmxBT_TXPGetResultsLECSPhaseMeasurementPeriodAveragePowerMean(
+   niRFmxInstrHandle instrumentHandle,
+   char selectorString[],
+   float64 *attrVal
+);
+
+int32 __stdcall RFmxBT_TXPGetResultsRampUpTimeMean(
    niRFmxInstrHandle instrumentHandle,
    char selectorString[],
    float64 *attrVal

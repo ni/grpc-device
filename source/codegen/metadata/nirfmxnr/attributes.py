@@ -308,6 +308,22 @@ attributes = {
         'name': 'PUSCH_DMRS_POWER_MODE',
         'type': 'int32'
     },
+    9437266: {
+        'access': 'read-write',
+        'enum': 'PuschMutingEnabled',
+        'name': 'PUSCH_MUTING_ENABLED',
+        'type': 'int32'
+    },
+    9437267: {
+        'access': 'read-write',
+        'name': 'PUSCH_MUTING_SYMBOL_POSITION',
+        'type': 'char[]'
+    },
+    9437268: {
+        'access': 'read-write',
+        'name': 'PUSCH_MUTING_COMB_OFFSET',
+        'type': 'int32'
+    },
     9437269: {
         'access': 'read-write',
         'enum': 'PuschPtrsEnabled',
@@ -1926,6 +1942,11 @@ attributes = {
     9453746: {
         'access': 'read-write',
         'name': 'MODACC_RESULTS_PDSCH_4096QAM_RMS_EVM_MEAN',
+        'type': 'float64'
+    },
+    9453747: {
+        'access': 'read-write',
+        'name': 'MODACC_RESULTS_NOISE_COMPENSATION_EVM_IMPROVEMENT',
         'type': 'float64'
     },
     9461760: {

@@ -94,6 +94,11 @@ For Debian/Ubuntu, install git, cmake (3.18.0 or newer), and mako:
 > sudo apt-get install ninja-build   # optional
 ```
 
+For Debian, install the headers for the running kernel before installing NI drivers:
+```
+> sudo apt-get install linux-headers-$(uname -r)
+```
+
 For NI Linux RT, install packagegroup-core-buildessential, git, git-perltools, cmake (3.18.0 or newer), python3-utils, and mako:
 ```
 > opkg update
@@ -181,6 +186,61 @@ The test name should match the class being tested.
 
 > Example:<br>
 > A unit test for class `MyFoo` should be named `MyFooTests` and go in `/source/tests/unit/my_foo.cpp`
+
+### Sideband length boundary regression tests
+
+Build `UnitTestsRunner` and run only the sideband tests:
+
+```powershell
+cmake --build build --config Debug --target UnitTestsRunner
+.\build\Debug\UnitTestsRunner.exe --gtest_filter="*Sideband*"
+```
+
+For a single-configuration build, run `UnitTestsRunner` from the build directory.
+Most of these tests call the real `ReadSidebandMessage` and `WriteSidebandMessage` helpers and
+sideband C API with a bounded fake transport. The fake covers both the length-prefixed (SOCKETS)
+path and the direct read/write path. Valid cases cover an empty
+protobuf, the smallest nonempty protobuf encoding (two bytes), and payloads one
+byte below and exactly at the 1 MiB capacity. Invalid cases cover negative
+lengths, capacity plus one, capacity plus 64 KiB, and signed 32-/64-bit and
+unsigned 32-bit limits and adjacent values. They require a `false` return,
+no payload read, and unchanged message and buffer contents.
+
+Write-side tests in `SidebandGrpcWriteTests` verify that `WriteSidebandMessage` serializes messages
+within capacity and fails safely without overwriting buffer boundaries when a message exceeds
+the serialize buffer capacity. `SidebandSocketInvalidLengthTests` check that the real
+`SocketSidebandData` rejects invalid lengths before reading from the socket.
+
+The fake throws a diagnostic exception if an unsafe length reaches the payload
+read or write, before copying bytes or parsing protobuf. This prevents the regression
+tests themselves from overflowing memory, blocking on sockets, or allocating
+buffers sized by hostile prefixes. These are helper-level tests, not end-to-end socket tests.
+
+`SidebandSharedMemoryTests` use a real 4 KiB shared-memory mapping. The mapping starts with an
+8-byte length prefix that another process can write, so the usable payload size
+(`SidebandData_BufferSize`) is the mapping size minus 8. These tests check that a prefix that
+reaches past the mapping is rejected, a payload of exactly the usable size is parsed, and an
+oversized write is refused. Run them with `--gtest_filter="*SidebandSharedMemory*"`.
+
+`DataMonikerSidebandLengthTests` in `IntegrationTestsRunner` covers the same read path end to
+end over the real SOCKETS transport (`BeginSidebandStream` + `RunSidebandSocketsAccept` + a raw
+TCP client). A rejected message must close the connection without a reply and within the I/O
+timeout. Before length validation exists, the invalid-length cases fail, hit a production
+`assert`, hang until the 10 second I/O timeout, or abort under AddressSanitizer, so run each
+test in its own process when demonstrating the pre-fix behavior:
+
+```bash
+./IntegrationTestsRunner --gtest_filter='DataMonikerSidebandLengthTests.*'
+```
+
+On Windows, build the AddressSanitizer runner as `RelWithDebInfo` with
+`CMAKE_CXX_FLAGS_RELWITHDEBINFO=/Od /Ob0` (no `NDEBUG`) and `/fsanitize=address /Z7` in
+`CMAKE_CXX_FLAGS`. The Debug configuration uses the debug CRT, whose guard bytes hide heap
+overflows from ASan. Set `ASAN_OPTIONS=new_delete_type_mismatch=0` while building, because the
+instrumented `protoc` trips that check. MSVC's STL over-allocates large `std::vector` buffers for
+alignment, so ASan cannot see a 1-byte overflow of the 1 MiB serialize buffer.
+`LengthWellAboveCapacity_IsRejected` is the case that produces an ASan report there;
+`LengthOneAboveCapacity_IsRejected` fails on the wire assertion.
 
 ### Integration
 Integration tests should be used when testing multiple components together, such as the client & server. Any dependencies

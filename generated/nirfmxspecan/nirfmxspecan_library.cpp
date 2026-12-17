@@ -307,6 +307,7 @@ NiRFmxSpecAnLibrary::NiRFmxSpecAnLibrary(std::shared_ptr<nidevice_grpc::SharedLi
   function_pointers_.Initialize = reinterpret_cast<InitializePtr>(shared_library_->get_function_pointer("RFmxSpecAn_Initialize"));
   function_pointers_.InitializeFromNIRFSASession = reinterpret_cast<InitializeFromNIRFSASessionPtr>(shared_library_->get_function_pointer("RFmxSpecAn_InitializeFromNIRFSASession"));
   function_pointers_.Initiate = reinterpret_cast<InitiatePtr>(shared_library_->get_function_pointer("RFmxSpecAn_Initiate"));
+  function_pointers_.LockMeasurementResults = reinterpret_cast<LockMeasurementResultsPtr>(shared_library_->get_function_pointer("RFmxSpecAn_LockMeasurementResults"));
   function_pointers_.MarkerCfgBandSpan = reinterpret_cast<MarkerCfgBandSpanPtr>(shared_library_->get_function_pointer("RFmxSpecAn_MarkerCfgBandSpan"));
   function_pointers_.MarkerCfgFunctionType = reinterpret_cast<MarkerCfgFunctionTypePtr>(shared_library_->get_function_pointer("RFmxSpecAn_MarkerCfgFunctionType"));
   function_pointers_.MarkerCfgNumberOfMarkers = reinterpret_cast<MarkerCfgNumberOfMarkersPtr>(shared_library_->get_function_pointer("RFmxSpecAn_MarkerCfgNumberOfMarkers"));
@@ -516,6 +517,7 @@ NiRFmxSpecAnLibrary::NiRFmxSpecAnLibrary(std::shared_ptr<nidevice_grpc::SharedLi
   function_pointers_.TXPFetchMeasurement = reinterpret_cast<TXPFetchMeasurementPtr>(shared_library_->get_function_pointer("RFmxSpecAn_TXPFetchMeasurement"));
   function_pointers_.TXPFetchPowerTrace = reinterpret_cast<TXPFetchPowerTracePtr>(shared_library_->get_function_pointer("RFmxSpecAn_TXPFetchPowerTrace"));
   function_pointers_.TXPRead = reinterpret_cast<TXPReadPtr>(shared_library_->get_function_pointer("RFmxSpecAn_TXPRead"));
+  function_pointers_.UnlockMeasurementResults = reinterpret_cast<UnlockMeasurementResultsPtr>(shared_library_->get_function_pointer("RFmxSpecAn_UnlockMeasurementResults"));
   function_pointers_.WaitForAcquisitionComplete = reinterpret_cast<WaitForAcquisitionCompletePtr>(shared_library_->get_function_pointer("RFmxSpecAn_WaitForAcquisitionComplete"));
   function_pointers_.WaitForMeasurementComplete = reinterpret_cast<WaitForMeasurementCompletePtr>(shared_library_->get_function_pointer("RFmxSpecAn_WaitForMeasurementComplete"));
 }
@@ -2771,6 +2773,14 @@ int32 NiRFmxSpecAnLibrary::Initiate(niRFmxInstrHandle instrumentHandle, char sel
   return function_pointers_.Initiate(instrumentHandle, selectorString, resultName);
 }
 
+int32 NiRFmxSpecAnLibrary::LockMeasurementResults(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 timeout, int32* totalAveragingCount, int32* completedAveragingCount)
+{
+  if (!function_pointers_.LockMeasurementResults) {
+    throw nidevice_grpc::LibraryLoadException("Could not find RFmxSpecAn_LockMeasurementResults.");
+  }
+  return function_pointers_.LockMeasurementResults(instrumentHandle, selectorString, timeout, totalAveragingCount, completedAveragingCount);
+}
+
 int32 NiRFmxSpecAnLibrary::MarkerCfgBandSpan(niRFmxInstrHandle instrumentHandle, char selectorString[], float64 span)
 {
   if (!function_pointers_.MarkerCfgBandSpan) {
@@ -4441,6 +4451,14 @@ int32 NiRFmxSpecAnLibrary::TXPRead(niRFmxInstrHandle instrumentHandle, char sele
     throw nidevice_grpc::LibraryLoadException("Could not find RFmxSpecAn_TXPRead.");
   }
   return function_pointers_.TXPRead(instrumentHandle, selectorString, timeout, averageMeanPower, peakToAverageRatio, maximumPower, minimumPower);
+}
+
+int32 NiRFmxSpecAnLibrary::UnlockMeasurementResults(niRFmxInstrHandle instrumentHandle, char selectorString[])
+{
+  if (!function_pointers_.UnlockMeasurementResults) {
+    throw nidevice_grpc::LibraryLoadException("Could not find RFmxSpecAn_UnlockMeasurementResults.");
+  }
+  return function_pointers_.UnlockMeasurementResults(instrumentHandle, selectorString);
 }
 
 int32 NiRFmxSpecAnLibrary::WaitForAcquisitionComplete(niRFmxInstrHandle instrumentHandle, float64 timeout)

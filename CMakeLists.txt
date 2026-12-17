@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.18.0)
 
 project(ni_grpc_device_server
   LANGUAGES C CXX
-  VERSION 2.20.0)
+  VERSION 2.21.0)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
@@ -71,6 +71,9 @@ if(USE_SUBMODULE_LIBS)
   add_subdirectory(third_party/json ${CMAKE_CURRENT_BINARY_DIR}/json)
   add_subdirectory(third_party/utfcpp ${CMAKE_CURRENT_BINARY_DIR}/utfcpp)
   add_subdirectory(third_party/grpc-sideband ${CMAKE_CURRENT_BINARY_DIR}/grpc-sideband)
+  if(WIN32)
+    add_subdirectory(third_party/spdlog ${CMAKE_CURRENT_BINARY_DIR}/spdlog EXCLUDE_FROM_ALL)
+  endif()
 
   set(_PROTOBUF_PROTOC $<TARGET_FILE:protobuf::protoc>)
   set(_REFLECTION grpc++_reflection)
@@ -80,6 +83,9 @@ if(USE_SUBMODULE_LIBS)
   set(_PROTOBUF_LIBPROTOBUF libprotobuf)
   set(_UTF8CPP utf8cpp)
   set(_GRPC_SIDEBAND ni_grpc_sideband)
+  if(WIN32)
+    set(_SPDLOG spdlog::spdlog)
+  endif()
 else()
   find_program(_PROTOBUF_PROTOC protoc)
   find_program(_GRPC_CPP_PLUGIN_EXECUTABLE grpc_cpp_plugin)
@@ -89,6 +95,7 @@ else()
   if(USE_NILRT_LEGACY_TOOLCHAIN)
     # The archetypical NILRT SDK toolchain build case
     add_subdirectory(third_party/grpc ${CMAKE_CURRENT_BINARY_DIR}/grpc EXCLUDE_FROM_ALL)
+
     set(_REFLECTION grpc++_reflection)
     set(_GRPC_GRPCPP grpc++)
     set(_PROTOBUF_LIBPROTOBUF libprotobuf)
@@ -108,6 +115,16 @@ else()
     set(_UTF8CPP utf8cpp::utf8cpp)
   endif()
 endif()
+
+# Used to route gRPC's internal logs into our logger.
+set(_ABSEIL_LOG
+  absl::log
+  absl::log_entry
+  absl::log_globals
+  absl::log_initialize
+  absl::log_sink
+  absl::log_sink_registry
+)
 
 # Python3 Virtual Environment
 if(USE_PYTHON_VIRTUALENV)
@@ -160,7 +177,7 @@ set(metadata_dir ${CMAKE_SOURCE_DIR}/source/codegen/metadata)
 set(service_output_dir ${CMAKE_SOURCE_DIR}/generated)
 set(codegen_dir ${CMAKE_SOURCE_DIR}/source/codegen)
 set(custom_dir ${CMAKE_SOURCE_DIR}/source/custom)
-set(nidrivers "nidaqmx" "nidcpower" "nidigitalpattern" "nidmm" "nidmm_restricted" "nifake" "nifake_extension" "nifake_non_ivi" "nifgen" "nifpga" "nimxlcterminaladaptor_restricted" "nirfmxbluetooth" "nirfmxcdma2k" "nirfmxgsm" "nirfmxinstr" "nirfmxinstr_restricted" "nirfmxlte" "nirfmxnr" "nirfmxpulse" "nirfmxspecan" "nirfmxspecan_restricted" "nirfmxtdscdma" "nirfmxwcdma" "nirfmxdemod" "nirfmxwlan" "nirfmxvna" "nirfmxbluetoothgen" "nirfmxwlangen" "nirfmxwlan_restricted" "nirfsa" "nirfsg" "nirfsg_restricted" "niscope" "niscope_restricted" "niswitch" "nisync" "nitclk" "nixnet" "nixnetsocket" "visa")
+set(nidrivers "nidaqmx" "nidcpower" "nidigitalpattern" "nidmm" "nidmm_restricted" "nifake" "nifake_extension" "nifake_non_ivi" "nifgen" "nifpga" "nimxlcterminaladaptor_restricted" "nirfmxbluetooth" "nirfmxcdma2k" "nirfmxgsm" "nirfmxinstr" "nirfmxinstr_restricted" "nirfmxlte" "nirfmxnr" "nirfmxpulse" "nirfmxspecan" "nirfmxspecan_restricted" "nirfmxtdscdma" "nirfmxwcdma" "nirfmxdemod" "nirfmxevdo" "nirfmxwlan" "nirfmxvna" "nirfmxbluetoothgen" "nirfmxwlangen" "nirfmxwlan_restricted" "nirfsa" "nirfsg" "nirfsg_restricted" "niscope" "niscope_restricted" "niswitch" "nisync" "nitclk" "nixnet" "nixnetsocket" "visa")
 
 #----------------------------------------------------------------------
 # Create NI Driver APIs proto and server files
@@ -548,6 +565,7 @@ add_executable(ni_grpc_device_server
    "imports/include/nierr_Status.cpp"
    "source/server/calibration_operations_restricted_service_registrar.cpp"
    "source/server/calibration_operations_restricted_service.cpp"
+   "source/server/client_connection_logger.cpp"
    "source/server/core_server.cpp"
    "source/server/core_services_registrar.cpp"
    "source/server/data_moniker_service.cpp"
@@ -649,6 +667,7 @@ endif()
 
 set(server_lib_deps
   ${_ABSEIL_SYNC}
+  ${_ABSEIL_LOG}
   ${_GRPC_GPR}
   ${_GRPC_GRPCPP}
   ${_GRPC}
@@ -657,6 +676,7 @@ set(server_lib_deps
   ${_UTF8CPP}
   ${CMAKE_DL_LIBS}
   ${_GRPC_SIDEBAND}
+  ${_SPDLOG}
   nlohmann_json::nlohmann_json
 )
 
@@ -735,6 +755,7 @@ add_executable(IntegrationTestsRunner
     "source/tests/integration/visa_resource_manager_tests.cpp"
     "source/tests/integration/ni_fake_daqmx_streaming_tests.cpp"
     "source/tests/integration/ni_fake_fpga_streaming_tests.cpp"
+    "source/tests/integration/data_moniker_sideband_length_tests.cpp"
     "source/server/calibration_operations_restricted_service_registrar.cpp"
     "source/server/calibration_operations_restricted_service.cpp"
     "source/server/core_services_registrar.cpp"
@@ -814,6 +835,7 @@ add_executable(UnitTestsRunner
     "source/tests/unit/library_set_runtime_environment_tests.cpp"
     "source/tests/unit/session_resource_repository_tests.cpp"
     "source/tests/unit/session_repository_tests.cpp"
+    "source/tests/unit/sideband_grpc_tests.cpp"
     "source/tests/unit/calibration_operations_tests.cpp"
     "source/tests/unit/debug_session_properties_tests.cpp"
     "source/tests/unit/device_enumerator_tests.cpp"
@@ -830,10 +852,13 @@ add_executable(UnitTestsRunner
     "source/tests/unit/xnet_converters_tests.cpp"
     "source/tests/unit/xnet_socket_converters_tests.cpp"
     "source/tests/unit/tls_config_loader_tests.cpp"
+    "source/tests/unit/client_connection_logger_tests.cpp"
     "source/server/calibration_operations_restricted_service.cpp"
+    "source/server/client_connection_logger.cpp"
     "source/server/debug_session_properties_restricted_service.cpp"
     "source/server/device_enumerator.cpp"
     "source/server/feature_toggles.cpp"
+    "source/server/logging.cpp"
     "source/server/tls_config_loader.cpp"
     "source/server/semaphore.cpp"
     "source/server/server_configuration_parser.cpp"
@@ -897,6 +922,11 @@ target_include_directories(UnitTestsRunner
     PRIVATE "${service_output_dir}/nifake_extension"
     PRIVATE "${service_output_dir}/nifake_non_ivi"
     PRIVATE "source/server")
+
+if(CMAKE_SYSTEM_NAME STREQUAL Linux)
+  target_sources(UnitTestsRunner
+    PRIVATE "source/server/linux/syslog_logging.cpp")
+endif()
 
 target_link_libraries(UnitTestsRunner
     ${CMAKE_DL_LIBS}
@@ -1030,6 +1060,8 @@ if(WIN32)
         "source/tests/system/nirfmxwcdma_session_tests.cpp"
         "source/tests/system/nirfmxdemod_driver_api_tests.cpp"
         "source/tests/system/nirfmxdemod_session_tests.cpp"
+        "source/tests/system/nirfmxevdo_driver_api_tests.cpp"
+        "source/tests/system/nirfmxevdo_session_tests.cpp"
         "source/tests/system/nirfmxvna_driver_api_tests.cpp"
         "source/tests/system/nirfmxvna_session_tests.cpp"
         "source/tests/system/nirfmxwlan_driver_api_tests.cpp"

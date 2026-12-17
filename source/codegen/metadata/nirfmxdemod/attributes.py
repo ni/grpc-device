@@ -600,6 +600,11 @@ attributes = {
         'name': 'DDEMOD_APSK_R3_TO_R1_RATIO',
         'type': 'float64'
     },
+    2101323: {
+        'access': 'read-write',
+        'name': 'DDEMOD_SOQPSK_TIME_SCALING_FACTOR_B',
+        'type': 'float64'
+    },
     2105345: {
         'access': 'read-write',
         'name': 'CENTER_FREQUENCY',

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 config = {
-    'api_version': '25.8.0',
+    'api_version': '27.0.0',
     'c_header': 'niRFmxSpecAn.h',
     'c_function_prefix': 'RFmxSpecAn_',
     'service_class_prefix': 'NiRFmxSpecAn',

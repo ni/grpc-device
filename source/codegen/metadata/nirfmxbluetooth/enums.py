@@ -67,6 +67,18 @@ enums = {
             }
         ]
     },
+    'AcpSpecificationRelease': {
+        'values': [
+            {
+                'name': 'VERSION1',
+                'value': 0
+            },
+            {
+                'name': 'VERSION2',
+                'value': 1
+            }
+        ]
+    },
     'AutoPreambleDetectionEnabled': {
         'values': [
             {
@@ -448,6 +460,19 @@ enums = {
             {
                 'name': 'SYNC_WORD',
                 'value': 2
+            }
+        ]
+    },
+    'ModAccEvmReferenceSymbolsMode': {
+        'enum-value-prefix': 'MODACC_EVM_REFERENCE_SYMBOLS_MODE',
+        'values': [
+            {
+                'name': 'ACQUIRED_WAVEFORM',
+                'value': 0
+            },
+            {
+                'name': 'REFERENCE_WAVEFORM',
+                'value': 1
             }
         ]
     },
