@@ -69,12 +69,12 @@ NiRFSGLibrary::NiRFSGLibrary(std::shared_ptr<nidevice_grpc::SharedLibraryInterfa
   function_pointers_.CreateDeembeddingSparameterTableArray = reinterpret_cast<CreateDeembeddingSparameterTableArrayPtr>(shared_library_->get_function_pointer("niRFSG_CreateDeembeddingSparameterTableArray"));
   function_pointers_.CreateDeembeddingSparameterTableS2PFile = reinterpret_cast<CreateDeembeddingSparameterTableS2PFilePtr>(shared_library_->get_function_pointer("niRFSG_CreateDeembeddingSparameterTableS2PFile"));
   function_pointers_.DeleteAllDeembeddingTables = reinterpret_cast<DeleteAllDeembeddingTablesPtr>(shared_library_->get_function_pointer("niRFSG_DeleteAllDeembeddingTables"));
-  function_pointers_.DisableCalibrationPlane = reinterpret_cast<DisableCalibrationPlanePtr>(shared_library_->get_function_pointer("niRFSG_DisableCalibrationPlane"));
   function_pointers_.DeleteConfigurationList = reinterpret_cast<DeleteConfigurationListPtr>(shared_library_->get_function_pointer("niRFSG_DeleteConfigurationList"));
   function_pointers_.DeleteDeembeddingTable = reinterpret_cast<DeleteDeembeddingTablePtr>(shared_library_->get_function_pointer("niRFSG_DeleteDeembeddingTable"));
   function_pointers_.DeleteScript = reinterpret_cast<DeleteScriptPtr>(shared_library_->get_function_pointer("niRFSG_DeleteScript"));
   function_pointers_.Disable = reinterpret_cast<DisablePtr>(shared_library_->get_function_pointer("niRFSG_Disable"));
   function_pointers_.DisableAllModulation = reinterpret_cast<DisableAllModulationPtr>(shared_library_->get_function_pointer("niRFSG_DisableAllModulation"));
+  function_pointers_.DisableCalibrationPlane = reinterpret_cast<DisableCalibrationPlanePtr>(shared_library_->get_function_pointer("niRFSG_DisableCalibrationPlane"));
   function_pointers_.DisableConfigurationListStepTrigger = reinterpret_cast<DisableConfigurationListStepTriggerPtr>(shared_library_->get_function_pointer("niRFSG_DisableConfigurationListStepTrigger"));
   function_pointers_.DisableScriptTrigger = reinterpret_cast<DisableScriptTriggerPtr>(shared_library_->get_function_pointer("niRFSG_DisableScriptTrigger"));
   function_pointers_.DisableStartTrigger = reinterpret_cast<DisableStartTriggerPtr>(shared_library_->get_function_pointer("niRFSG_DisableStartTrigger"));
@@ -84,7 +84,6 @@ NiRFSGLibrary::NiRFSGLibrary(std::shared_ptr<nidevice_grpc::SharedLibraryInterfa
   function_pointers_.ExportSignal = reinterpret_cast<ExportSignalPtr>(shared_library_->get_function_pointer("niRFSG_ExportSignal"));
   function_pointers_.GetAllNamedWaveformNames = reinterpret_cast<GetAllNamedWaveformNamesPtr>(shared_library_->get_function_pointer("niRFSG_GetAllNamedWaveformNames"));
   function_pointers_.GetAllScriptNames = reinterpret_cast<GetAllScriptNamesPtr>(shared_library_->get_function_pointer("niRFSG_GetAllScriptNames"));
-  function_pointers_.GetScript = reinterpret_cast<GetScriptPtr>(shared_library_->get_function_pointer("niRFSG_GetScript"));
   function_pointers_.GetAttributeViBoolean = reinterpret_cast<GetAttributeViBooleanPtr>(shared_library_->get_function_pointer("niRFSG_GetAttributeViBoolean"));
   function_pointers_.GetAttributeViInt32 = reinterpret_cast<GetAttributeViInt32Ptr>(shared_library_->get_function_pointer("niRFSG_GetAttributeViInt32"));
   function_pointers_.GetAttributeViInt64 = reinterpret_cast<GetAttributeViInt64Ptr>(shared_library_->get_function_pointer("niRFSG_GetAttributeViInt64"));
@@ -96,6 +95,7 @@ NiRFSGLibrary::NiRFSGLibrary(std::shared_ptr<nidevice_grpc::SharedLibraryInterfa
   function_pointers_.GetError = reinterpret_cast<GetErrorPtr>(shared_library_->get_function_pointer("niRFSG_GetError"));
   function_pointers_.GetExternalCalibrationLastDateAndTime = reinterpret_cast<GetExternalCalibrationLastDateAndTimePtr>(shared_library_->get_function_pointer("niRFSG_GetExternalCalibrationLastDateAndTime"));
   function_pointers_.GetMaxSettablePower = reinterpret_cast<GetMaxSettablePowerPtr>(shared_library_->get_function_pointer("niRFSG_GetMaxSettablePower"));
+  function_pointers_.GetScript = reinterpret_cast<GetScriptPtr>(shared_library_->get_function_pointer("niRFSG_GetScript"));
   function_pointers_.GetSelfCalibrationDateAndTime = reinterpret_cast<GetSelfCalibrationDateAndTimePtr>(shared_library_->get_function_pointer("niRFSG_GetSelfCalibrationDateAndTime"));
   function_pointers_.GetSelfCalibrationTemperature = reinterpret_cast<GetSelfCalibrationTemperaturePtr>(shared_library_->get_function_pointer("niRFSG_GetSelfCalibrationTemperature"));
   function_pointers_.GetTerminalName = reinterpret_cast<GetTerminalNamePtr>(shared_library_->get_function_pointer("niRFSG_GetTerminalName"));
@@ -493,14 +493,6 @@ ViStatus NiRFSGLibrary::DeleteAllDeembeddingTables(ViSession vi)
   return function_pointers_.DeleteAllDeembeddingTables(vi);
 }
 
-ViStatus NiRFSGLibrary::DisableCalibrationPlane(ViSession vi, ViConstString channelName)
-{
-  if (!function_pointers_.DisableCalibrationPlane) {
-    throw nidevice_grpc::LibraryLoadException("Could not find niRFSG_DisableCalibrationPlane.");
-  }
-  return function_pointers_.DisableCalibrationPlane(vi, channelName);
-}
-
 ViStatus NiRFSGLibrary::DeleteConfigurationList(ViSession vi, ViConstString listName)
 {
   if (!function_pointers_.DeleteConfigurationList) {
@@ -539,6 +531,14 @@ ViStatus NiRFSGLibrary::DisableAllModulation(ViSession vi)
     throw nidevice_grpc::LibraryLoadException("Could not find niRFSG_DisableAllModulation.");
   }
   return function_pointers_.DisableAllModulation(vi);
+}
+
+ViStatus NiRFSGLibrary::DisableCalibrationPlane(ViSession vi, ViConstString channelName)
+{
+  if (!function_pointers_.DisableCalibrationPlane) {
+    throw nidevice_grpc::LibraryLoadException("Could not find niRFSG_DisableCalibrationPlane.");
+  }
+  return function_pointers_.DisableCalibrationPlane(vi, channelName);
 }
 
 ViStatus NiRFSGLibrary::DisableConfigurationListStepTrigger(ViSession vi)
@@ -611,14 +611,6 @@ ViStatus NiRFSGLibrary::GetAllScriptNames(ViSession vi, ViChar scriptNames[], Vi
     throw nidevice_grpc::LibraryLoadException("Could not find niRFSG_GetAllScriptNames.");
   }
   return function_pointers_.GetAllScriptNames(vi, scriptNames, bufferSize, actualBufferSize);
-}
-
-ViStatus NiRFSGLibrary::GetScript(ViSession vi, ViConstString scriptName, ViChar Script[], ViInt32 bufferSize, ViInt32* actualBufferSize)
-{
-  if (!function_pointers_.GetScript) {
-    throw nidevice_grpc::LibraryLoadException("Could not find niRFSG_GetScript.");
-  }
-  return function_pointers_.GetScript(vi, scriptName, Script, bufferSize, actualBufferSize);
 }
 
 ViStatus NiRFSGLibrary::GetAttributeViBoolean(ViSession vi, ViConstString channelName, ViAttr attributeId, ViBoolean* value)
@@ -707,6 +699,14 @@ ViStatus NiRFSGLibrary::GetMaxSettablePower(ViSession vi, ViReal64* value)
     throw nidevice_grpc::LibraryLoadException("Could not find niRFSG_GetMaxSettablePower.");
   }
   return function_pointers_.GetMaxSettablePower(vi, value);
+}
+
+ViStatus NiRFSGLibrary::GetScript(ViSession vi, ViConstString scriptName, ViChar Script[], ViInt32 bufferSize, ViInt32* actualBufferSize)
+{
+  if (!function_pointers_.GetScript) {
+    throw nidevice_grpc::LibraryLoadException("Could not find niRFSG_GetScript.");
+  }
+  return function_pointers_.GetScript(vi, scriptName, Script, bufferSize, actualBufferSize);
 }
 
 ViStatus NiRFSGLibrary::GetSelfCalibrationDateAndTime(ViSession vi, ViInt32 module, ViInt32* year, ViInt32* month, ViInt32* day, ViInt32* hour, ViInt32* minute, ViInt32* second)
