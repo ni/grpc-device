@@ -805,13 +805,14 @@ enums = {
         ]
     },
     'PlcpFrameFormat80211n': {
+        'enum-value-prefix': '80211N_PLCP_FRAME_FORMAT',
         'values': [
             {
-                'name': '80211N_PLCP_FRAME_FORMAT_MIXED',
+                'name': 'MIXED',
                 'value': 0
             },
             {
-                'name': '80211N_PLCP_FRAME_FORMAT_GREENFIELD',
+                'name': 'GREENFIELD',
                 'value': 1
             }
         ]
@@ -857,13 +858,14 @@ enums = {
         ]
     },
     'PreambleType80211ah': {
+        'enum-value-prefix': '80211AH_PREAMBLE_TYPE',
         'values': [
             {
-                'name': '80211AH_PREAMBLE_TYPE_SHORT',
+                'name': 'SHORT',
                 'value': 0
             },
             {
-                'name': '80211AH_PREAMBLE_TYPE_LONG',
+                'name': 'LONG',
                 'value': 1
             }
         ]
