@@ -211,6 +211,23 @@ enums = {
             }
         ]
     },
+    'FrameFormat80211ah': {
+        'enum-value-prefix': '80211AH_FRAME_FORMAT',
+        'values': [
+            {
+                'name': 'NON_DUPLICATE',
+                'value': 0
+            },
+            {
+                'name': 'DUP_1M',
+                'value': 1
+            },
+            {
+                'name': 'DUP_2M',
+                'value': 2
+            }
+        ]
+    },
     'GuardIntervalType': {
         'values': [
             {
@@ -820,6 +837,10 @@ enums = {
             {
                 'name': 'ELR_PPDU',
                 'value': 4
+            },
+            {
+                'name': 'NDP_PPDU',
+                'value': 5
             }
         ]
     },

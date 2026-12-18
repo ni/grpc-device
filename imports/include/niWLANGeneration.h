@@ -203,6 +203,8 @@ extern "C"
 #define NIWLANG_MAPPING_MATRIX_TYPE							0x37	/*int32*/
 #define NIWLANG_STBC_INDEX									0x31	/*int32*/
 #define NIWLANG_80211AH_PREAMBLE_TYPE						0x77	/*int32*/
+#define NIWLANG_80211AH_FRAME_FORMAT 						0xEA    /*int32*/
+#define NIWLANG_NDP_CMAC_PPDU_BODY_BITS						0xEB    /*1D Array of int32*/
 #define NIWLANG_TRANSMISSION_MODE                           0x7C	/*int32*/
 #define NIWLANG_PREAMBLE_PUNCTURING_ENABLED                 0xBF    /*int32*/
 #define NIWLANG_PRIMARY_20MHZ_CHANNEL_INDEX                 0xC0    /*int32*/
@@ -406,6 +408,7 @@ extern "C"
 #define NIWLANG_VAL_PPDU_TYPE_EXTENDED_RANGE_SU_PPDU                   2
 #define NIWLANG_VAL_PPDU_TYPE_TRIGGER_BASED_PPDU                       3
 #define NIWLANG_VAL_PPDU_TYPE_ELR_PPDU                				   4
+#define NIWLANG_VAL_PPDU_TYPE_NDP_PPDU                                 5
 
 /*- Values for Non-HT Modulation Mode */
 #define NIWLANG_VAL_NON_HT_MODULATION_MODE_OFF                         0
@@ -538,6 +541,11 @@ extern "C"
 /* Data Rate and Frame Format: Interference Mitigation Pilots Enabled*/
 #define NIWLANG_VAL_INTERFERENCE_MITIGATION_PILOTS_ENABLED_FALSE	    0
 #define NIWLANG_VAL_INTERFERENCE_MITIGATION_PILOTS_ENABLED_TRUE			1
+
+/* 80211AH Frame Format */
+#define NIWLANG_VAL_80211AH_FRAME_FORMAT_NON_DUPLICATE 					0
+#define NIWLANG_VAL_80211AH_FRAME_FORMAT_DUP_1M 						1
+#define NIWLANG_VAL_80211AH_FRAME_FORMAT_DUP_2M 						2
 
 /**************************************************************************** 
 *---------------- WLAN Generator struct definititions  --------------------* 
@@ -865,6 +873,19 @@ int32 __stdcall niWLANG_SetPayloadUserDefinedBits(
 	int32 dataArraySize);
 
 int32 __stdcall niWLANG_GetPayloadUserDefinedBits( 
+	niWLANGenerationSession session,
+	char channelString[],
+	int32 dataArray[],
+	int32 dataArraySize,
+	int32 *actualNumDataArrayElements);
+
+int32 __stdcall niWLANG_SetNDPCMACPPDUBodyBits(
+	niWLANGenerationSession session,
+	char channelString[],
+	int32 dataArray[],
+	int32 dataArraySize);
+
+int32 __stdcall niWLANG_GetNDPCMACPPDUBodyBits(
 	niWLANGenerationSession session,
 	char channelString[],
 	int32 dataArray[],
@@ -1304,13 +1325,23 @@ int32 __stdcall niWLANG_Get80211nPLCPFrameFormat(
 int32 __stdcall niWLANG_Set80211ahPreambleType( 
 	niWLANGenerationSession session,
 	char channelString[],
-	int32 frameFormat);
+	int32 preambleType);
 
 int32 __stdcall niWLANG_Get80211ahPreambleType( 
 	niWLANGenerationSession session,
 	char channelString[],
 	int32 *value);
+	
+int32 __stdcall niWLANG_Set80211ahFrameFormat( 
+	niWLANGenerationSession session,
+	char channelString[],
+	int32 frameFormat);
 
+int32 __stdcall niWLANG_Get80211ahFrameFormat( 
+	niWLANGenerationSession session,
+	char channelString[],
+	int32 *value);
+	
 int32 __stdcall niWLANG_SetTransmissionMode( 
 	niWLANGenerationSession session,
 	char channelString[],
