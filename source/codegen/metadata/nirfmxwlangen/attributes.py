@@ -899,5 +899,16 @@ attributes = {
         'enum': 'InterferenceMitigationPilotsEnabled',
         'name': 'INTERFERENCE_MITIGATION_PILOTS_ENABLED',
         'type': 'int32'
+    },
+    234: {
+        'access': 'read-write',
+        'enum': 'FrameFormat80211ah',
+        'name': '80211AH_FRAME_FORMAT',
+        'type': 'int32'
+    },
+    235: {
+        'access': 'read-write',
+        'name': 'NDP_CMAC_PPDU_BODY_BITS',
+        'type': 'int32[]'
     }
 }

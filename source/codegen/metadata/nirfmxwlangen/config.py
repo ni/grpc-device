@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 config = {
-    'api_version': '26.3.0',
+    'api_version': '27.0.0',
     'c_header': 'niWLANGeneration.h',  
     'c_function_prefix': 'niWLANG_',
     'service_class_prefix': 'NiRFmxWLANGen',
