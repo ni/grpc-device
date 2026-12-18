@@ -1027,9 +1027,6 @@ functions = {
                 'name': 'rfsgHandles',
                 'size': {
                     'mechanism': 'len',
-                    'tags': [
-                        'optional'
-                    ],
                     'value': 'noOfChannels'
                 },
                 'type': 'ViSession[]'
@@ -1039,9 +1036,6 @@ functions = {
                 'name': 'sampleClockDelay',
                 'size': {
                     'mechanism': 'len',
-                    'tags': [
-                        'optional'
-                    ],
                     'value': 'noOfChannels'
                 },
                 'type': 'float64[]'
