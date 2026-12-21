@@ -10,7 +10,7 @@ config = {
             'library_interface.h'
         ]
     },
-    'api_version': '27.0.0d9999',
+    'api_version': '27.0.0',
     'c_function_prefix': 'niRFSA_',
     'c_header': 'niRFSA.h',
     'close_function': 'Close',
