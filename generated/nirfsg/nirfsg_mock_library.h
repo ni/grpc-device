@@ -59,12 +59,12 @@ class NiRFSGMockLibrary : public nirfsg_grpc::NiRFSGLibraryInterface {
   MOCK_METHOD(ViStatus, CreateDeembeddingSparameterTableArray, (ViSession vi, ViConstString port, ViConstString tableName, ViReal64 frequencies[], ViInt32 frequenciesSize, NIComplexNumber_struct sparameterTable[], ViInt32 sparameterTableSize, ViInt32 numberOfPorts, ViInt32 sparameterOrientation), (override));
   MOCK_METHOD(ViStatus, CreateDeembeddingSparameterTableS2PFile, (ViSession vi, ViConstString port, ViConstString tableName, ViConstString s2pFilePath, ViInt32 sparameterOrientation), (override));
   MOCK_METHOD(ViStatus, DeleteAllDeembeddingTables, (ViSession vi), (override));
-  MOCK_METHOD(ViStatus, DisableCalibrationPlane, (ViSession vi, ViConstString channelName), (override));
   MOCK_METHOD(ViStatus, DeleteConfigurationList, (ViSession vi, ViConstString listName), (override));
   MOCK_METHOD(ViStatus, DeleteDeembeddingTable, (ViSession vi, ViConstString port, ViConstString tableName), (override));
   MOCK_METHOD(ViStatus, DeleteScript, (ViSession vi, ViConstString scriptName), (override));
   MOCK_METHOD(ViStatus, Disable, (ViSession vi), (override));
   MOCK_METHOD(ViStatus, DisableAllModulation, (ViSession vi), (override));
+  MOCK_METHOD(ViStatus, DisableCalibrationPlane, (ViSession vi, ViConstString channelName), (override));
   MOCK_METHOD(ViStatus, DisableConfigurationListStepTrigger, (ViSession vi), (override));
   MOCK_METHOD(ViStatus, DisableScriptTrigger, (ViSession vi, ViConstString triggerID), (override));
   MOCK_METHOD(ViStatus, DisableStartTrigger, (ViSession vi), (override));
@@ -74,7 +74,6 @@ class NiRFSGMockLibrary : public nirfsg_grpc::NiRFSGLibraryInterface {
   MOCK_METHOD(ViStatus, ExportSignal, (ViSession vi, ViInt32 signal, ViConstString signalIdentifier, ViConstString outputTerminal), (override));
   MOCK_METHOD(ViStatus, GetAllNamedWaveformNames, (ViSession vi, ViChar waveformNames[], ViInt32 bufferSize, ViInt32* actualBufferSize), (override));
   MOCK_METHOD(ViStatus, GetAllScriptNames, (ViSession vi, ViChar scriptNames[], ViInt32 bufferSize, ViInt32* actualBufferSize), (override));
-  MOCK_METHOD(ViStatus, GetScript, (ViSession vi, ViConstString scriptName, ViChar Script[], ViInt32 bufferSize, ViInt32* actualBufferSize), (override));
   MOCK_METHOD(ViStatus, GetAttributeViBoolean, (ViSession vi, ViConstString channelName, ViAttr attributeId, ViBoolean* value), (override));
   MOCK_METHOD(ViStatus, GetAttributeViInt32, (ViSession vi, ViConstString channelName, ViAttr attributeId, ViInt32* value), (override));
   MOCK_METHOD(ViStatus, GetAttributeViInt64, (ViSession vi, ViConstString channelName, ViAttr attributeId, ViInt64* value), (override));
@@ -86,6 +85,7 @@ class NiRFSGMockLibrary : public nirfsg_grpc::NiRFSGLibraryInterface {
   MOCK_METHOD(ViStatus, GetError, (ViSession vi, ViStatus* errorCode, ViInt32 errorDescriptionBufferSize, ViChar errorDescription[]), (override));
   MOCK_METHOD(ViStatus, GetExternalCalibrationLastDateAndTime, (ViSession vi, ViInt32* year, ViInt32* month, ViInt32* day, ViInt32* hour, ViInt32* minute, ViInt32* second), (override));
   MOCK_METHOD(ViStatus, GetMaxSettablePower, (ViSession vi, ViReal64* value), (override));
+  MOCK_METHOD(ViStatus, GetScript, (ViSession vi, ViConstString scriptName, ViChar Script[], ViInt32 bufferSize, ViInt32* actualBufferSize), (override));
   MOCK_METHOD(ViStatus, GetSelfCalibrationDateAndTime, (ViSession vi, ViInt32 module, ViInt32* year, ViInt32* month, ViInt32* day, ViInt32* hour, ViInt32* minute, ViInt32* second), (override));
   MOCK_METHOD(ViStatus, GetSelfCalibrationTemperature, (ViSession vi, ViInt32 module, ViReal64* temperature), (override));
   MOCK_METHOD(ViStatus, GetTerminalName, (ViSession vi, ViInt32 signal, ViConstString signalIdentifier, ViInt32 bufferSize, ViChar terminalName[]), (override));
