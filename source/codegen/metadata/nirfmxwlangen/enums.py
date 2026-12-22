@@ -211,6 +211,23 @@ enums = {
             }
         ]
     },
+    'FrameFormat80211ah': {
+        'enum-value-prefix': '80211AH_FRAME_FORMAT',
+        'values': [
+            {
+                'name': 'NON_DUPLICATE',
+                'value': 0
+            },
+            {
+                'name': 'DUP_1M',
+                'value': 1
+            },
+            {
+                'name': 'DUP_2M',
+                'value': 2
+            }
+        ]
+    },
     'GuardIntervalType': {
         'values': [
             {
@@ -788,13 +805,14 @@ enums = {
         ]
     },
     'PlcpFrameFormat80211n': {
+        'enum-value-prefix': '80211N_PLCP_FRAME_FORMAT',
         'values': [
             {
-                'name': '80211N_PLCP_FRAME_FORMAT_MIXED',
+                'name': 'MIXED',
                 'value': 0
             },
             {
-                'name': '80211N_PLCP_FRAME_FORMAT_GREENFIELD',
+                'name': 'GREENFIELD',
                 'value': 1
             }
         ]
@@ -820,6 +838,10 @@ enums = {
             {
                 'name': 'ELR_PPDU',
                 'value': 4
+            },
+            {
+                'name': 'NDP_PPDU',
+                'value': 5
             }
         ]
     },
@@ -836,13 +858,14 @@ enums = {
         ]
     },
     'PreambleType80211ah': {
+        'enum-value-prefix': '80211AH_PREAMBLE_TYPE',
         'values': [
             {
-                'name': '80211AH_PREAMBLE_TYPE_SHORT',
+                'name': 'SHORT',
                 'value': 0
             },
             {
-                'name': '80211AH_PREAMBLE_TYPE_LONG',
+                'name': 'LONG',
                 'value': 1
             }
         ]
