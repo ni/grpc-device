@@ -1,0 +1,13 @@
+name: Negative Test - Token Permissions
+
+on:
+  pull_request:
+
+permissions: write-all
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test
+        run: echo "Testing excessive token permissions"
